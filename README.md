@@ -1,27 +1,27 @@
-# Detective Dojo · Official Website & Native Harbor Task PR Hub
+# Detective Dojo · Official Website (`detective-dojo.github.io`)
 
-Public website and community **Native Harbor** task contribution hub for **Detective Dojo** (`https://detective-dojo.github.io/`), a real-world multimodal reasoning benchmark spanning 78 cases across six tracks.
+Static website source for **Detective Dojo** (`https://detective-dojo.github.io/`), featuring the interactive 78-case visual & multi-file explorer, benchmark capability distribution matrix, official English teaser V8, and the web entry point to our Agent-First contribution hub.
 
-- **Website:** https://detective-dojo.github.io/
-- **Harbor Task Studio:** https://detective-dojo.github.io/submit/
+- **Official Website:** https://detective-dojo.github.io/
+- **Main Repository (Agent Skill · `dd-submit` CLI · Community Task PRs):** https://github.com/Detective-Dojo/Detective-Dojo
+- **Contribute Hub:** https://detective-dojo.github.io/submit/
 - **Official Teaser V8 (EN):** https://detective-dojo.github.io/watch/
-- **Hugging Face Org:** https://huggingface.co/Detective-Dojo
 - **Hugging Face Dataset (`DD78`):** https://huggingface.co/datasets/Detective-Dojo/DD78
 
-## Highlights
+## Contributing a Task
 
-- **Master–Detail 78-Case Visual & Multi-File Explorer** (`#cases`): Sticky left 6-track editorial rail + live schematic specimen card alongside the full 78-case visual browser with bilingual 1-sentence questions, full-duration video & audio playback, and interactive **Multi-File Switcher** for all 8 multi-file cases (`#082`, `#128`, `#133`, `#139`, `#140`, `#151`, `#152`, `#155`).
-- **Interactive Benchmark Distribution & Capability Matrix** (`#distPanel`): 6 Tracks × 5 Modalities stacked bar chart, Offline/Web/Deliverable/Multi-file splits, 3 Frontier Difficulty Pillars, and click-to-filter integration.
-- **Native Harbor `1 PR = 1 Task` Contributions** (`tasks/`): Every community PR submits a drop-in Harbor task folder (`tasks/<track>-<slug>/{task.toml, instruction.md, verifier.md, meta.json}` + optional `environment/inputs/`), validated automatically by `.github/workflows/validate-task-pr.yml` using Python `tomllib` (checks `task.toml` `schema_version = "1.4"`, `separate` verifier, `/app/inputs/` & `/logs/artifacts/` contract, canary string, and 4 privacy/review attestations). Large raw media (`> 5 MB`) is supported via **Hugging Face Dataset PRs** or optional client-side SHA-256 vaults.
-- **Harbor + Two-Stage Trusted Judge Overview** (`#protocol`) & **Data-Driven Leaderboard** (`data/leaderboard.json`, `"published": false` until independent verification clears results).
+Community task PRs, our cross-agent Skill (`skills/detective-dojo-contribute/SKILL.md`), and the zero-dependency `dd-submit` CLI live in the dedicated main repository **[`Detective-Dojo/Detective-Dojo`](https://github.com/Detective-Dojo/Detective-Dojo)** so cloning and `uvx` stay lightweight without website media assets:
 
-## Contributing a Native Harbor Task
+```sh
+# Agent Skill (Claude Code · Codex · Antigravity · Cursor)
+npx skills add Detective-Dojo/Detective-Dojo
 
-1. Read [TASK_DESIGN.md](TASK_DESIGN.md) and [CONTRIBUTING.md](CONTRIBUTING.md), or inspect [`tasks/EXAMPLE-acoustic-watch-rate/`](tasks/EXAMPLE-acoustic-watch-rate/).
-2. Open the [Harbor Task Studio](https://detective-dojo.github.io/submit/) to generate CI-validated `task.toml`, `instruction.md`, `verifier.md`, and `meta.json` files (or export a ready-to-run Harbor task folder `.zip`).
-3. Submit a single-task PR on GitHub (`≤ 5 MB/file`) or Hugging Face (`> 5 MB` raw video/audio/3D).
+# One-command CLI
+uvx --from git+https://github.com/Detective-Dojo/Detective-Dojo dd-submit init ./my_clues --scrub
+uvx --from git+https://github.com/Detective-Dojo/Detective-Dojo dd-submit submit ./tasks/<task-id>
+```
 
-## Local Preview
+## Local Website Preview
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1

@@ -262,6 +262,10 @@ body,h1,h2,h3,p,dl,dd,ol,ul,pre{margin:0}[hidden]{display:none !important}body{o
 /* Section 05: Open Call for Cases */
 .contribute{padding-top:clamp(36px,4vw,64px)}
 .contrib-box{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(28px,3vw,48px);padding:clamp(26px,3.2vw,48px);border-radius:17px;background:#eae6d9;border:1px solid #d6d4c7}
+.contrib-box>*{min-width:0}
+.contrib-cmd{margin-top:18px;padding:12px 14px;border-radius:11px;background:#181a18;color:var(--paper);border:1px solid #2e302b}
+.contrib-cmd-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font:500 10.5px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#a3a49c}
+.contrib-cmd pre{margin:0;font:400 12.5px/1.5 var(--mono);color:#eceae0;overflow-x:auto;white-space:pre}
 .contrib-box h2{font:700 clamp(38px,4.4vw,68px)/1.02 var(--display);letter-spacing:-.045em;margin:0}
 .contrib-box p{margin-top:16px;color:#41433d;font-size:clamp(15px,1.12vw,18.5px);line-height:1.68;max-width:38em}
 .contrib-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:24px}

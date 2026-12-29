@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Harbor Task Studio — Detective Dojo</title>
-<meta name="description" content="Create and submit a native Harbor multimodal reasoning task to Detective Dojo via GitHub or Hugging Face Pull Requests, with live CI validation.">
+<title>Contribute a Case — Detective Dojo</title>
+<meta name="description" content="Submit a native Harbor multimodal reasoning task to Detective Dojo in one sentence via Agent Skill, one command via dd-submit CLI, or our streamlined web quick packager.">
 <link rel="canonical" href="https://detective-dojo.github.io/submit/">
-<meta property="og:title" content="Harbor Task Studio — Detective Dojo">
-<meta property="og:description" content="Compose a drop-in native Harbor Detective Dojo task (task.toml, instruction.md, verifier.md, meta.json) with live CI preflight checks.">
+<meta property="og:title" content="Contribute a Case — Detective Dojo">
+<meta property="og:description" content="Agent Skill, zero-dependency CLI (dd-submit), and browser quick packager for native Harbor Detective Dojo tasks.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://detective-dojo.github.io/submit/">
 <meta property="og:image" content="https://detective-dojo.github.io/share.jpg">
@@ -19,94 +19,130 @@
 <link rel="preload" href="../fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <style>
-.sub-hero{padding:clamp(42px,4.8vw,72px) 0 clamp(30px,3.4vw,48px);border-bottom:1px solid var(--hair)}
-.sub-hero h1{font:800 clamp(42px,5.8vw,86px)/.95 var(--display);letter-spacing:-.05em;margin:16px 0 16px -.02em}
-.sub-hero .lead{max-width:48em;font-size:clamp(16px,1.22vw,20.5px)}
-.sub-hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.sub-hero-links a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:1px solid #c9c8bc;border-radius:40px;background:#fffef9;font:600 12.5px/1.2 var(--font);color:#3a3c36;transition:background .15s,color .15s,border-color .15s}
-.sub-hero-links a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.sub-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(22px,2.6vw,36px)}
-.sub-pillar{background:#fffef9;border:1px solid #d8d8ce;border-radius:12px;padding:17px 19px}
-.sub-pillar span{display:block;font:400 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--signal);margin-bottom:7px}
-.sub-pillar strong{display:block;font:700 16px/1.3 var(--display);letter-spacing:-.02em;margin-bottom:6px}
-.sub-pillar p{font-size:13.5px;line-height:1.58;color:var(--low)}
+.sub-hero{padding:clamp(38px,4.5vw,66px) 0 clamp(28px,3.2vw,44px);border-bottom:1px solid var(--hair)}
+.sub-hero h1{font:800 clamp(42px,5.6vw,84px)/.96 var(--display);letter-spacing:-.05em;margin:14px 0 14px -.02em}
+.sub-hero .lead{max-width:48em;font-size:clamp(15.5px,1.18vw,19.5px)}
 
-.sub-layout{display:grid;grid-template-columns:1.38fr 1fr;gap:clamp(22px,3.2vw,48px);padding:clamp(32px,3.8vw,58px) 0 clamp(56px,5.6vw,90px);align-items:start}
+/* Fast-lane Hero Deck: Agent Skill + One-Command CLI */
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,24px);margin-top:clamp(22px,2.8vw,34px)}
+.lane{border-radius:16px;padding:clamp(20px,2.2vw,28px);display:flex;flex-direction:column;gap:14px;min-width:0;max-width:100%}
+.lane.dark{background:#181a18;color:var(--paper);border:1px solid #2b2d29}
+.lane.light{background:#fffef9;color:var(--ink);border:1px solid #d4d3c8}
+.lane-k{font:500 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--signal)}
+.lane h2,html[lang=zh] .lane h2{font:700 clamp(20px,1.9vw,26px)/1.18 var(--display);letter-spacing:-.03em;margin:0}
+.lane p{font-size:13.8px;line-height:1.58;margin:0}
+.lane.dark p{color:#c9c8bf}
+.lane.light p{color:#4d4f47}
+
+.cmd-box{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.lane.dark .cmd-box{background:#101210;border:1px solid #2f312c}
+.lane.light .cmd-box{background:#f3f0e5;border:1px solid #dad7ca}
+.cmd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.lane.dark .cmd-head{color:#9a9b92}
+.lane.light .cmd-head{color:#6a6b63}
+.cmd-pre{margin:0;font:400 12px/1.55 var(--mono);overflow-x:auto;white-space:pre;min-width:0}
+.lane.dark .cmd-pre{color:#ebe9df}
+.lane.light .cmd-pre{color:#212320}
+.prompt-quote{margin:0;font:500 13px/1.55 var(--font);color:#dfddd3;white-space:normal}
+
+.copy-pill{padding:4px 10px;border-radius:40px;font:600 11px/1.2 var(--font);white-space:nowrap;flex:none;transition:background .15s,color .15s,border-color .15s}
+.lane.dark .copy-pill{border:1px solid #484a43;color:#ecebe2;background:transparent}
+.lane.dark .copy-pill:hover{background:var(--signal);border-color:var(--signal);color:#fff}
+.lane.light .copy-pill{border:1px solid #b8b7ab;color:#2c2e29;background:#fffef9}
+.lane.light .copy-pill:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+.lane-pills{display:flex;flex-wrap:wrap;gap:6px}
+.lane-pill{font:500 11.5px/1.2 var(--mono);padding:4px 9px;border-radius:6px}
+.lane.dark .lane-pill{background:#232623;color:#c9c8bf;border:1px solid #323530}
+.lane.light .lane-pill{background:#f1eee3;color:#42443d;border:1px solid #dcd9cc}
+
+.lane-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.lane-links a{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:40px;font:600 12px/1.2 var(--font);transition:background .15s,color .15s,border-color .15s}
+.lane.dark .lane-links a{border:1px solid #42443e;color:#ebe9e0}
+.lane.dark .lane-links a:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.lane.light .lane-links a{border:1px solid #c5c4b8;color:#2f312c;background:#fffef9}
+.lane.light .lane-links a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Divider into optional browser quick packager */
+.web-head{padding:clamp(34px,4vw,52px) 0 18px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.web-head h2,html[lang=zh] .web-head h2{font:700 clamp(24px,2.5vw,34px)/1.12 var(--display);letter-spacing:-.035em;margin:6px 0 0}
+.web-head p{font-size:14px;color:var(--low);max-width:44em;margin:0}
+
+.sub-layout{display:grid;grid-template-columns:1.36fr 1fr;gap:clamp(20px,3vw,42px);padding:0 0 clamp(54px,5.4vw,88px);align-items:start}
 .sub-form,.sub-aside,.sub-card,.aside-box,.fg,.fg-grid>div{min-width:0;max-width:100%}
-.sub-form{display:flex;flex-direction:column;gap:24px}
-.sub-card{background:#fffef9;border:1px solid #d8d8ce;border-radius:14px;padding:clamp(19px,2.2vw,30px)}
-.sub-card.optional{background:#f4f1e7;border-style:dashed;border-color:#c6c4b7}
-.sub-card-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;padding-bottom:13px;margin-bottom:18px;border-bottom:1px solid #e6e5dc}
-.sub-card-head h2,html[lang=zh] .sub-card-head h2{font:700 clamp(19px,1.65vw,24px)/1.22 var(--display);letter-spacing:-.025em;margin:0}
-.sub-step{font:400 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--hair);border-radius:4px;color:var(--low);white-space:nowrap;flex:none}
-.sub-step.opt{border-color:#c8876d;color:#8e300e;background:#fff6f2}
+.sub-form{display:flex;flex-direction:column;gap:18px}
+.sub-card{background:#fffef9;border:1px solid #d8d8ce;border-radius:14px;padding:clamp(18px,2.2vw,28px)}
+.sec-sep{margin:20px 0 16px;padding-top:16px;border-top:1px solid #e6e5dc;font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--signal)}
 [hidden]{display:none !important}
 
-.fg-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.fg{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}
+.fg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
 .fg:last-child{margin-bottom:0}
-.fg label{font:600 13.5px/1.3 var(--font);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.fg .hint{font:400 11.5px/1.4 var(--mono);color:#6a6b63}
+.fg label{font:600 13px/1.3 var(--font);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fg .hint{font:400 11px/1.35 var(--mono);color:#6a6b63}
 .fg input[type=text],.fg input[type=email],.fg input[type=number],.fg select,.fg textarea{
-  width:100%;padding:10px 13px;border:1px solid #c9c9bd;border-radius:8px;background:var(--paper);
-  font:500 14px/1.5 var(--font);color:var(--ink);transition:border-color .15s,background .15s
+  width:100%;padding:9px 12px;border:1px solid #c9c9bd;border-radius:8px;background:var(--paper);
+  font:500 13.8px/1.48 var(--font);color:var(--ink);transition:border-color .15s,background .15s
 }
-.fg textarea{resize:vertical;min-height:92px}
+.fg textarea{resize:vertical;min-height:76px}
 .fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--ink);background:#fff}
 
-.mod-pills{display:flex;flex-wrap:wrap;gap:8px}
-.mod-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #c9c8bc;border-radius:40px;background:var(--paper);font:600 12.5px/1.2 var(--font);color:#3a3c36;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-.mod-pill input{width:14px;height:14px;accent-color:var(--signal);margin:0}
+.mod-pills{display:flex;flex-wrap:wrap;gap:7px}
+.mod-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid #c9c8bc;border-radius:40px;background:var(--paper);font:600 12px/1.2 var(--font);color:#3a3c36;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.mod-pill input{width:13px;height:13px;accent-color:var(--signal);margin:0}
 .mod-pill:has(input:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
-.dropzone{
-  position:relative;border:1.5px dashed #a8a89c;border-radius:11px;padding:20px 16px;text-align:center;
-  background:#f8f6ee;transition:border-color .15s,background .15s;cursor:pointer
-}
+.dropzone{position:relative;border:1.5px dashed #a8a89c;border-radius:10px;padding:16px 14px;text-align:center;background:#f8f6ee;transition:border-color .15s,background .15s;cursor:pointer}
 .dropzone:hover,.dropzone.drag{border-color:var(--signal);background:#fff8f4}
 .dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.dropzone strong{display:block;font:700 14px/1.4 var(--display);color:var(--ink)}
-.dropzone small{display:block;margin-top:4px;font:400 11.5px/1.5 var(--mono);color:var(--low)}
+.dropzone strong{display:block;font:700 13.5px/1.4 var(--display);color:var(--ink)}
+.dropzone small{display:block;margin-top:3px;font:400 11.5px/1.45 var(--mono);color:var(--low)}
 
-.file-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.file-row{display:flex;align-items:center;gap:11px;padding:8px 11px;border:1px solid #dfdfd5;border-radius:8px;background:#fffef9}
-.file-thumb{width:38px;height:38px;border-radius:6px;object-fit:cover;background:#e4e2d7;flex:none;display:grid;place-items:center;font:600 10px var(--mono);color:#5c5d55;overflow:hidden}
+.file-list{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.file-row{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #dfdfd5;border-radius:8px;background:#fffef9}
+.file-thumb{width:34px;height:34px;border-radius:6px;background:#e4e2d7;flex:none;display:grid;place-items:center;font:600 10px var(--mono);color:#5c5d55;overflow:hidden}
 .file-thumb img{width:100%;height:100%;object-fit:cover}
 .file-info{min-width:0;flex:1}
-.file-name{font:600 13px/1.3 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.file-meta{font:400 11px/1.4 var(--mono);color:#65665e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.file-del{padding:4px 9px;border:1px solid #c9c9bd;border-radius:6px;font:600 11px var(--font);color:#8f290a;background:#fffef9}
+.file-name{font:600 12.5px/1.3 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-meta{font:400 11px/1.35 var(--mono);color:#65665e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-del{padding:4px 8px;border:1px solid #c9c9bd;border-radius:6px;font:600 11px var(--font);color:#8f290a;background:#fffef9}
 .file-del:hover{background:#c13813;color:#fff;border-color:#c13813}
 
-.checks{display:flex;flex-direction:column;gap:10px}
-.chk{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.55;color:#363833;cursor:pointer}
-.chk input{width:17px;height:17px;margin-top:2px;accent-color:var(--signal);flex:none}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}
+.chk{display:flex;align-items:flex-start;gap:8px;font-size:12.8px;line-height:1.48;color:#363833;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:2px;accent-color:var(--signal);flex:none}
+
+.opt-drawer{border:1px dashed #c6c4b7;border-radius:12px;background:#f4f1e7;padding:14px 18px}
+.opt-drawer summary{cursor:pointer;font:600 13.5px/1.4 var(--font);color:#3b3d36;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.opt-drawer summary::-webkit-details-marker{display:none}
+.opt-drawer summary::after{content:'+';font:600 16px/1 var(--mono);color:var(--signal)}
+.opt-drawer[open] summary::after{content:'−'}
+.opt-drawer-body{margin-top:14px;padding-top:14px;border-top:1px solid #dcd9cc}
 
 .sub-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn-main{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--paper);padding:13px 22px;border-radius:60px;font:700 14.5px/1.2 var(--font);transition:background .15s}
+.btn-main{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--paper);padding:13px 22px;border-radius:60px;font:700 14px/1.2 var(--font);transition:background .15s}
 .btn-main:hover{background:#bd370f}
 .btn-main:disabled{opacity:.5;cursor:not-allowed}
-.btn-sec{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:1px solid var(--ink);border-radius:60px;font:700 13.5px/1.2 var(--font);background:#fffef9;transition:background .15s,color .15s}
+.btn-sec{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border:1px solid var(--ink);border-radius:60px;font:700 13px/1.2 var(--font);background:#fffef9;transition:background .15s,color .15s}
 .btn-sec:hover{background:var(--ink);color:var(--paper)}
 .btn-sec:disabled{opacity:.5;cursor:not-allowed}
 
-.sub-status{padding:14px 16px;border-radius:10px;font:500 13.5px/1.58 var(--font);display:none}
+.sub-status{padding:13px 15px;border-radius:10px;font:500 13.5px/1.55 var(--font);display:none}
 .sub-status.show{display:block}
 .sub-status.ok{background:#e7f3ec;border:1px solid #96c7ab;color:#1d4e37}
 .sub-status.err{background:#fcebe6;border:1px solid #e4a693;color:#8e280a}
 .sub-status code{font:500 12px var(--mono);word-break:break-all}
-.sub-status a{text-decoration:underline;font-weight:700}
 
-.sub-aside{position:sticky;top:22px;display:flex;flex-direction:column;gap:16px}
-.aside-box{background:#191b19;color:var(--paper);border-radius:14px;padding:20px 22px}
-.aside-box h3{font:700 17.5px/1.25 var(--display);letter-spacing:-.02em;margin:0 0 10px}
+.sub-aside{position:sticky;top:22px;display:flex;flex-direction:column;gap:15px}
+.aside-box{background:#181a18;color:var(--paper);border-radius:14px;padding:19px 21px}
+.aside-box h3{font:700 17px/1.25 var(--display);letter-spacing:-.02em;margin:0 0 10px}
 .aside-box.light{background:#eae6d9;color:var(--ink)}
-.aside-box.light p{font-size:13px;line-height:1.6;color:#44453f}
+.aside-box.light p{font-size:13px;line-height:1.56;color:#44453f}
 .ci-checklist{display:flex;flex-direction:column;gap:6px;margin-top:8px;font:400 12px/1.4 var(--mono)}
 .ci-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:6px;background:#222421;color:#cfcfc7}
 .ci-row.pass{border-left:3px solid #4ab680}
 .ci-row.warn{border-left:3px solid #f15225}
-.ci-badge{font-size:10.5px;font-weight:700;text-transform:uppercase}
+.ci-badge{font-size:10.5px;font-weight:700;text-transform:uppercase;white-space:nowrap}
 .ci-row.pass .ci-badge{color:#67d79d}
 .ci-row.warn .ci-badge{color:#ff865c}
 
@@ -117,20 +153,19 @@
 .preview-bar>span{min-width:0;overflow-wrap:anywhere}
 .preview-copy{padding:4px 10px;border:1px solid #454741;border-radius:40px;color:#e6e4dc;font:600 11px/1.2 var(--font);white-space:nowrap;flex:none}
 .preview-copy:hover{background:var(--paper);color:var(--ink)}
-.manifest-pre{margin:0;background:#111311;color:#d5d4cb;border:1px solid #2e302b;border-radius:8px;padding:12px;font:400 11.5px/1.55 var(--mono);max-height:330px;overflow:auto;white-space:pre-wrap;word-break:break-word}
-.aside-pill{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:600 12px var(--font);padding:7px 12px;border-radius:40px;border:1px solid #484a44;color:var(--paper)}
-.aside-pill:hover{background:var(--paper);color:var(--ink)}
-.tree-code{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fffef9;border:1px solid #d5d3c6;font:400 11.5px/1.55 var(--mono);color:#2b2d28;overflow-x:auto}
+.manifest-pre{margin:0;background:#111311;color:#d5d4cb;border:1px solid #2e302b;border-radius:8px;padding:12px;font:400 11.5px/1.55 var(--mono);max-height:310px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.tree-code{margin-top:8px;padding:10px 12px;border-radius:8px;background:#fffef9;border:1px solid #d5d3c6;font:400 11.5px/1.55 var(--mono);color:#2b2d28;overflow-x:auto}
+.aside-pill{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:600 12px var(--font);padding:7px 12px;border-radius:40px;border:1px solid #9e9d91;color:var(--ink)}
+.aside-pill:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
-@media(max-width:960px){.sub-layout{grid-template-columns:1fr}.sub-aside{position:static}.sub-pillars{grid-template-columns:1fr}}
-@media(max-width:640px){.fg-grid{grid-template-columns:1fr}html[lang=zh] .sub-hero h1{font-size:clamp(31px,8.4vw,42px);line-height:1.08}}
+@media(max-width:960px){.lanes,.sub-layout{grid-template-columns:1fr}.sub-aside{position:static}}
+@media(max-width:640px){.fg-grid,.checks{grid-template-columns:1fr}html[lang=zh] .sub-hero h1{font-size:clamp(31px,8.4vw,42px);line-height:1.08}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
 <svg viewBox="0 0 0 0" width="0" height="0" aria-hidden="true" class="defs"><defs>
 <symbol viewBox="0 0 24 24" id="go"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
-<symbol viewBox="0 0 24 24" id="down"><path d="M12 2v19m-8-8 8 8 8-8" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
 <symbol viewBox="0 0 24 24" id="play"><path d="m6 3 15 9-15 9z" fill="currentColor"/></symbol>
 </defs></svg>
 
@@ -152,43 +187,79 @@
 
 <main id="main" class="wrap">
 <section class="sub-hero">
-<div class="tagline"><span></span><b data-zh="原生 HARBOR 任务工坊 · 1 PR = 1 可运行任务 · 零格式转换">Native Harbor Task Studio · 1 PR = 1 Runnable Task</b></div>
-<h1><span data-zh="原生 Harbor 投稿工坊">Harbor Task Studio</span><span class="end">.</span></h1>
-<p class="lead" data-zh="直接生成与 Detective Dojo 评测引擎完全对齐的原生 Harbor 任务目录（task.toml、instruction.md、verifier.md、meta.json 与 environment/inputs/）：CI 自动解析 TOML 并核验沙箱/工作区契约，合入即可直接执行 harbor run；小文件直提 GitHub PR，大视频/音频/3D 文件直走 Hugging Face 数据集 PR。">Build a drop-in native Harbor task folder (task.toml, instruction.md, verifier.md, meta.json, and environment/inputs/) aligned directly with our sandbox runner. CI parses task.toml and verifies the /app/inputs/ to /logs/artifacts/ contract so merged PRs run in Harbor with zero manual conversion.</p>
-<div class="sub-hero-links">
-<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer"><span data-zh="Harbor 出题规范 (TASK_DESIGN.md)">TASK_DESIGN.md ↗</span></a>
-<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><span data-zh="PR 贡献指南 (CONTRIBUTING.md)">CONTRIBUTING.md ↗</span></a>
-<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/tree/main/tasks/EXAMPLE-acoustic-watch-rate" target="_blank" rel="noopener noreferrer"><span data-zh="标准 Harbor 示例目录">Example Harbor Task ↗</span></a>
-<a href="https://huggingface.co/datasets/Detective-Dojo/DD78/discussions/new?pull_request=true" target="_blank" rel="noopener noreferrer"><span data-zh="大文件直走 HF Dataset PR">HF Dataset PR ↗</span></a>
+<div class="tagline"><span></span><b data-zh="AI 原生一键供题 · AGENT SKILL · 一键 CLI · 原生 HARBOR 任务">Agent-First Contribution · Skill · CLI · Native Harbor</b></div>
+<h1><span data-zh="一键贡献一道新题">Contribute a Case</span><span class="end">.</span></h1>
+<p class="lead" data-zh="告别繁琐表单与人工按体积拆分文件。把你的真实视频、照片、音频或 3D 线索交给我们的 Agent Skill 或一键 CLI：自动扫描并抹除 EXIF/GPS 隐私元数据、生成可直接 harbor run 的原生任务目录、大视频无感托管至 Hugging Face 并锁定 SHA-256，一条命令开出 GitHub PR。">Skip manual file-size math and boilerplate forms. Hand your raw video, photo, audio, or 3D clues to our Agent Skill or one-command CLI—it scrubs EXIF/GPS privacy metadata, scaffolds a runnable native Harbor task, transparently hosts heavy media on Hugging Face with SHA-256 locks, and opens your GitHub PR.</p>
+
+<div class="lanes">
+<div class="lane dark">
+<span class="lane-k" data-zh="01 / 推荐 · 兼容 CLAUDE CODE · CODEX · ANTIGRAVITY · CURSOR">01 / RECOMMENDED · CLAUDE CODE · CODEX · ANTIGRAVITY · CURSOR</span>
+<h2 data-zh="装一个 Agent Skill，一句话自动出题提 PR">Agent Skill · 1 sentence to PR</h2>
+<p data-zh="给你的编程 Agent 安装标准 SKILL.md：它会自动检查素材元数据、辅助清隐私、对话补全题面与二值裁判规则、校验 Harbor 契约并自动提 PR。">Install our standard SKILL.md into your coding agent. It inspects your local media, scrubs privacy tags, interviews you for the question &amp; binary verifier, validates the Harbor folder, and submits the PR.</p>
+<div class="cmd-box">
+<div class="cmd-head"><span data-zh="安装 Skill（复制即用）">INSTALL SKILL</span><button type="button" class="copy-pill" data-copy-target="skillInstallCode" data-zh="复制命令">Copy</button></div>
+<pre id="skillInstallCode" class="cmd-pre">npx skills add Detective-Dojo/Detective-Dojo</pre>
 </div>
-<div class="sub-pillars">
-<div class="sub-pillar"><span data-zh="01 / 原生 Harbor 格式">01 / Native Harbor</span><strong data-zh="合入即评测，告别空壳与二次搬运">Merge straight into Harbor, zero re-authoring</strong><p data-zh="每个 PR 交付完整的 tasks/&lt;track&gt;-&lt;slug&gt;/ 目录：标准 task.toml（schema_version = &quot;1.4&quot;、独立裁判容器）+ instruction.md 工作区契约 + verifier.md 二值规则。">Each PR ships a complete tasks/&lt;track&gt;-&lt;slug&gt;/ directory with task.toml (schema_version = "1.4", separate verifier), Harbor workspace instruction.md, and strict binary verifier.md.</p></div>
-<div class="sub-pillar"><span data-zh="02 / 按体量双通道">02 / Size-Smart Transport</span><strong data-zh="小素材进 GitHub，大视频直走 HF 文件树">GitHub for ≤5 MB, Hugging Face PR for heavy media</strong><p data-zh="≤5 MB 的图片/音频/日志可直接打包进 environment/inputs/ 提 GitHub PR；超大原视频、48 kHz WAV 或 3D 模型直走 HF 原生大文件树，不再塞笨重大压缩包。">Commit ≤5 MB inputs directly under environment/inputs/ on GitHub, or push heavy raw video, audio, and 3D assets via a Hugging Face Dataset PR without giant monolithic zips.</p></div>
-<div class="sub-pillar"><span data-zh="03 / 二值裁判 + 隐私护栏">03 / Binary &amp; Privacy Guard</span><strong data-zh="TOML 自动校验 + 逐帧隐私自查">tomllib CI checks + frame-by-frame redaction</strong><p data-zh="GitHub Actions 自动用 tomllib 核验隔离参数与金丝雀串，并强制四项版权、隐私打码与人工复核声明；合入保留完整 Git 署名。">GitHub Actions parses task.toml with tomllib, enforces separate no-network verifiers and canary strings, and requires four originality/privacy attestations.</p></div>
+<div class="cmd-box">
+<div class="cmd-head"><span data-zh="随后直接对 Agent 说">THEN TELL YOUR AGENT</span><button type="button" class="copy-pill" data-copy-target="skillPromptText" data-zh="复制话术">Copy</button></div>
+<p id="skillPromptText" class="prompt-quote" data-zh="“使用 detective-dojo-contribute 把 ./my_clues/ 里的视频做成 Detective Dojo 原生 Harbor 题目，自动清理 EXIF/GPS 隐私元数据并帮我提交 PR。”">“Use detective-dojo-contribute to inspect ./my_clues/, scrub EXIF/GPS metadata, scaffold a native Harbor task, and open a PR.”</p>
+</div>
+<div class="lane-links">
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/skills/detective-dojo-contribute/SKILL.md" target="_blank" rel="noopener noreferrer"><span data-zh="查看 SKILL.md ↗">View SKILL.md ↗</span></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/tree/main/tasks/EXAMPLE-acoustic-watch-rate" target="_blank" rel="noopener noreferrer"><span data-zh="标准 Harbor 示例 ↗">Example Task ↗</span></a>
+</div>
+</div>
+
+<div class="lane light">
+<span class="lane-k" data-zh="02 / 一键 CLI · 零第三方依赖 · PYTHON 3.11+ STDLIB">02 / ONE-COMMAND CLI · ZERO DEPS · PYTHON 3.11+</span>
+<h2 data-zh="dd-submit 终端一行命令，全自动透明托管">dd-submit CLI · zero manual splitting</h2>
+<p data-zh="直接用 uvx 零安装运行，无需手动分拣小文件或大视频：内置纯 Python JPEG/PNG EXIF 剥离与 lossless ffmpeg 脱敏，大素材自动上传 HF 并回填 SHA-256。">Run zero-install via uvx. Built-in pure-Python EXIF/GPS scrubber + lossless ffmpeg metadata stripping, live Harbor validation, and automatic Hugging Face hosting for heavy raw videos/audio.</p>
+<div class="cmd-box">
+<div class="cmd-head"><span data-zh="初始化 + 脱敏 + 一键提 PR">INIT · SCRUB · SUBMIT</span><button type="button" class="copy-pill" data-copy-target="cliRunCode" data-zh="复制命令">Copy</button></div>
+<pre id="cliRunCode" class="cmd-pre">uv tool install git+https://github.com/Detective-Dojo/Detective-Dojo
+dd-submit init ./my_clues --scrub
+dd-submit submit ./tasks/&lt;task-id&gt;</pre>
+</div>
+<div class="lane-pills">
+<span class="lane-pill" data-zh="自动清 EXIF / GPS">Auto EXIF/GPS scrub</span>
+<span class="lane-pill" data-zh="大视频无感托管 HF">Auto HF large-media lock</span>
+<span class="lane-pill" data-zh="Harbor tomllib + TaskConfig 校验">Harbor validation</span>
+<span class="lane-pill" data-zh="可选本地模型自测">Optional harbor run</span>
+</div>
+<div class="lane-links">
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/src/dd_submit/__init__.py" target="_blank" rel="noopener noreferrer"><span data-zh="查看 CLI 源码 ↗">CLI Source ↗</span></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer"><span data-zh="出题规范 (TASK_DESIGN.md) ↗">TASK_DESIGN.md ↗</span></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><span data-zh="贡献指南 ↗">CONTRIBUTING.md ↗</span></a>
+</div>
+</div>
 </div>
 </section>
 
+<div class="web-head" id="web-builder">
+<div>
+<span class="lane-k" data-zh="03 / 备选 · 免装任何工具">03 / OPTIONAL · ZERO TERMINAL SETUP</span>
+<h2 data-zh="浏览器极简打包器">Web Quick Packager</h2>
+</div>
+<p data-zh="不想开终端？填完下面一张精简卡片即可一键导出可直接跑 Harbor 的标准目录包（.zip），解压后随时交由 dd-submit 或 git 提 PR。">Prefer a visual interface? Fill this single compact card to export a runnable native Harbor task folder (.zip) ready for harbor run or dd-submit submit.</p>
+</div>
+
 <div class="sub-layout">
 <form id="caseForm" class="sub-form" novalidate>
-
 <div class="sub-card">
-<div class="sub-card-head">
-<h2 data-zh="Harbor 任务配置、题型与三大支柱">Harbor Config, Track &amp; Pillar</h2>
-<span class="sub-step">STEP 01 / 04</span>
-</div>
 <div class="fg-grid">
 <div class="fg">
-<label for="caseTitle"><span data-zh="英文题目标题 *">Task Title (EN) *</span><span class="hint" data-zh="生成 detective-dojo/<task_id>">Generates task_id</span></label>
+<label for="caseTitle"><span data-zh="英文题目标题 *">Task Title (EN) *</span></label>
 <input id="caseTitle" type="text" required placeholder="e.g. Mechanical watch rate from contact mic audio">
 </div>
 <div class="fg">
 <label for="caseTitleZh"><span data-zh="中文标题（可选）">Chinese Title (Optional)</span></label>
-<input id="caseTitleZh" type="text" placeholder="例如：接触式麦克风录音测定机械表走时误差">
+<input id="caseTitleZh" type="text" placeholder="例如：接触式麦克风测定机械表走时误差">
 </div>
 </div>
+
 <div class="fg-grid">
 <div class="fg">
-<label for="caseTrack"><span data-zh="六大推理题型 *">Reasoning Track *</span></label>
+<label for="caseTrack"><span data-zh="推理题型 *">Track *</span></label>
 <select id="caseTrack" required>
 <option value="transcription" data-zh="文字与转写 (transcription)">Language &amp; transcription</option>
 <option value="sequences" data-zh="动作与时序 (sequences)">Sequences &amp; events</option>
@@ -199,7 +270,7 @@
 </select>
 </div>
 <div class="fg">
-<label for="casePillar"><span data-zh="前沿推理支柱 *">Difficulty Pillar *</span></label>
+<label for="casePillar"><span data-zh="难点支柱 *">Difficulty Pillar *</span></label>
 <select id="casePillar" required>
 <option value="inversion" data-zh="隐状态反演 (inversion)">Hidden-State Inversion</option>
 <option value="forensics" data-zh="跨模态物理取证 (forensics)">Cross-Modal Forensics</option>
@@ -207,9 +278,10 @@
 </select>
 </div>
 </div>
+
 <div class="fg-grid">
 <div class="fg">
-<label for="caseNetwork"><span data-zh="联网策略 (research_policy) *">Research Policy *</span></label>
+<label for="caseNetwork"><span data-zh="联网策略 *">Research Policy *</span></label>
 <select id="caseNetwork" required>
 <option value="offline" data-zh="离线自洽 (offline)">Offline (self-contained)</option>
 <option value="independent-web" data-zh="允许独立检索 (independent-web)">Web-enabled (independent research)</option>
@@ -217,18 +289,18 @@
 </select>
 </div>
 <div class="fg">
-<label for="caseOutput"><span data-zh="Harbor 交付物契约 *">Deliverable Contract *</span></label>
+<label for="caseOutput"><span data-zh="交付物契约 *">Deliverable *</span></label>
 <select id="caseOutput" required>
-<option value="text" data-zh="精确文本 / 数值 (/logs/artifacts/answer.txt)">Exact text/value (/logs/artifacts/answer.txt)</option>
-<option value="one-image" data-zh="必交 1 张复原图 (/logs/artifacts/reconstruction.png)">1 reconstructed image (reconstruction.png)</option>
-<option value="one-image-and-text" data-zh="复原图 + 文本 (image + answer.txt)">1 reconstructed image + answer.txt</option>
-<option value="evidence-alternatives" data-zh="多证据核验 (answer.txt + artifacts)">Verified evidence artifacts</option>
+<option value="text" data-zh="精确文本 / 数值 (answer.txt)">Exact text/value (answer.txt)</option>
+<option value="one-image" data-zh="单张复原图 (reconstruction.png)">1 reconstructed image (reconstruction.png)</option>
+<option value="one-image-and-text" data-zh="复原图 + 文本">1 reconstructed image + answer.txt</option>
+<option value="evidence-alternatives" data-zh="多证据核验">Verified evidence artifacts</option>
 </select>
 </div>
 </div>
-<div class="fg-grid">
+
 <div class="fg">
-<label><span data-zh="输入模态 *（至少选 1 项）">Input Modalities *</span></label>
+<label><span data-zh="输入模态 *">Input Modalities *</span></label>
 <div class="mod-pills" id="modPills">
 <label class="mod-pill"><input type="checkbox" value="video"> <span data-zh="视频">Video</span></label>
 <label class="mod-pill"><input type="checkbox" value="image"> <span data-zh="图像">Image</span></label>
@@ -237,135 +309,88 @@
 <label class="mod-pill"><input type="checkbox" value="toolpath"> <span data-zh="轨迹/日志">Toolpath/CSV</span></label>
 </div>
 </div>
-<div class="fg">
-<label for="caseTimeout"><span data-zh="超时 (秒) · 文件数 · 语言/单位">Timeout (s) · Files · Script</span></label>
-<div style="display:grid;grid-template-columns:86px 64px 1fr;gap:7px">
-<input id="caseTimeout" type="number" min="300" max="7200" step="300" value="3600" aria-label="Timeout seconds">
-<input id="caseFileCount" type="number" min="1" max="50" value="1" aria-label="File count">
-<input id="caseLang" type="text" placeholder="English / Numeric">
-</div>
-</div>
-</div>
-</div>
 
-<div class="sub-card">
-<div class="sub-card-head">
-<h2 data-zh="Harbor 题面 (instruction.md) 与二值裁判 (verifier.md)">Solver Instruction &amp; Binary Verifier</h2>
-<span class="sub-step">STEP 02 / 04</span>
-</div>
+<div class="sec-sep" data-zh="题面 (instruction.md) 与严格二值裁判 (verifier.md)">PROMPT &amp; BINARY VERIFIER</div>
 <div class="fg">
-<label for="caseSummaryEn"><span data-zh="一句话公开摘要 (EN, 写入 meta.json 与浏览卡片) *">One-Sentence Public Summary (EN) *</span><span class="hint" data-zh="≥12 字符">≥12 chars</span></label>
+<label for="caseSummaryEn"><span data-zh="一句话核心问题 (EN) *">One-Sentence Question Summary (EN) *</span><span class="hint" data-zh="≥12 字符 · 自动同步至 instruction.md">≥12 chars</span></label>
 <textarea id="caseSummaryEn" required rows="2" placeholder="e.g. Measure the nominal beat rate (vph), signed daily rate error (s/day), and beat error (ms) of a resting mechanical watch from a mono recording."></textarea>
 </div>
 <div class="fg">
-<label for="caseSummaryZh"><span data-zh="一句话中文摘要（可选）">One-Sentence Summary (ZH, Optional)</span></label>
-<textarea id="caseSummaryZh" rows="2" placeholder="例如：基于单声道录音，精确测定平放机械表的名义振频、日差（秒/天）与偏振误差（毫秒）。"></textarea>
+<label for="caseInstruction"><span data-zh="补充解题细节（可选，自动补全 /app/inputs/ 与 /logs/artifacts/ 工作区契约）">Extra Solver Instructions (Optional)</span></label>
+<textarea id="caseInstruction" rows="2" placeholder="Leave blank to reuse the summary above. Workspace paths (/app/inputs/, /logs/artifacts/) are appended automatically."></textarea>
 </div>
 <div class="fg">
-<label for="caseInstruction"><span data-zh="完整解题题面 (自动补全 Harbor /app/inputs/ 与 /logs/artifacts/ 块) *">Solver Task Instruction (instruction.md body) *</span><span class="hint" data-zh="留空则自动用上方英文摘要填充">Auto-appends Harbor ## Workspace block</span></label>
-<textarea id="caseInstruction" rows="3" placeholder="Exact question seen by the solver inside Harbor. Refer to clue files under /app/inputs/ and specify exact output units or format."></textarea>
-</div>
-<div class="fg">
-<label for="caseRubric"><span data-zh="严格二值核验规则 (verifier.md) *">Strict Binary Verification Rules (verifier.md) *</span><span class="hint" data-zh="CLEAN PASS=1 vs FAIL=0">Objective tolerances / landmarks</span></label>
-<textarea id="caseRubric" required rows="4" placeholder="Define exact PASS vs. FAIL tolerances, required fields/units, spatial alignment constraints, or deterministic verification checks."></textarea>
-</div>
-<div class="fg-grid">
-<div class="fg">
-<label for="caseModelsTested"><span data-zh="已自测的前沿模型（逗号分隔）">Frontier Models Self-Tested</span></label>
-<input id="caseModelsTested" type="text" placeholder="e.g. GPT-6.3-Astra, Gemini-4-Neon">
-</div>
-<div class="fg">
-<label for="caseAiDisclosure"><span data-zh="AI 辅助披露 (ai_disclosure)">AI Assistance Disclosure</span></label>
-<input id="caseAiDisclosure" type="text" placeholder="e.g. None (task human-reviewed)">
-</div>
-</div>
-<div class="fg">
-<label for="caseFailure"><span data-zh="前沿模型翻车现象说明">Observed Frontier Failure Modes</span></label>
-<textarea id="caseFailure" rows="2" placeholder="How did frontier models fail (e.g., >40 s/day rate drift, wrong spatial topology, hallucinated transcript)?"></textarea>
-</div>
+<label for="caseRubric"><span data-zh="二值核验规则 (CLEAN PASS=1 vs FAIL=0) *">Binary Verification Rules (verifier.md) *</span></label>
+<textarea id="caseRubric" required rows="3" placeholder="Define exact tolerances, required units/script, or spatial alignment landmarks for CLEAN PASS = 1 vs FAIL = 0."></textarea>
 </div>
 
-<div class="sub-card">
-<div class="sub-card-head">
-<h2 data-zh="贡献者署名与四项 CI 强制声明">Contributor Credit &amp; CI Attestations</h2>
-<span class="sub-step">STEP 03 / 04</span>
-</div>
-<div class="fg-grid">
+<div class="sec-sep" data-zh="线索素材 · 署名 · 四项隐私声明">CLUES, CREDIT &amp; PRIVACY CHECK</div>
 <div class="fg">
-<label for="authorName"><span data-zh="姓名 / GitHub ID *">Name or GitHub Handle *</span></label>
-<input id="authorName" type="text" required placeholder="e.g. Jane Doe (@janedoe)">
-</div>
-<div class="fg">
-<label for="authorOrg"><span data-zh="机构 / 单位（可选）">Affiliation (Optional)</span></label>
-<input id="authorOrg" type="text" placeholder="e.g. University / Independent Researcher">
-</div>
-</div>
-<div class="fg-grid">
-<div class="fg">
-<label for="authorCredit"><span data-zh="署名意愿">Attribution Preference</span></label>
-<select id="authorCredit">
-<option value="coauthor-and-credit" data-zh="公开署名并参与论文/基准共创">Credit my name &amp; consider for co-authorship</option>
-<option value="credit-only" data-zh="仅公开鸣谢署名">Public acknowledgment only</option>
-<option value="anonymous" data-zh="匿名贡献">Keep anonymous</option>
-</select>
-</div>
-<div class="fg">
-<label for="authorEmail"><span data-zh="私密联系邮箱（绝不写入公开 PR）">Private Contact Email (Never in public PR)</span></label>
-<input id="authorEmail" type="email" placeholder="Optional · kept strictly local">
-</div>
-</div>
-<div class="checks">
-<label class="chk"><input type="checkbox" id="chkOriginal" required><span><strong data-zh="原创与合法授权：">original_and_rights_cleared: </strong><span data-zh="所有线索素材为本人原创采集或已获合法授权，未侵犯第三方版权。">All clue media is original or rights-cleared with no third-party copyright infringement.</span></span></label>
-<label class="chk"><input type="checkbox" id="chkPrivacy" required><span><strong data-zh="逐帧隐私与脱敏自查：">privacy_verified: </strong><span data-zh="已逐帧核查全部图片/视频/音频，不含未打码工牌、证件、人脸、地址或个人元信息。">Inspected every image/video/audio clue to ensure zero unmasked badges, faces, addresses, IDs, or personal metadata.</span></span></label>
-<label class="chk"><input type="checkbox" id="chkVerifiable" required><span><strong data-zh="客观二值可核验：">objectively_verifiable: </strong><span data-zh="本题具备无歧义的 PASS/FAIL 标准，可在隔离 Harbor 裁判容器中独立复现判定。">The task admits an objective, unambiguous binary PASS/FAIL verdict in an isolated verifier container.</span></span></label>
-<label class="chk"><input type="checkbox" id="chkHuman" required><span><strong data-zh="人工完整复核：">human_reviewed: </strong><span data-zh="本人已人工通检 task.toml、instruction.md、verifier.md 与难度记录，符合单任务 PR 规范。">I have manually reviewed task.toml, instruction.md, verifier.md, and difficulty claims for this single-task PR.</span></span></label>
-</div>
-</div>
-
-<div class="sub-card optional">
-<div class="sub-card-head">
-<h2 data-zh="线索素材挂接（直接进 Harbor 目录，或大文件本地 SHA-256 密封）">Clue Media &amp; Optional Private Ground-Truth Vault</h2>
-<span class="sub-step opt">STEP 04 · MEDIA</span>
-</div>
-<p style="font-size:13.5px;line-height:1.58;color:#4a4c44;margin-bottom:14px" data-zh="在此挂载线索文件后，文件名会自动写入 instruction.md：单文件 ≤5 MB 可直接随 Harbor 任务文件夹打包进 environment/inputs/ 提 GitHub PR；超大原视频/音频/3D 建议通过 Hugging Face Dataset PR 提交，或在此封装本地私有密封包并把 SHA-256 自动写入 meta.json。">Attached clue filenames automatically appear in instruction.md. Files ≤5 MB can be packaged straight into environment/inputs/ inside the Harbor task folder for GitHub PRs; for large raw video/audio/3D files, submit via Hugging Face Dataset PR or build an optional local SHA-256 vault below.</p>
-<div class="fg-grid">
-<div class="fg">
-<label><span data-zh="线索文件 (environment/inputs/)">Clue Files (environment/inputs/)</span></label>
+<label><span data-zh="挂载线索文件（可选 · 自动写入 environment/inputs/）">Attach Clue Files (Optional · packaged into environment/inputs/)</span></label>
 <div class="dropzone" id="inputDrop">
 <input id="inputFiles" type="file" multiple accept="image/*,video/*,audio/*,.glb,.gltf,.ply,.obj,.stl,.pcd,.csv,.gcode,.json,.txt,.pdf,.zip">
-<strong data-zh="拖拽或点击添加线索素材">Drop clue files or click</strong>
-<small data-zh="≤5 MB 可直入 GitHub Harbor 目录 · >5 MB 推荐 HF PR">≤5 MB fits GitHub · >5 MB via HF PR</small>
+<strong data-zh="拖拽或点击添加线索素材（不限类型）">Drop clue files or click</strong>
+<small data-zh="视频 / 图像 / 音频 / 3D / 日志均可；解压后运行 dd-submit submit 自动透明托管大素材">Video, image, audio, 3D, or logs · run dd-submit submit to auto-host large media</small>
 </div>
 <div class="file-list" id="inputList"></div>
 </div>
+
+<div class="fg-grid" style="margin-top:12px">
 <div class="fg">
-<label><span data-zh="私有参考图 / 裁判真值（仅进本地密封包，绝不入公开 PR）">Private Reference Media (Local vault only)</span></label>
+<label for="authorName"><span data-zh="出题人姓名 / GitHub ID *">Contributor / GitHub Handle *</span></label>
+<input id="authorName" type="text" required placeholder="e.g. Jane Doe (@janedoe)">
+</div>
+<div class="fg">
+<label for="authorOrg"><span data-zh="机构 / 前沿模型翻车记录（可选）">Affiliation or Frontier Failure Note (Optional)</span></label>
+<input id="authorOrg" type="text" placeholder="e.g. Open Lab · GPT/Gemini off by >30 s/day">
+</div>
+</div>
+
+<div class="checks">
+<label class="chk"><input type="checkbox" id="chkOriginal" required><span data-zh="素材原创或已获合法授权">Original or rights-cleared clue media</span></label>
+<label class="chk"><input type="checkbox" id="chkPrivacy" required><span data-zh="已自查隐私打码且清理敏感元数据">Privacy &amp; PII checked (no unmasked faces/IDs)</span></label>
+<label class="chk"><input type="checkbox" id="chkVerifiable" required><span data-zh="具备客观无歧义的二值裁判标准">Objective binary PASS/FAIL verifier rules</span></label>
+<label class="chk"><input type="checkbox" id="chkHuman" required><span data-zh="已人工复核，符合单任务 PR 规范">Human-reviewed single-task Harbor PR</span></label>
+</div>
+</div>
+
+<details class="opt-drawer">
+<summary data-zh="高级选项：私有真值本地 SHA-256 密封包 / 完整模型自测记录（绝不写入公开 PR）">Advanced: Local Private Ground-Truth SHA-256 Vault &amp; Self-Test Metadata</summary>
+<div class="opt-drawer-body">
+<div class="fg-grid">
+<div class="fg">
+<label for="caseModelsTested"><span data-zh="自测模型（逗号分隔）">Frontier Models Self-Tested</span></label>
+<input id="caseModelsTested" type="text" placeholder="e.g. GPT-6.3-Astra, Gemini-4-Neon">
+</div>
+<div class="fg">
+<label for="authorEmail"><span data-zh="私密邮箱（仅进本地密封包）">Private Email (Local vault only)</span></label>
+<input id="authorEmail" type="email" placeholder="Never written to public PR">
+</div>
+</div>
+<div class="fg">
+<label for="caseGT"><span data-zh="私有标准答案 Ground Truth（仅进本地密封包）">Private Ground Truth (Local vault only)</span></label>
+<textarea id="caseGT" rows="2" placeholder="Optional: kept strictly inside local vault_manifest.json."></textarea>
+</div>
+<div class="fg">
+<label><span data-zh="私有参考图（可选）">Private Reference Media (Optional)</span></label>
 <div class="dropzone" id="gtDrop">
 <input id="gtFiles" type="file" multiple accept="image/*,video/*,.pdf,.txt,.json">
-<strong data-zh="拖拽或点击添加私有参考图（可选）">Drop private reference files (optional)</strong>
-<small data-zh="仅用于 Stage 2 独立裁判">Used exclusively by Stage 2 verifier</small>
+<strong data-zh="添加私有裁判参考文件">Drop private reference files</strong>
+<small data-zh="仅用于 Stage 2 独立裁判">Stage 2 isolated verifier only</small>
 </div>
 <div class="file-list" id="gtList"></div>
 </div>
-</div>
-<div class="fg" style="margin-top:14px">
-<label for="caseGT"><span data-zh="私有标准答案 Ground Truth（仅进本地密封包，绝不入公开 PR）">Private Ground Truth Answer (Local vault only)</span></label>
-<textarea id="caseGT" rows="2" placeholder="Optional: exact ground truth kept strictly inside local vault_manifest.json."></textarea>
-</div>
-<label class="chk" style="margin-top:10px"><input type="checkbox" id="chkEmbedSmall" checked><span data-zh="下载 Harbor 任务文件夹包时，自动把 ≤5 MB 的线索文件放进 tasks/&lt;task_id&gt;/environment/inputs/（开箱即用 harbor run）">Embed attached ≤5 MB clue files directly under tasks/&lt;task_id&gt;/environment/inputs/ when exporting the Harbor folder</span></label>
-<div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-<button type="button" id="buildPrivateZipBtn" class="btn-sec"><span data-zh="可选：生成本地私有密封包 (.zip) 并注入 SHA-256">Optional: Seal Private Vault (.zip) &amp; Inject SHA-256</span></button>
-<button type="button" id="directSendBtn" class="btn-sec" hidden><span data-zh="直传私有评审通道">Send to Private Intake</span></button>
+<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<button type="button" id="buildPrivateZipBtn" class="btn-sec"><span data-zh="生成本地私有密封包 (.zip) 并注入 SHA-256">Seal Local Private Vault (.zip) &amp; Inject SHA-256</span></button>
 <span id="vaultBadge" style="font:400 11.5px/1.4 var(--mono);color:#5c5d55"></span>
 </div>
 </div>
+</details>
 
 <div id="subStatus" class="sub-status" role="status" aria-live="polite"></div>
 
 <div class="sub-actions">
-<button type="submit" id="downloadPrFolderBtn" class="btn-main"><span data-zh="1. 导出可直接跑 Harbor 的任务目录 (.zip)">1. Export Runnable Harbor Task Folder (.zip)</span></button>
-<button type="button" id="openPrBtn" class="btn-sec"><span data-zh="2. GitHub 网页新建 task.toml PR ↗">2. Open GitHub PR (task.toml) ↗</span></button>
-<a id="openHfPrBtn" class="btn-sec" href="https://huggingface.co/datasets/Detective-Dojo/DD78/discussions/new?pull_request=true" target="_blank" rel="noopener noreferrer"><span data-zh="3. 大文件走 HF Dataset PR ↗">3. Open HF Dataset PR ↗</span></a>
+<button type="submit" id="downloadPrFolderBtn" class="btn-main"><span data-zh="导出可直接跑 Harbor 的任务目录 (.zip)">Export Runnable Harbor Task (.zip)</span></button>
 <button type="button" id="copyPrBodyBtn" class="btn-sec"><span data-zh="复制 PR 正文">Copy PR Body</span></button>
 </div>
 </form>
@@ -377,38 +402,25 @@
 </div>
 
 <div class="aside-box">
-<h3 data-zh="实时生成原生 Harbor 文件（5 份）">Live Native Harbor Files</h3>
+<h3 data-zh="实时生成原生 Harbor 文件">Live Native Harbor Files</h3>
 <div class="preview-tabs" id="previewTabs" role="tablist">
 <button type="button" role="tab" data-tab="toml" aria-selected="true">task.toml</button>
 <button type="button" role="tab" data-tab="instruction" aria-selected="false">instruction.md</button>
 <button type="button" role="tab" data-tab="verifier" aria-selected="false">verifier.md</button>
 <button type="button" role="tab" data-tab="meta" aria-selected="false">meta.json</button>
-<button type="button" role="tab" data-tab="pr" aria-selected="false">PR Body</button>
 </div>
 <div class="preview-bar">
 <span id="previewPath">tasks/measurement-new-task/task.toml</span>
-<button type="button" id="copyActiveTabBtn" class="preview-copy" data-zh="复制当前文件">Copy file</button>
+<button type="button" id="copyActiveTabBtn" class="preview-copy" data-zh="复制文件">Copy file</button>
 </div>
 <pre id="manifestPreview" class="manifest-pre"></pre>
-<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:12px">
-<a id="ghTomlLink" href="#" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0">task.toml ↗</a>
-<a id="ghInstLink" href="#" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0">instruction.md ↗</a>
-<a id="ghVerLink" href="#" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0">verifier.md ↗</a>
-<a id="ghMetaLink" href="#" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0">meta.json ↗</a>
-</div>
 </div>
 
 <div class="aside-box light">
-<h3 data-zh="标准原生 Harbor 目录结构">Native Harbor Folder Layout</h3>
-<p data-zh="导出后解压到仓库根目录即可提 PR 或直接用 harbor run 验证：">Unzip into your fork root to open a single-task PR, or run directly with Harbor:</p>
-<pre id="treePreview" class="tree-code">tasks/&lt;track&gt;-&lt;slug&gt;/
-├── task.toml          (schema_version = "1.4")
-├── instruction.md     (/app/inputs/ → /logs/artifacts/)
-├── verifier.md        (strict binary {0,1} rules)
-├── meta.json          (dd-harbor-task-v1 + canary)
-└── environment/inputs/(≤5 MB in Git; >5 MB via HF PR)</pre>
-<div id="deliveryHint" style="margin-top:10px;font:400 11.5px/1.5 var(--mono);color:#5c5d55"></div>
-<a href="../" class="aside-pill" id="backHomeBtn" style="color:var(--ink);border-color:#9e9d91"><span data-zh="← 返回 Detective Dojo 主页">← Back to Detective Dojo</span></a>
+<h3 data-zh="导出后一步提交">Submit After Export</h3>
+<p data-zh="解压目录包后，直接运行一行 dd-submit 自动清隐私、托管大素材并开出 GitHub PR：">Unzip the exported folder and run one command to scrub metadata, auto-host large media, and open your PR:</p>
+<pre id="treePreview" class="tree-code">dd-submit submit ./tasks/measurement-new-task</pre>
+<a href="../" class="aside-pill" id="backHomeBtn"><span data-zh="← 返回 Detective Dojo 主页">← Back to Detective Dojo</span></a>
 </div>
 </aside>
 </div>
@@ -420,9 +432,9 @@
 <a class="logo" href="../"><img src="../mark.svg" width="35" height="35" alt="">Detective Dojo</a>
 <div class="foot-links">
 <a href="../"><span data-zh="主页">Homepage</span><svg class="ico"><use href="#go"/></svg></a>
-<a href="../watch/"><span data-zh="预告片 V8">Teaser V8</span><svg class="ico"><use href="#go"/></svg></a>
-<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io" target="_blank" rel="noopener noreferrer"><span>GitHub Repo</span><svg class="ico"><use href="#go"/></svg></a>
-<a href="https://huggingface.co/datasets/Detective-Dojo/DD78" target="_blank" rel="noopener noreferrer"><span>HF Dataset</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/skills/detective-dojo-contribute/SKILL.md" target="_blank" rel="noopener noreferrer"><span>Agent Skill</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/src/dd_submit/__init__.py" target="_blank" rel="noopener noreferrer"><span>dd-submit CLI</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>GitHub Repo</span><svg class="ico"><use href="#go"/></svg></a>
 </div>
 </div>
 <div class="foot-bottom">

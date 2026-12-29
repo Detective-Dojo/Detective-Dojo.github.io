@@ -54,7 +54,7 @@
 <p class="lead" data-zh="听不见的吉他，看不见的键盘，被揉成一团的画。只凭剩下的线索，AI 能还原多少？">A silent guitar. A keyboard out of frame. A picture crushed into a ball. How much can AI recover from the clues left behind?</p>
 <div class="cta"><a class="primary" href="#practice"><span data-zh="来试一题">Try a case</span><svg class="ico"><use href="#down"/></svg></a><a class="secondary" href="./watch/" id="heroTrailer"><span data-zh="看英文先导片">Watch teaser</span><svg class="ico ico-play"><use href="#play"/></svg></a><a class="secondary" href="#protocol"><span data-zh="如何评测">How we score</span><svg class="ico"><use href="#down"/></svg></a></div>
 <div class="eco-links" aria-label="Project links">
-<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg class="ico"><use href="#go"/></svg></a>
 <a href="https://huggingface.co/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>Hugging Face</span><svg class="ico"><use href="#go"/></svg></a>
 <a href="https://huggingface.co/spaces/Detective-Dojo/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span data-zh="HF 演示空间">HF Space</span><svg class="ico"><use href="#go"/></svg></a>
 <a href="./submit/" id="heroSubmit" class="eco-pr"><span data-zh="投稿新题 / PR">Submit Case · PR</span><svg class="ico"><use href="#go"/></svg></a>
@@ -216,7 +216,7 @@
 <div class="dist-wanted">
 <div class="dist-wanted-head">
 <span data-zh="社区 PR 急需方向 · 1 PR = 1 Task">Wanted Community PRs · 1 PR = 1 Task</span>
-<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer" data-zh="出题规范 ↗">TASK_DESIGN.md ↗</a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer" data-zh="出题规范 ↗">TASK_DESIGN.md ↗</a>
 </div>
 <div class="dist-wanted-tags" id="distWantedTags">
 <a href="./submit/?track=spatial&amp;pillar=spatial" data-zh="3D 点云与网格 (当前 2 题)">3D geometry &amp; point clouds (2)</a>
@@ -288,21 +288,28 @@ harbor run -p ./dd78/tasks -a codex -m &lt;model&gt;</code></pre>
 </section>
 
 <section id="contribute" class="wrap chapter contribute">
-<div class="eyebrow"><span>05</span><span data-zh="开放征题 · 1 PR = 1 原生 HARBOR 任务">Open Call for Cases · 1 PR = 1 Native Harbor Task</span></div>
+<div class="eyebrow"><span>05</span><span data-zh="开放征题 · AGENT SKILL · 一键 CLI · 原生 HARBOR 任务">Open Call for Cases · Agent Skill · One-Command CLI</span></div>
 <div class="contrib-box">
 <div>
-<h2 data-zh="提交一道原生 Harbor 推理题">Submit a Harbor task<span class="end">.</span></h2>
-<p data-zh="每条社区 PR 直接交付一个完整的原生 Harbor 任务目录（task.toml、instruction.md、verifier.md 与 meta.json），由 GitHub Actions 自动用 tomllib 核验隔离配置、工作区契约、金丝雀串与隐私声明，合入即可直接执行 harbor run；≤5 MB 素材直接入 GitHub PR，超大原视频/音频/3D 文件直走 Hugging Face 数据集 PR。">Every community PR ships a drop-in native Harbor task directory (task.toml, instruction.md, verifier.md, meta.json) verified automatically by GitHub Actions with tomllib so merged tasks run directly in Harbor. Commit ≤5 MB inputs via GitHub PR, or submit heavy raw video, audio, and 3D assets directly via Hugging Face Dataset PR.</p>
+<h2><span data-zh="一键贡献一道新题">Contribute a case</span><span class="end">.</span></h2>
+<p data-zh="不需要按文件大小手动拆分，也不需要填冗长表单。给 Claude Code / Codex / Antigravity 装上我们的 Agent Skill，或直接运行零依赖 dd-submit CLI：自动扫描并抹除 EXIF/GPS 隐私元数据、生成原生 Harbor 目录、大视频无感托管至 Hugging Face 并回填 SHA-256，一条命令开出 GitHub PR。">Skip manual file-size splitting and boilerplate forms. Install our cross-agent Skill or run the zero-dependency dd-submit CLI: it scrubs EXIF/GPS privacy metadata, scaffolds a runnable native Harbor task, transparently hosts heavy raw video/audio on Hugging Face with SHA-256 locks, and opens your GitHub PR in one command.</p>
+<div class="contrib-cmd">
+<div class="contrib-cmd-bar">
+<span data-zh="AGENT SKILL · 一键安装">AGENT SKILL · ONE-LINE INSTALL</span>
+<button type="button" id="copyHomeSkillCmd" class="cite-copy"><svg class="ico"><use href="#copy"/></svg><span data-zh="复制命令">Copy Skill</span></button>
+</div>
+<pre id="homeSkillCmd"><code>npx skills add Detective-Dojo/Detective-Dojo</code></pre>
+</div>
 <div class="contrib-actions">
-<a class="primary" href="./submit/" id="ctaSubmit"><span data-zh="打开原生 Harbor 投稿工坊">Open Harbor Task Studio</span><svg class="ico ico-go"><use href="#go"/></svg></a>
-<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer"><span data-zh="Harbor 出题规范">Task Design</span><svg class="ico"><use href="#go"/></svg></a>
-<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/tree/main/tasks/EXAMPLE-acoustic-watch-rate" target="_blank" rel="noopener noreferrer"><span data-zh="Harbor 示例目录">Example Task</span><svg class="ico"><use href="#go"/></svg></a>
-<a class="secondary contrib-gh" href="https://huggingface.co/datasets/Detective-Dojo/DD78/discussions/new?pull_request=true" target="_blank" rel="noopener noreferrer"><span data-zh="大文件走 HF PR">HF Dataset PR</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="primary" href="./submit/" id="ctaSubmit"><span data-zh="打开一键供题中心">Contribute Hub</span><svg class="ico ico-go"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/skills/detective-dojo-contribute/SKILL.md" target="_blank" rel="noopener noreferrer"><span data-zh="查看 SKILL.md">SKILL.md</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/src/dd_submit/__init__.py" target="_blank" rel="noopener noreferrer"><span data-zh="dd-submit CLI">dd-submit CLI</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo/tree/main/tasks/EXAMPLE-acoustic-watch-rate" target="_blank" rel="noopener noreferrer"><span data-zh="Harbor 示例目录">Example Task</span><svg class="ico"><use href="#go"/></svg></a>
 </div>
 </div>
 <dl class="contrib-stats">
-<div><dt data-zh="原生 Harbor">Native Harbor</dt><dd data-zh="合入即可直接 harbor run">Merge → runnable in Harbor</dd></div>
-<div><dt data-zh="大小文件双通道">Size-Smart Transport</dt><dd data-zh="≤5 MB GitHub · >5 MB HF PR">GitHub PR · HF Dataset PR</dd></div>
+<div><dt data-zh="Agent Skill · 一句话出题">Agent Skill</dt><dd data-zh="Claude / Codex / AGY 自动打包提 PR">1 sentence in Claude · Codex · AGY</dd></div>
+<div><dt data-zh="一键 CLI · 无感大素材托管">dd-submit CLI</dt><dd data-zh="自动清 EXIF + 大视频透明传 HF">Auto EXIF scrub · Auto HF media lock</dd></div>
 <div><dt data-zh="出题人权益">Recognition</dt><dd data-zh="Git 提交署名 &amp; 论文共创">Git credit &amp; co-authorship</dd></div>
 </dl>
 </div>
@@ -369,7 +376,7 @@ harbor run -p ./dd78/tasks -a codex -m &lt;model&gt;</code></pre>
 <a class="logo" href="#top"><img src="mark.svg" width="35" height="35" alt="">Detective Dojo</a>
 <div class="foot-links">
 <a href="https://github.com/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>GitHub Org</span><svg class="ico"><use href="#go"/></svg></a>
-<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io" target="_blank" rel="noopener noreferrer"><span data-zh="网页仓库 / PR">Website Repo</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span data-zh="主仓库 (Skill · CLI · PR)">GitHub Repo</span><svg class="ico"><use href="#go"/></svg></a>
 <a href="https://huggingface.co/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>HF Org</span><svg class="ico"><use href="#go"/></svg></a>
 <a href="https://huggingface.co/spaces/Detective-Dojo/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>HF Space</span><svg class="ico"><use href="#go"/></svg></a>
 <a href="./submit/" id="footSubmit"><span data-zh="投稿新题">Submit a case</span><svg class="ico"><use href="#go"/></svg></a>

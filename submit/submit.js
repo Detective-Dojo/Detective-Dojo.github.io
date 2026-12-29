@@ -5,7 +5,6 @@ const params = new URLSearchParams(location.search);
 let cn = params.get('lang') === 'zh';
 const tx = (en, zh) => cn ? zh : en;
 const CANARY = 'DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN';
-const REPO_NEW_BASE = 'https://github.com/Detective-Dojo/Detective-Dojo.github.io/new/main';
 
 // Mobile hamburger menu
 const nav = $('#nav'), hamb = $('.hamburger');
@@ -14,10 +13,23 @@ hamb?.addEventListener('click', () => menu(hamb.getAttribute('aria-expanded') !=
 document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 document.addEventListener('click', e => { if (hamb && !hamb.contains(e.target)) menu(false); });
 
-// State
-const state = { inputs: [], gt: [], config: null, lastZipSha: '', activeTab: 'toml' };
+// Copy buttons on Agent Skill / CLI hero cards
+$$('[data-copy-target]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const target = document.getElementById(btn.dataset.copyTarget);
+    if (!target) return;
+    const text = target.textContent.trim();
+    try { await navigator.clipboard.writeText(text); } catch { }
+    const orig = btn.dataset[cn ? 'zh' : 'en'] || btn.textContent;
+    btn.textContent = tx('Copied!', '已复制');
+    setTimeout(() => { btn.textContent = orig; }, 1400);
+  });
+});
 
-// URL query pre-fill (e.g., from Wanted PR badges: ?track=spatial&pillar=spatial)
+// State
+const state = { inputs: [], gt: [], lastZipSha: '', activeTab: 'toml' };
+
+// URL query pre-fill (from homepage Wanted PR badges: ?track=spatial&pillar=spatial)
 const validTracks = new Set(['transcription', 'sequences', 'spatial', 'reconstruction', 'measurement', 'identification']);
 const validPillars = new Set(['inversion', 'forensics', 'spatial']);
 if (validTracks.has(params.get('track'))) $('#caseTrack').value = params.get('track');
@@ -45,7 +57,7 @@ async function sha256Hex(buf) {
   return 'sha256-unavailable-insecure-context';
 }
 
-// Pure-JS STORE ZIP builder with standard CRC-32 (zero external dependencies)
+// Pure-JS STORE ZIP builder with CRC-32 (zero external dependencies)
 const CRC_TABLE = (() => {
   const t = new Uint32Array(256);
   for (let i = 0; i < 256; i++) {
@@ -136,11 +148,11 @@ function selectedModalities() {
 }
 
 async function addFiles(bucket, fileList) {
-  const maxMb = state.config?.max_file_mb || 50;
+  const maxMb = 150;
   for (const file of Array.from(fileList || [])) {
     if (bucket === 'gt' && state.gt.length >= 4) break;
     if (file.size > maxMb * 1024 * 1024) {
-      showStatus('err', tx(`File "${file.name}" exceeds ${maxMb} MB browser limit.`, `文件「${file.name}」超过 ${maxMb} MB 浏览器封装上限。`));
+      showStatus('err', tx(`"${file.name}" is over ${maxMb} MB for in-browser zipping — use \`dd-submit init\` in your terminal instead (zero size limit).`, `文件「${file.name}」超过浏览器打包上限（${maxMb} MB），建议直接用终端 \`dd-submit init\` 一键处理（无大小限制）。`));
       continue;
     }
     const buf = await file.arrayBuffer();
@@ -149,16 +161,12 @@ async function addFiles(bucket, fileList) {
     const previewUrl = file.type.startsWith('image/') ? URL.createObjectURL(file) : null;
     state[bucket].push({
       name: safe,
-      original_name: file.name,
       size: file.size,
       mime: file.type || 'application/octet-stream',
       sha256,
       bytes: new Uint8Array(buf),
       previewUrl
     });
-  }
-  if (bucket === 'inputs' && state.inputs.length > 0) {
-    $('#caseFileCount').value = Math.max(Number($('#caseFileCount').value) || 1, state.inputs.length);
   }
   renderFiles(bucket);
   updatePreview();
@@ -177,16 +185,14 @@ function renderFiles(bucket) {
       im.src = item.previewUrl; im.alt = '';
       th.append(im);
     } else {
-      const ext = (item.name.split('.').pop() || 'FILE').slice(0, 4).toUpperCase();
-      th.textContent = ext;
+      th.textContent = (item.name.split('.').pop() || 'FILE').slice(0, 4).toUpperCase();
     }
     const info = document.createElement('div');
     info.className = 'file-info';
     const nm = document.createElement('div');
     nm.className = 'file-name'; nm.textContent = item.name;
-    const tag = bucket === 'inputs' ? (item.size <= 5 * 1024 * 1024 ? ' · GitHub OK' : ' · >5 MB (HF PR)') : '';
     const mt = document.createElement('div');
-    mt.className = 'file-meta'; mt.textContent = `${fmtBytes(item.size)} · sha256:${item.sha256.slice(0, 12)}…${tag}`;
+    mt.className = 'file-meta'; mt.textContent = `${fmtBytes(item.size)} · sha256:${item.sha256.slice(0, 12)}…`;
     info.append(nm, mt);
     const del = document.createElement('button');
     del.type = 'button'; del.className = 'file-del';
@@ -219,23 +225,17 @@ function getTaskId() {
   return `${track}-${slugify(title)}`;
 }
 
-function hasLargeInputs() {
-  return state.inputs.some(f => f.size > 5 * 1024 * 1024);
-}
-
-// Builds exact CI-compatible dd-harbor-task-v1 meta.json (never includes private email or ground truth)
+// Builds CI-compatible dd-harbor-task-v1 meta.json (never includes private email or ground truth)
 function buildMetaObject() {
   const track = $('#caseTrack').value;
   const taskId = getTaskId();
   const title = $('#caseTitle').value.trim();
   const titleZh = $('#caseTitleZh').value.trim();
   const summaryEn = $('#caseSummaryEn').value.trim();
-  const summaryZh = $('#caseSummaryZh').value.trim();
-  const modelsRaw = $('#caseModelsTested').value.trim();
+  const modelsRaw = ($('#caseModelsTested')?.value || '').trim();
   const modelsList = modelsRaw ? modelsRaw.split(/[,，;]+/).map(s => s.trim()).filter(Boolean) : [];
   const mods = selectedModalities();
-  const fileCount = Math.max(1, Number($('#caseFileCount').value) || 1);
-  const mediaDelivery = state.lastZipSha ? 'private-vault' : (hasLargeInputs() ? 'hf-dataset-pr' : 'github-inputs');
+  const orgNote = $('#authorOrg').value.trim();
 
   return {
     schema: 'dd-harbor-task-v1',
@@ -247,16 +247,14 @@ function buildMetaObject() {
     pillar: $('#casePillar').value,
     network_policy: $('#caseNetwork').value,
     deliverable: $('#caseOutput').value,
-    expected_script: $('#caseLang').value.trim() || 'English / Numeric',
+    expected_script: 'English / Numeric',
     modalities: mods,
-    file_count: fileCount,
+    file_count: Math.max(1, state.inputs.length),
     summary_question: summaryEn,
-    ...(summaryZh ? { summary_question_zh: summaryZh } : {}),
     frontier_self_test: {
       models_tested: modelsList,
-      observed_failure: $('#caseFailure').value.trim() || '(describe observed frontier failure mode)'
+      observed_failure: orgNote || '(record frontier failure mode)'
     },
-    media_delivery: mediaDelivery,
     ...(state.inputs.length ? {
       inputs_manifest: state.inputs.map(f => ({
         path: 'environment/inputs/' + f.name,
@@ -267,10 +265,10 @@ function buildMetaObject() {
     ...(state.lastZipSha ? { private_bundle_sha256: state.lastZipSha } : {}),
     contributor: {
       name: $('#authorName').value.trim(),
-      affiliation: $('#authorOrg').value.trim() || 'Independent',
-      attribution_preference: $('#authorCredit').value
+      affiliation: orgNote || 'Independent',
+      attribution_preference: 'coauthor-and-credit'
     },
-    ai_disclosure: $('#caseAiDisclosure').value.trim() || 'None (task human-reviewed).',
+    ai_disclosure: 'None (task human-reviewed).',
     attestations: {
       original_and_rights_cleared: $('#chkOriginal').checked,
       privacy_verified: $('#chkPrivacy').checked,
@@ -280,9 +278,8 @@ function buildMetaObject() {
   };
 }
 
-// Generates official Harbor schema_version = "1.4" task.toml matching Detective-Dojo/benchmark/build.py
+// Official Harbor task.toml (schema_version = "1.4", matching Detective-Dojo/benchmark/build.py)
 function buildTaskToml(m) {
-  const timeout = Math.max(300, Number($('#caseTimeout').value) || 3600);
   const desc = (m.summary_question || m.title || 'Detective Dojo multimodal reasoning task').slice(0, 180);
   const modsToml = '[' + (m.modalities || []).map(tomlStr).join(', ') + ']';
   return [
@@ -303,7 +300,7 @@ function buildTaskToml(m) {
     `canary = ${tomlStr(CANARY)}`,
     '',
     '[agent]',
-    `timeout_sec = ${timeout.toFixed(1)}`,
+    'timeout_sec = 3600.0',
     'user = "solver"',
     '',
     '[environment]',
@@ -326,10 +323,9 @@ function buildTaskToml(m) {
   ].join('\n');
 }
 
-// Generates executable Harbor instruction.md matching Detective-Dojo/benchmark/build.py
 function buildInstructionMd(m) {
   const customBody = $('#caseInstruction').value.trim();
-  const body = customBody || m.summary_question || '(Enter the solver prompt describing the multimodal mystery and exact answer format.)';
+  const body = customBody || m.summary_question || '(Enter the solver question describing the multimodal mystery and required answer format.)';
   const fileNote = state.inputs.length
     ? `\n\nAttached inputs under \`/app/inputs/\`: ${state.inputs.map(f => '`' + f.name + '`').join(', ')}.`
     : '';
@@ -366,7 +362,6 @@ function buildVerifierMd(m) {
     '## Expected Deliverable',
     '',
     `- **Format:** \`${m.deliverable}\` (\`${artifactPath}\`)`,
-    `- **Expected script / units:** ${m.expected_script}`,
     `- **Research policy:** \`${m.network_policy}\` (Harbor container \`network_mode = "no-network"\`)`,
     '',
     '## Objective PASS / FAIL Criteria',
@@ -382,9 +377,6 @@ function buildVerifierMd(m) {
 }
 
 function buildPrDescription(m) {
-  const largeNote = hasLargeInputs()
-    ? '- [x] Large raw media (>5 MB) submitted via Hugging Face Dataset PR or sealed local vault'
-    : '- [x] Small clue files (≤5 MB) included under `environment/inputs/` (or media hash recorded)';
   return [
     `[Task] ${m.task_id}: ${m.title || 'New native Harbor task'}`,
     '',
@@ -393,37 +385,27 @@ function buildPrDescription(m) {
     `- **Track / Pillar:** \`${m.track}\` / \`${m.pillar}\``,
     `- **Modalities:** ${(m.modalities || []).join(', ')} (${m.file_count} file${m.file_count > 1 ? 's' : ''})`,
     `- **Research Policy / Deliverable:** \`${m.network_policy}\` / \`${m.deliverable}\``,
-    `- **One-sentence public summary:** ${m.summary_question || '(fill in)'}`,
+    `- **Summary:** ${m.summary_question || '(fill in)'}`,
     ...(m.private_bundle_sha256 ? [`- **Private sealed vault SHA-256:** \`${m.private_bundle_sha256}\``] : []),
     '',
-    '## Media Delivery',
-    largeNote,
-    '',
-    '## Frontier Self-Test',
-    `- **Models tested:** ${m.frontier_self_test.models_tested.join(', ') || 'TBD'}`,
-    `- **Observed failure:** ${m.frontier_self_test.observed_failure}`,
-    '',
-    '## Mandatory Checklist (Validated by `validate-task-pr.yml`)',
-    `- **Contributor:** ${m.contributor.name || '(required)'} (${m.contributor.affiliation})`,
-    `- **AI disclosure:** ${m.ai_disclosure}`,
-    '- [x] Native Harbor `schema_version = "1.4"` (`task.toml`) with `verifier.environment_mode = "separate"`',
-    '- [x] `instruction.md` contains `/app/inputs/` and `/logs/artifacts/` workspace contract',
+    '## Mandatory Checklist',
+    `- **Contributor:** ${m.contributor.name || '(required)'}`,
+    '- [x] Native Harbor `task.toml` (`schema_version = "1.4"`, `verifier.environment_mode = "separate"`)',
+    '- [x] `instruction.md` includes `/app/inputs/` and `/logs/artifacts/` workspace contract',
     `- [${m.attestations.original_and_rights_cleared ? 'x' : ' '}] Original / rights-cleared clue media`,
-    `- [${m.attestations.privacy_verified ? 'x' : ' '}] Frame-by-frame privacy & PII check completed`,
-    `- [${m.attestations.objectively_verifiable ? 'x' : ' '}] Strict binary PASS/FAIL verifier rules documented in \`verifier.md\``,
+    `- [${m.attestations.privacy_verified ? 'x' : ' '}] Privacy & metadata scrub verified`,
+    `- [${m.attestations.objectively_verifiable ? 'x' : ' '}] Strict binary PASS/FAIL rules in \`verifier.md\``,
     `- [${m.attestations.human_reviewed ? 'x' : ' '}] Human-reviewed single-task PR`,
     ''
   ].join('\n');
 }
 
-// Mirrors .github/workflows/validate-task-pr.yml assertions live!
 function evaluateCiChecks(m) {
   const inst = buildInstructionMd(m);
   const rubricOk = $('#caseRubric').value.trim().length >= 12;
   const attOk = Object.values(m.attestations).every(Boolean);
-  const timeoutOk = Number($('#caseTimeout').value) >= 300;
   return [
-    { ok: timeoutOk && m.title.length >= 4, en: 'task.toml (schema_version 1.4, title ≥4)', zh: 'task.toml（schema_version 1.4 + 标题 ≥4）' },
+    { ok: m.title.length >= 4, en: 'task.toml (schema_version 1.4, title ≥4)', zh: 'task.toml（schema_version 1.4 + 标题 ≥4）' },
     { ok: inst.includes('/app/inputs/') && inst.includes('/logs/artifacts/') && inst.trim().length >= 40, en: 'instruction.md workspace contract', zh: 'instruction.md 工作区契约' },
     { ok: m.modalities.length >= 1, en: '≥ 1 modality selected', zh: '至少勾选 1 个模态' },
     { ok: m.summary_question.length >= 12, en: 'meta.json summary ≥ 12 chars', zh: 'meta.json 一句话摘要 ≥ 12 字' },
@@ -438,12 +420,7 @@ function getTabContent(m, tab) {
   if (tab === 'toml') return { path: `${folder}/task.toml`, content: buildTaskToml(m) };
   if (tab === 'instruction') return { path: `${folder}/instruction.md`, content: buildInstructionMd(m) };
   if (tab === 'verifier') return { path: `${folder}/verifier.md`, content: buildVerifierMd(m) };
-  if (tab === 'meta') return { path: `${folder}/meta.json`, content: JSON.stringify(m, null, 2) + '\n' };
-  return { path: `PR title & body (${m.task_id})`, content: buildPrDescription(m) };
-}
-
-function ghNewUrl(folder, filename, value) {
-  return `${REPO_NEW_BASE}?filename=${encodeURIComponent(folder + '/' + filename)}&value=${encodeURIComponent(value)}`;
+  return { path: `${folder}/meta.json`, content: JSON.stringify(m, null, 2) + '\n' };
 }
 
 function updatePreview() {
@@ -460,26 +437,15 @@ function updatePreview() {
   $('#previewPath').textContent = active.path;
   $('#manifestPreview').textContent = active.content;
 
-  const folder = `tasks/${m.task_id}`;
-  if ($('#ghTomlLink')) $('#ghTomlLink').href = ghNewUrl(folder, 'task.toml', buildTaskToml(m));
-  if ($('#ghInstLink')) $('#ghInstLink').href = ghNewUrl(folder, 'instruction.md', buildInstructionMd(m));
-  if ($('#ghVerLink')) $('#ghVerLink').href = ghNewUrl(folder, 'verifier.md', buildVerifierMd(m));
-  if ($('#ghMetaLink')) $('#ghMetaLink').href = ghNewUrl(folder, 'meta.json', JSON.stringify(m, null, 2) + '\n');
-
-  const smallCount = state.inputs.filter(f => f.size <= 5 * 1024 * 1024).length;
-  const largeCount = state.inputs.length - smallCount;
   if ($('#treePreview')) {
     $('#treePreview').textContent =
-      `tasks/${m.task_id}/\n` +
-      `├── task.toml          (schema_version = "1.4")\n` +
-      `├── instruction.md     (/app/inputs/ → /logs/artifacts/)\n` +
-      `├── verifier.md        (strict binary {0,1})\n` +
-      `├── meta.json          (dd-harbor-task-v1 + canary)\n` +
-      `└── environment/inputs/${smallCount ? ` (${smallCount} file${smallCount > 1 ? 's' : ''} ≤5 MB ready)` : largeCount ? ` (${largeCount} >5 MB → HF PR)` : ''}`;
+      `# Run locally or submit with transparent HF media hosting:\n` +
+      `harbor run -p ./tasks/${m.task_id}\n` +
+      `dd-submit submit ./tasks/${m.task_id}`;
   }
   if ($('#vaultBadge')) {
     $('#vaultBadge').textContent = state.lastZipSha
-      ? tx(`Vault SHA-256 linked: ${state.lastZipSha.slice(0, 14)}…`, `已写入密封包 SHA-256：${state.lastZipSha.slice(0, 14)}…`)
+      ? tx(`Vault SHA-256 linked: ${state.lastZipSha.slice(0, 14)}…`, `已注入密封包 SHA-256：${state.lastZipSha.slice(0, 14)}…`)
       : '';
   }
 }
@@ -490,14 +456,13 @@ function showStatus(kind, html) {
   el.innerHTML = html;
 }
 
-// Primary Action 1: Download complete runnable Native Harbor Task Folder (.zip)
+// Primary Action: Export complete runnable Native Harbor folder (.zip)
 $('#caseForm').addEventListener('submit', e => {
   e.preventDefault();
   const m = buildMetaObject();
-  const checks = evaluateCiChecks(m);
-  const failed = checks.filter(c => !c.ok);
+  const failed = evaluateCiChecks(m).filter(c => !c.ok);
   if (failed.length) {
-    showStatus('err', tx('Complete all Harbor CI checks first: ', '请先补全以下 Harbor CI 必填项：') + failed.map(c => tx(c.en, c.zh)).join(' · '));
+    showStatus('err', tx('Complete required CI checks first: ', '请先补全以下 CI 必填项：') + failed.map(c => tx(c.en, c.zh)).join(' · '));
     return;
   }
   const folder = `tasks/${m.task_id}`;
@@ -506,19 +471,9 @@ $('#caseForm').addEventListener('submit', e => {
     { path: `${folder}/instruction.md`, data: buildInstructionMd(m) },
     { path: `${folder}/verifier.md`, data: buildVerifierMd(m) },
     { path: `${folder}/meta.json`, data: JSON.stringify(m, null, 2) + '\n' },
-    { path: `PR_DESCRIPTION.md`, data: buildPrDescription(m) }
+    { path: `PR_DESCRIPTION.md`, data: buildPrDescription(m) },
+    ...state.inputs.map(f => ({ path: `${folder}/environment/inputs/${f.name}`, data: f.bytes }))
   ];
-  let embedded = 0, skippedLarge = 0;
-  if ($('#chkEmbedSmall')?.checked) {
-    for (const f of state.inputs) {
-      if (f.size <= 5 * 1024 * 1024) {
-        entries.push({ path: `${folder}/environment/inputs/${f.name}`, data: f.bytes });
-        embedded++;
-      } else {
-        skippedLarge++;
-      }
-    }
-  }
   const blob = buildZip(entries);
   const filename = `harbor-task-${m.task_id}.zip`;
   const url = URL.createObjectURL(blob);
@@ -526,49 +481,16 @@ $('#caseForm').addEventListener('submit', e => {
   a.href = url; a.download = filename;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
-  const extraNote = skippedLarge > 0
-    ? tx(` (${skippedLarge} file >5 MB omitted for Git — upload those via Hugging Face Dataset PR.)`, `（${skippedLarge} 个 >5 MB 大文件未打入 Git 包，请走 Hugging Face Dataset PR 提交。）`)
-    : '';
   showStatus('ok',
-    tx(`<strong>Runnable Native Harbor folder exported:</strong> <code>${filename}</code> (${fmtBytes(blob.size)}, ${embedded} input file${embedded === 1 ? '' : 's'} embedded)${extraNote}<br>Unzip into your fork root to open a GitHub PR or test locally with <code>harbor run -p ./tasks/${m.task_id}</code>.`,
-      `<strong>原生 Harbor 任务文件夹已导出：</strong><code>${filename}</code>（${fmtBytes(blob.size)}，已内嵌 ${embedded} 个 ≤5 MB 线索文件）${extraNote}<br>解压到仓库根目录即可提 GitHub PR，或本地直接执行 <code>harbor run -p ./tasks/${m.task_id}</code>。`)
-  );
-});
-
-// Primary Action 2: Open pre-filled GitHub PR editor for tasks/<task_id>/task.toml + links to remaining 3 files
-$('#openPrBtn')?.addEventListener('click', async () => {
-  const m = buildMetaObject();
-  const checks = evaluateCiChecks(m);
-  const failed = checks.filter(c => !c.ok);
-  if (failed.length) {
-    showStatus('err', tx('Complete all Harbor CI checks first: ', '请先补全以下 Harbor CI 必填项：') + failed.map(c => tx(c.en, c.zh)).join(' · '));
-    return;
-  }
-  const folder = `tasks/${m.task_id}`;
-  try { await navigator.clipboard.writeText(buildPrDescription(m)); } catch { }
-  const uToml = ghNewUrl(folder, 'task.toml', buildTaskToml(m));
-  const uInst = ghNewUrl(folder, 'instruction.md', buildInstructionMd(m));
-  const uVer = ghNewUrl(folder, 'verifier.md', buildVerifierMd(m));
-  const uMeta = ghNewUrl(folder, 'meta.json', JSON.stringify(m, null, 2) + '\n');
-  window.open(uToml, '_blank', 'noopener,noreferrer');
-  showStatus('ok',
-    tx(`<strong>CI preflight passed &amp; PR description copied!</strong> Target: <code>${folder}/</code><br>` +
-      `<a href="${uToml}" target="_blank" rel="noopener noreferrer">1. task.toml ↗</a> · ` +
-      `<a href="${uInst}" target="_blank" rel="noopener noreferrer">2. instruction.md ↗</a> · ` +
-      `<a href="${uVer}" target="_blank" rel="noopener noreferrer">3. verifier.md ↗</a> · ` +
-      `<a href="${uMeta}" target="_blank" rel="noopener noreferrer">4. meta.json ↗</a>`,
-      `<strong>已通过 Harbor CI 预检，PR 正文已复制！</strong>目录：<code>${folder}/</code><br>` +
-      `<a href="${uToml}" target="_blank" rel="noopener noreferrer">1. 创建 task.toml ↗</a> · ` +
-      `<a href="${uInst}" target="_blank" rel="noopener noreferrer">2. 创建 instruction.md ↗</a> · ` +
-      `<a href="${uVer}" target="_blank" rel="noopener noreferrer">3. 创建 verifier.md ↗</a> · ` +
-      `<a href="${uMeta}" target="_blank" rel="noopener noreferrer">4. 创建 meta.json ↗</a>`)
+    tx(`<strong>Runnable Native Harbor task exported:</strong> <code>${filename}</code> (${fmtBytes(blob.size)})<br>Unzip and run <code>dd-submit submit ./tasks/${m.task_id}</code> (automatically scrubs metadata, hosts large media on HF, and opens your GitHub PR).`,
+      `<strong>原生 Harbor 任务目录已导出：</strong><code>${filename}</code>（${fmtBytes(blob.size)}）<br>解压后执行 <code>dd-submit submit ./tasks/${m.task_id}</code> 即可自动脱敏、托管大素材并开出 GitHub PR。`)
   );
 });
 
 $('#copyPrBodyBtn')?.addEventListener('click', async () => {
   const m = buildMetaObject();
   try { await navigator.clipboard.writeText(buildPrDescription(m)); } catch { }
-  showStatus('ok', tx('Copied formatted PR description to clipboard.', '已将标准 PR 描述复制到剪贴板。'));
+  showStatus('ok', tx('Copied formatted PR summary to clipboard.', '已将标准 PR 描述复制到剪贴板。'));
 });
 
 $('#copyActiveTabBtn')?.addEventListener('click', async () => {
@@ -576,7 +498,7 @@ $('#copyActiveTabBtn')?.addEventListener('click', async () => {
   const active = getTabContent(m, state.activeTab);
   try { await navigator.clipboard.writeText(active.content); } catch { }
   const btn = $('#copyActiveTabBtn');
-  const prev = btn.textContent;
+  const prev = btn.dataset[cn ? 'zh' : 'en'] || btn.textContent;
   btn.textContent = tx('Copied!', '已复制');
   setTimeout(() => { btn.textContent = prev; }, 1400);
 });
@@ -587,87 +509,48 @@ $$('#previewTabs button').forEach(btn => btn.addEventListener('click', () => {
   updatePreview();
 }));
 
-// Optional Secondary Lane: Local Sealed Private Media Vault (.zip) with WebCrypto SHA-256
-async function createPrivateVaultZip() {
-  const m = buildMetaObject();
-  const vault = {
-    schema: 'dd-private-vault-v1',
-    canary: CANARY,
-    created_at: new Date().toISOString(),
-    task_id: m.task_id,
-    title: m.title,
-    track: m.track,
-    pillar: m.pillar,
-    network_policy: m.network_policy,
-    deliverable: m.deliverable,
-    instruction_md: buildInstructionMd(m),
-    ground_truth: $('#caseGT').value.trim(),
-    verify_criteria: $('#caseRubric').value.trim(),
-    inputs: state.inputs.map(f => ({ path: 'environment/inputs/' + f.name, mime: f.mime, bytes: f.size, sha256: f.sha256 })),
-    gt_media: state.gt.map(f => ({ path: 'private_gt/' + f.name, mime: f.mime, bytes: f.size, sha256: f.sha256 })),
-    contributor: {
-      ...m.contributor,
-      contact_email: $('#authorEmail').value.trim()
-    }
-  };
-  const entries = [
-    { path: 'vault_manifest.json', data: JSON.stringify(vault, null, 2) + '\n' },
-    { path: 'task.toml', data: buildTaskToml(m) },
-    { path: 'instruction.md', data: buildInstructionMd(m) },
-    { path: 'verifier.md', data: buildVerifierMd(m) },
-    ...state.inputs.map(f => ({ path: 'environment/inputs/' + f.name, data: f.bytes })),
-    ...state.gt.map(f => ({ path: 'private_gt/' + f.name, data: f.bytes }))
-  ];
-  const blob = buildZip(entries);
-  const sha = await sha256Hex(await blob.arrayBuffer());
-  state.lastZipSha = sha;
-  updatePreview();
-  return { blob, filename: `dd-private-vault-${m.task_id}.zip`, sha };
-}
-
+// Optional local private ground-truth SHA-256 vault
 $('#buildPrivateZipBtn')?.addEventListener('click', async () => {
-  const hasPayload = state.inputs.length > 0 || state.gt.length > 0 || $('#caseGT').value.trim();
+  const hasPayload = state.gt.length > 0 || ($('#caseGT')?.value || '').trim();
   if (!hasPayload) {
-    showStatus('err', tx('Attach at least one clue/reference file or enter private ground truth to seal a local vault.', '请至少添加一个线索/参考文件，或填写私有标准答案再封装本地密封包。'));
+    showStatus('err', tx('Enter private ground truth or attach private reference media first.', '请先填写私有标准答案或添加私有参考文件。'));
     return;
   }
   const btn = $('#buildPrivateZipBtn');
   btn.disabled = true;
   try {
-    const { blob, filename, sha } = await createPrivateVaultZip();
+    const m = buildMetaObject();
+    const vault = {
+      schema: 'dd-private-vault-v1',
+      canary: CANARY,
+      created_at: new Date().toISOString(),
+      task_id: m.task_id,
+      ground_truth: ($('#caseGT')?.value || '').trim(),
+      contributor: { ...m.contributor, contact_email: ($('#authorEmail')?.value || '').trim() },
+      gt_media: state.gt.map(f => ({ path: 'private_gt/' + f.name, mime: f.mime, bytes: f.size, sha256: f.sha256 }))
+    };
+    const blob = buildZip([
+      { path: 'vault_manifest.json', data: JSON.stringify(vault, null, 2) + '\n' },
+      { path: 'task.toml', data: buildTaskToml(m) },
+      { path: 'instruction.md', data: buildInstructionMd(m) },
+      { path: 'verifier.md', data: buildVerifierMd(m) },
+      ...state.gt.map(f => ({ path: 'private_gt/' + f.name, data: f.bytes }))
+    ]);
+    const sha = await sha256Hex(await blob.arrayBuffer());
+    state.lastZipSha = sha;
+    updatePreview();
+    const filename = `dd-private-vault-${m.task_id}.zip`;
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url; a.download = filename;
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     showStatus('ok',
-      tx(`<strong>Private local vault sealed:</strong> <code>${filename}</code> (${fmtBytes(blob.size)})<br>` +
-        `<strong>SHA-256 injected into meta.json:</strong> <code>${sha}</code>`,
-        `<strong>本地私有密封包已生成：</strong><code>${filename}</code>（${fmtBytes(blob.size)}）<br>` +
-        `<strong>已自动注入 meta.json 的 SHA-256：</strong><code>${sha}</code>`)
+      tx(`<strong>Private local vault sealed:</strong> <code>${filename}</code> (${fmtBytes(blob.size)})<br><code>private_bundle_sha256=${sha}</code> injected into meta.json.`,
+        `<strong>本地私有密封包已生成：</strong><code>${filename}</code>（${fmtBytes(blob.size)}）<br>已自动向 meta.json 注入 <code>private_bundle_sha256=${sha}</code>。`)
     );
   } catch (err) {
-    showStatus('err', tx('Vault packaging error: ', '打包失败：') + String(err));
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-$('#directSendBtn')?.addEventListener('click', async () => {
-  const endpoint = state.config?.intake_endpoint;
-  if (!endpoint) return;
-  const btn = $('#directSendBtn');
-  btn.disabled = true;
-  try {
-    const { blob, filename, sha } = await createPrivateVaultZip();
-    const fd = new FormData();
-    fd.append('bundle', blob, filename);
-    fd.append('sha256', sha);
-    const res = await fetch(endpoint, { method: 'POST', body: fd });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    showStatus('ok', tx(`Uploaded to private intake. SHA-256: <code>${sha}</code>`, `已直传私有评审通道。SHA-256：<code>${sha}</code>`));
-  } catch (err) {
-    showStatus('err', tx('Private upload failed: ', '直传失败：') + String(err));
+    showStatus('err', tx('Vault error: ', '打包失败：') + String(err));
   } finally {
     btn.disabled = false;
   }
@@ -678,28 +561,10 @@ $$('#caseForm input, #caseForm select, #caseForm textarea').forEach(el => {
   el.addEventListener('change', updatePreview);
 });
 
-fetch('../data/submit_config.json', { cache: 'no-cache' })
-  .then(r => r.ok ? r.json() : null)
-  .then(cfg => {
-    state.config = cfg || {};
-    if (state.config.intake_endpoint) $('#directSendBtn').hidden = false;
-    updateDeliveryHint();
-  })
-  .catch(() => { state.config = {}; updateDeliveryHint(); });
-
-function updateDeliveryHint() {
-  const el = $('#deliveryHint');
-  if (!el) return;
-  el.textContent = tx(
-    'task.toml schema_version = "1.4" · GitHub ≤5 MB/file · HF PR for >5 MB media',
-    'task.toml schema_version = "1.4" · GitHub ≤5 MB/文件 · >5 MB 大文件直走 HF PR'
-  );
-}
-
 $$('[data-zh]').forEach(n => n.dataset.en = n.textContent);
 function localize() {
   document.documentElement.lang = cn ? 'zh' : 'en';
-  document.title = tx('Harbor Task Studio — Detective Dojo', '原生 Harbor 投稿工坊 — Detective Dojo');
+  document.title = tx('Contribute a Case — Detective Dojo', '一键贡献新题 — Detective Dojo');
   $$('[data-zh]').forEach(n => n.textContent = n.dataset[cn ? 'zh' : 'en']);
   $('#lang').textContent = tx('中文', 'EN');
   $('#lang').setAttribute('aria-label', tx('切换到中文', 'Switch to English'));
@@ -707,7 +572,6 @@ function localize() {
   $('#backHomeBtn').href = cn ? '../?lang=zh' : '../';
   renderFiles('inputs');
   renderFiles('gt');
-  updateDeliveryHint();
   updatePreview();
 }
 $('#lang').onclick = () => {

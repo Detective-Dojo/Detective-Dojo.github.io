@@ -853,6 +853,7 @@ function wireCopy(btnSel, srcSel, enLabel, zhLabel) {
 }
 wireCopy('#copyBibtex', '#bibtexText', 'Copy BibTeX', '复制 BibTeX');
 wireCopy('#copyHarborCmd', '#harborCmdText', 'Copy CLI', '复制命令');
+wireCopy('#copyHomeSkillCmd', '#homeSkillCmd', 'Copy Skill', '复制命令');
 
 $$('[data-zh]').forEach(n => n.dataset.en = n.textContent);
 function localize() {
