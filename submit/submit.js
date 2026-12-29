@@ -423,7 +423,7 @@ function evaluateCiChecks(m) {
   const attOk = Object.values(m.attestations).every(Boolean);
   const timeoutOk = Number($('#caseTimeout').value) >= 300;
   return [
-    { ok: timeoutOk && m.title.length >= 4, en: 'task.toml (Harbor 1.4, title ≥4)', zh: 'task.toml（Harbor 1.4 + 标题 ≥4）' },
+    { ok: timeoutOk && m.title.length >= 4, en: 'task.toml (schema_version 1.4, title ≥4)', zh: 'task.toml（schema_version 1.4 + 标题 ≥4）' },
     { ok: inst.includes('/app/inputs/') && inst.includes('/logs/artifacts/') && inst.trim().length >= 40, en: 'instruction.md workspace contract', zh: 'instruction.md 工作区契约' },
     { ok: m.modalities.length >= 1, en: '≥ 1 modality selected', zh: '至少勾选 1 个模态' },
     { ok: m.summary_question.length >= 12, en: 'meta.json summary ≥ 12 chars', zh: 'meta.json 一句话摘要 ≥ 12 字' },
@@ -471,7 +471,7 @@ function updatePreview() {
   if ($('#treePreview')) {
     $('#treePreview').textContent =
       `tasks/${m.task_id}/\n` +
-      `├── task.toml          (Harbor schema 1.4)\n` +
+      `├── task.toml          (schema_version = "1.4")\n` +
       `├── instruction.md     (/app/inputs/ → /logs/artifacts/)\n` +
       `├── verifier.md        (strict binary {0,1})\n` +
       `├── meta.json          (dd-harbor-task-v1 + canary)\n` +
@@ -490,7 +490,7 @@ function showStatus(kind, html) {
   el.innerHTML = html;
 }
 
-// Primary Action 1: Download complete runnable Native Harbor 1.4 Task Folder (.zip)
+// Primary Action 1: Download complete runnable Native Harbor Task Folder (.zip)
 $('#caseForm').addEventListener('submit', e => {
   e.preventDefault();
   const m = buildMetaObject();
@@ -530,8 +530,8 @@ $('#caseForm').addEventListener('submit', e => {
     ? tx(` (${skippedLarge} file >5 MB omitted for Git — upload those via Hugging Face Dataset PR.)`, `（${skippedLarge} 个 >5 MB 大文件未打入 Git 包，请走 Hugging Face Dataset PR 提交。）`)
     : '';
   showStatus('ok',
-    tx(`<strong>Runnable Native Harbor 1.4 folder exported:</strong> <code>${filename}</code> (${fmtBytes(blob.size)}, ${embedded} input file${embedded === 1 ? '' : 's'} embedded)${extraNote}<br>Unzip into your fork root to open a GitHub PR or test locally with <code>harbor run -p ./tasks/${m.task_id}</code>.`,
-      `<strong>原生 Harbor 1.4 任务文件夹已导出：</strong><code>${filename}</code>（${fmtBytes(blob.size)}，已内嵌 ${embedded} 个 ≤5 MB 线索文件）${extraNote}<br>解压到仓库根目录即可提 GitHub PR，或本地直接执行 <code>harbor run -p ./tasks/${m.task_id}</code>。`)
+    tx(`<strong>Runnable Native Harbor folder exported:</strong> <code>${filename}</code> (${fmtBytes(blob.size)}, ${embedded} input file${embedded === 1 ? '' : 's'} embedded)${extraNote}<br>Unzip into your fork root to open a GitHub PR or test locally with <code>harbor run -p ./tasks/${m.task_id}</code>.`,
+      `<strong>原生 Harbor 任务文件夹已导出：</strong><code>${filename}</code>（${fmtBytes(blob.size)}，已内嵌 ${embedded} 个 ≤5 MB 线索文件）${extraNote}<br>解压到仓库根目录即可提 GitHub PR，或本地直接执行 <code>harbor run -p ./tasks/${m.task_id}</code>。`)
   );
 });
 
@@ -557,7 +557,7 @@ $('#openPrBtn')?.addEventListener('click', async () => {
       `<a href="${uInst}" target="_blank" rel="noopener noreferrer">2. instruction.md ↗</a> · ` +
       `<a href="${uVer}" target="_blank" rel="noopener noreferrer">3. verifier.md ↗</a> · ` +
       `<a href="${uMeta}" target="_blank" rel="noopener noreferrer">4. meta.json ↗</a>`,
-      `<strong>已通过 Harbor 1.4 CI 预检，PR 正文已复制！</strong>目录：<code>${folder}/</code><br>` +
+      `<strong>已通过 Harbor CI 预检，PR 正文已复制！</strong>目录：<code>${folder}/</code><br>` +
       `<a href="${uToml}" target="_blank" rel="noopener noreferrer">1. 创建 task.toml ↗</a> · ` +
       `<a href="${uInst}" target="_blank" rel="noopener noreferrer">2. 创建 instruction.md ↗</a> · ` +
       `<a href="${uVer}" target="_blank" rel="noopener noreferrer">3. 创建 verifier.md ↗</a> · ` +
@@ -691,8 +691,8 @@ function updateDeliveryHint() {
   const el = $('#deliveryHint');
   if (!el) return;
   el.textContent = tx(
-    'Harbor schema 1.4 · GitHub ≤5 MB/file · HF PR for >5 MB media',
-    'Harbor 1.4 标准 · GitHub ≤5 MB/文件 · >5 MB 大文件直走 HF PR'
+    'task.toml schema_version = "1.4" · GitHub ≤5 MB/file · HF PR for >5 MB media',
+    'task.toml schema_version = "1.4" · GitHub ≤5 MB/文件 · >5 MB 大文件直走 HF PR'
   );
 }
 

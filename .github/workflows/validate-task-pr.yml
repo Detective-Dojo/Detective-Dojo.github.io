@@ -14,7 +14,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Validate 1 PR = 1 Native Harbor 1.4 Task
+      - name: Validate 1 PR = 1 Native Harbor Task
         run: |
           python3 - <<'PY'
           import json, os, pathlib, subprocess, sys, tomllib
@@ -48,7 +48,7 @@ jobs:
                           f"FAIL: {p} is {mb:.2f} MB (> 5 MB Git limit; submit large raw media via Hugging Face Dataset PR or record private_bundle_sha256)"
                       )
 
-          # 1. Validate Native Harbor 1.4 task.toml
+          # 1. Validate Harbor task.toml (schema_version = "1.4")
           toml_data = tomllib.loads((folder / "task.toml").read_text(encoding="utf-8"))
           assert toml_data.get("schema_version") == "1.4", "task.toml schema_version must be '1.4'"
           t_sec = toml_data.get("task") or {}
@@ -95,5 +95,5 @@ jobs:
           for k in ("original_and_rights_cleared", "privacy_verified", "objectively_verifiable", "human_reviewed"):
               assert att.get(k) is True, f"attestations.{k} must be true"
 
-          print("PASS: Native Harbor 1.4 task.toml, instruction.md, verifier.md, meta.json, canary, and safety bounds verified!")
+          print("PASS: Native Harbor task.toml (schema_version=1.4), instruction.md, verifier.md, meta.json, canary, and safety bounds verified!")
           PY

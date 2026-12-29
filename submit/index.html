@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Harbor Task Studio — Detective Dojo</title>
-<meta name="description" content="Create and submit a native Harbor 1.4 multimodal reasoning task to Detective Dojo via GitHub or Hugging Face Pull Requests, with live CI validation.">
+<meta name="description" content="Create and submit a native Harbor multimodal reasoning task to Detective Dojo via GitHub or Hugging Face Pull Requests, with live CI validation.">
 <link rel="canonical" href="https://detective-dojo.github.io/submit/">
 <meta property="og:title" content="Harbor Task Studio — Detective Dojo">
-<meta property="og:description" content="Compose a drop-in native Harbor 1.4 Detective Dojo task (task.toml, instruction.md, verifier.md, meta.json) with live CI preflight checks.">
+<meta property="og:description" content="Compose a drop-in native Harbor Detective Dojo task (task.toml, instruction.md, verifier.md, meta.json) with live CI preflight checks.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://detective-dojo.github.io/submit/">
 <meta property="og:image" content="https://detective-dojo.github.io/share.jpg">
@@ -152,9 +152,9 @@
 
 <main id="main" class="wrap">
 <section class="sub-hero">
-<div class="tagline"><span></span><b data-zh="原生 HARBOR 1.4 任务工坊 · 1 PR = 1 可运行任务 · 零格式转换">Native Harbor 1.4 Task Studio · 1 PR = 1 Runnable Task</b></div>
+<div class="tagline"><span></span><b data-zh="原生 HARBOR 任务工坊 · 1 PR = 1 可运行任务 · 零格式转换">Native Harbor Task Studio · 1 PR = 1 Runnable Task</b></div>
 <h1><span data-zh="原生 Harbor 投稿工坊">Harbor Task Studio</span><span class="end">.</span></h1>
-<p class="lead" data-zh="直接生成与 Detective Dojo 评测引擎完全对齐的原生 Harbor 1.4 任务目录（task.toml、instruction.md、verifier.md、meta.json 与 environment/inputs/）：CI 自动解析 TOML 并核验沙箱/工作区契约，合入即可直接执行 harbor run；小文件直提 GitHub PR，大视频/音频/3D 文件直走 Hugging Face 数据集 PR。">Build a drop-in native Harbor 1.4 task folder (task.toml, instruction.md, verifier.md, meta.json, and environment/inputs/) aligned directly with our sandbox runner. CI parses task.toml and verifies the /app/inputs/ to /logs/artifacts/ contract so merged PRs run in Harbor with zero manual conversion.</p>
+<p class="lead" data-zh="直接生成与 Detective Dojo 评测引擎完全对齐的原生 Harbor 任务目录（task.toml、instruction.md、verifier.md、meta.json 与 environment/inputs/）：CI 自动解析 TOML 并核验沙箱/工作区契约，合入即可直接执行 harbor run；小文件直提 GitHub PR，大视频/音频/3D 文件直走 Hugging Face 数据集 PR。">Build a drop-in native Harbor task folder (task.toml, instruction.md, verifier.md, meta.json, and environment/inputs/) aligned directly with our sandbox runner. CI parses task.toml and verifies the /app/inputs/ to /logs/artifacts/ contract so merged PRs run in Harbor with zero manual conversion.</p>
 <div class="sub-hero-links">
 <a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer"><span data-zh="Harbor 出题规范 (TASK_DESIGN.md)">TASK_DESIGN.md ↗</span></a>
 <a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><span data-zh="PR 贡献指南 (CONTRIBUTING.md)">CONTRIBUTING.md ↗</span></a>
@@ -162,7 +162,7 @@
 <a href="https://huggingface.co/datasets/Detective-Dojo/DD78/discussions/new?pull_request=true" target="_blank" rel="noopener noreferrer"><span data-zh="大文件直走 HF Dataset PR">HF Dataset PR ↗</span></a>
 </div>
 <div class="sub-pillars">
-<div class="sub-pillar"><span data-zh="01 / 原生 Harbor 1.4">01 / Native Harbor 1.4</span><strong data-zh="合入即评测，告别空壳与二次搬运">Merge straight into Harbor, zero re-authoring</strong><p data-zh="每个 PR 交付完整的 tasks/&lt;track&gt;-&lt;slug&gt;/ 目录：标准 task.toml（schema 1.4、独立裁判容器）+ instruction.md 工作区契约 + verifier.md 二值规则。">Each PR ships a complete tasks/&lt;track&gt;-&lt;slug&gt;/ directory with schema 1.4 task.toml, Harbor workspace instruction.md, and strict binary verifier.md.</p></div>
+<div class="sub-pillar"><span data-zh="01 / 原生 Harbor 格式">01 / Native Harbor</span><strong data-zh="合入即评测，告别空壳与二次搬运">Merge straight into Harbor, zero re-authoring</strong><p data-zh="每个 PR 交付完整的 tasks/&lt;track&gt;-&lt;slug&gt;/ 目录：标准 task.toml（schema_version = &quot;1.4&quot;、独立裁判容器）+ instruction.md 工作区契约 + verifier.md 二值规则。">Each PR ships a complete tasks/&lt;track&gt;-&lt;slug&gt;/ directory with task.toml (schema_version = "1.4", separate verifier), Harbor workspace instruction.md, and strict binary verifier.md.</p></div>
 <div class="sub-pillar"><span data-zh="02 / 按体量双通道">02 / Size-Smart Transport</span><strong data-zh="小素材进 GitHub，大视频直走 HF 文件树">GitHub for ≤5 MB, Hugging Face PR for heavy media</strong><p data-zh="≤5 MB 的图片/音频/日志可直接打包进 environment/inputs/ 提 GitHub PR；超大原视频、48 kHz WAV 或 3D 模型直走 HF 原生大文件树，不再塞笨重大压缩包。">Commit ≤5 MB inputs directly under environment/inputs/ on GitHub, or push heavy raw video, audio, and 3D assets via a Hugging Face Dataset PR without giant monolithic zips.</p></div>
 <div class="sub-pillar"><span data-zh="03 / 二值裁判 + 隐私护栏">03 / Binary &amp; Privacy Guard</span><strong data-zh="TOML 自动校验 + 逐帧隐私自查">tomllib CI checks + frame-by-frame redaction</strong><p data-zh="GitHub Actions 自动用 tomllib 核验隔离参数与金丝雀串，并强制四项版权、隐私打码与人工复核声明；合入保留完整 Git 署名。">GitHub Actions parses task.toml with tomllib, enforces separate no-network verifiers and canary strings, and requires four originality/privacy attestations.</p></div>
 </div>
@@ -372,7 +372,7 @@
 
 <aside class="sub-aside">
 <div class="aside-box">
-<h3 data-zh="实时 Harbor 1.4 CI 预检 (tomllib)">Live Harbor 1.4 CI Preflight</h3>
+<h3 data-zh="实时 Harbor CI 预检 (tomllib)">Live Harbor CI Preflight</h3>
 <div id="ciChecklist" class="ci-checklist"></div>
 </div>
 
@@ -399,10 +399,10 @@
 </div>
 
 <div class="aside-box light">
-<h3 data-zh="标准原生 Harbor 1.4 目录结构">Native Harbor 1.4 Folder Layout</h3>
+<h3 data-zh="标准原生 Harbor 目录结构">Native Harbor Folder Layout</h3>
 <p data-zh="导出后解压到仓库根目录即可提 PR 或直接用 harbor run 验证：">Unzip into your fork root to open a single-task PR, or run directly with Harbor:</p>
 <pre id="treePreview" class="tree-code">tasks/&lt;track&gt;-&lt;slug&gt;/
-├── task.toml          (Harbor schema 1.4)
+├── task.toml          (schema_version = "1.4")
 ├── instruction.md     (/app/inputs/ → /logs/artifacts/)
 ├── verifier.md        (strict binary {0,1} rules)
 ├── meta.json          (dd-harbor-task-v1 + canary)
@@ -426,8 +426,8 @@
 </div>
 </div>
 <div class="foot-bottom">
-<span data-zh="原生 Harbor 1.4 任务契约 · 私有真值与联系邮箱绝不写入公开 PR。">Native Harbor 1.4 task contract · Private ground truth and contact emails are never placed in public PR files.</span>
-<span>Harbor schema 1.4 · dd-harbor-task-v1</span>
+<span data-zh="原生 Harbor 任务契约 · 私有真值与联系邮箱绝不写入公开 PR。">Native Harbor task contract · Private ground truth and contact emails are never placed in public PR files.</span>
+<span>task.toml schema_version = "1.4" · dd-harbor-task-v1</span>
 </div>
 </div>
 </footer>

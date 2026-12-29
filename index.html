@@ -248,9 +248,9 @@
 <div class="pipe-node"><span class="pipe-k">04 / OUTCOME</span><strong data-zh="严格二值 · 固定分母">Strict binary · Fixed denominator</strong><p data-zh="仅 CLEAN PASS 记 1；部分正确或失败记 0；基建与证据异常单独置 HOLD 待核。">Only CLEAN PASS counts as 1; PARTIAL/FAIL counts as 0; infrastructure or audit issues are held rather than dropped.</p></div>
 </div>
 </div>
-<div class="harbor-spec" aria-label="Native Harbor 1.4 task contract and quickstart">
+<div class="harbor-spec" aria-label="Native Harbor task contract and quickstart">
 <div class="harbor-spec-col">
-<span class="pipe-k" data-zh="原生 HARBOR 1.4 单题目录契约 · 开箱即评">NATIVE HARBOR 1.4 TASK CONTRACT</span>
+<span class="pipe-k" data-zh="原生 HARBOR 单题目录契约 · 开箱即评">NATIVE HARBOR TASK CONTRACT</span>
 <pre class="harbor-code"><code>tasks/&lt;case-id&gt;/
 ├── task.toml            # schema_version = "1.4", separate verifier
 ├── instruction.md       # /app/inputs/ → /logs/artifacts/
@@ -292,7 +292,7 @@ harbor run -p ./dd78/tasks -a codex -m &lt;model&gt;</code></pre>
 <div class="contrib-box">
 <div>
 <h2 data-zh="提交一道原生 Harbor 推理题">Submit a Harbor task<span class="end">.</span></h2>
-<p data-zh="每条社区 PR 直接交付一个完整的原生 Harbor 1.4 任务目录（task.toml、instruction.md、verifier.md 与 meta.json），由 GitHub Actions 自动用 tomllib 核验隔离配置、工作区契约、金丝雀串与隐私声明，合入即可直接执行 harbor run；≤5 MB 素材直接入 GitHub PR，超大原视频/音频/3D 文件直走 Hugging Face 数据集 PR。">Every community PR ships a drop-in native Harbor 1.4 task directory (task.toml, instruction.md, verifier.md, meta.json) verified automatically by GitHub Actions with tomllib so merged tasks run directly in Harbor. Commit ≤5 MB inputs via GitHub PR, or submit heavy raw video, audio, and 3D assets directly via Hugging Face Dataset PR.</p>
+<p data-zh="每条社区 PR 直接交付一个完整的原生 Harbor 任务目录（task.toml、instruction.md、verifier.md 与 meta.json），由 GitHub Actions 自动用 tomllib 核验隔离配置、工作区契约、金丝雀串与隐私声明，合入即可直接执行 harbor run；≤5 MB 素材直接入 GitHub PR，超大原视频/音频/3D 文件直走 Hugging Face 数据集 PR。">Every community PR ships a drop-in native Harbor task directory (task.toml, instruction.md, verifier.md, meta.json) verified automatically by GitHub Actions with tomllib so merged tasks run directly in Harbor. Commit ≤5 MB inputs via GitHub PR, or submit heavy raw video, audio, and 3D assets directly via Hugging Face Dataset PR.</p>
 <div class="contrib-actions">
 <a class="primary" href="./submit/" id="ctaSubmit"><span data-zh="打开原生 Harbor 投稿工坊">Open Harbor Task Studio</span><svg class="ico ico-go"><use href="#go"/></svg></a>
 <a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer"><span data-zh="Harbor 出题规范">Task Design</span><svg class="ico"><use href="#go"/></svg></a>
@@ -301,7 +301,7 @@ harbor run -p ./dd78/tasks -a codex -m &lt;model&gt;</code></pre>
 </div>
 </div>
 <dl class="contrib-stats">
-<div><dt data-zh="原生 Harbor 1.4">Native Harbor 1.4</dt><dd data-zh="合入即可直接 harbor run">Merge → runnable in Harbor</dd></div>
+<div><dt data-zh="原生 Harbor">Native Harbor</dt><dd data-zh="合入即可直接 harbor run">Merge → runnable in Harbor</dd></div>
 <div><dt data-zh="大小文件双通道">Size-Smart Transport</dt><dd data-zh="≤5 MB GitHub · >5 MB HF PR">GitHub PR · HF Dataset PR</dd></div>
 <div><dt data-zh="出题人权益">Recognition</dt><dd data-zh="Git 提交署名 &amp; 论文共创">Git credit &amp; co-authorship</dd></div>
 </dl>

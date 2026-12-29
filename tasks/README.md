@@ -1,10 +1,10 @@
 # Community Native Harbor Tasks (`tasks/`)
 
-Each community Pull Request contributes **exactly one native Harbor `1.4` task folder** under `tasks/<track>-<slug>/`:
+Each community Pull Request contributes **exactly one native Harbor task folder** under `tasks/<track>-<slug>/`:
 
 ```text
 tasks/<track>-<slug>/
-├── task.toml             # Required: Native Harbor 1.4 config (schema_version = "1.4", separate verifier)
+├── task.toml             # Required: Harbor task config (schema_version = "1.4", separate verifier)
 ├── instruction.md        # Required: Solver prompt + /app/inputs/ & /logs/artifacts/ contract
 ├── verifier.md           # Required: Strict binary {0, 1} verification rules and tolerances
 ├── meta.json             # Required: dd-harbor-task-v1 catalog metadata, canary, & privacy attestations

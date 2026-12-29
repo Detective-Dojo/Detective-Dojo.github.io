@@ -1,6 +1,6 @@
 ---
 name: New Native Harbor Task
-about: Submit 1 original multimodal reasoning task in native Harbor 1.4 format
+about: Submit 1 original multimodal reasoning task in native Harbor format
 title: "[Task] <track>-<slug>: <short description>"
 labels: task-submission
 ---

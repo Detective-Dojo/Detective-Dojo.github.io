@@ -1,6 +1,6 @@
 # Contributing to Detective Dojo (`1 PR = 1 Native Harbor Task`)
 
-We welcome community contributions of original, real-world multimodal reasoning tasks packaged directly in **native Harbor `1.4` format**, ready for isolated execution and two-stage trusted verification.
+We welcome community contributions of original, real-world multimodal reasoning tasks packaged directly in **native Harbor task format** (`task.toml` `schema_version = "1.4"`), ready for isolated execution and two-stage trusted verification.
 
 ## Why Native Harbor `1 PR = 1 Task`?
 

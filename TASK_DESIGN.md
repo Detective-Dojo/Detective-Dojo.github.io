@@ -1,6 +1,6 @@
 # Detective Dojo · Native Harbor Task Design Guide
 
-Every Detective Dojo task is a self-contained **Harbor `1.4` multimodal investigation**: an agent receives raw real-world evidence in `/app/inputs/`, runs any local Python/signal/vision/3D tools inside an isolated sandbox, and delivers an objectively verifiable result to `/logs/artifacts/`.
+Every Detective Dojo task is a self-contained **native Harbor multimodal investigation**: an agent receives raw real-world evidence in `/app/inputs/`, runs any local Python/signal/vision/3D tools inside an isolated sandbox, and delivers an objectively verifiable result to `/logs/artifacts/`.
 
 ## 1. Six Reasoning Tracks & Three Difficulty Pillars
 
@@ -18,7 +18,7 @@ Each task also maps to one frontier difficulty pillar (`pillar`):
 - **`forensics`** — Fine-grained cross-modal acoustic, timing, material, or micro-motion analysis.
 - **`spatial`** — 3D geometry, optical/refractive recovery, or multi-sensor physical reconstruction.
 
-## 2. Native Harbor `1.4` Directory Contract
+## 2. Native Harbor Directory Contract (`task.toml` `schema_version = "1.4"`)
 
 ```text
 tasks/<track>-<slug>/
