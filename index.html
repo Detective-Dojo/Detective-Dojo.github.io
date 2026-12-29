@@ -251,20 +251,20 @@
 <div class="harbor-spec" aria-label="Native Harbor task contract and quickstart">
 <div class="harbor-spec-col">
 <span class="pipe-k" data-zh="原生 HARBOR 单题目录契约 · 开箱即评">NATIVE HARBOR TASK CONTRACT</span>
-<pre class="harbor-code"><code>tasks/&lt;case-id&gt;/
+<pre class="harbor-code"><code>tasks/&lt;task-id&gt;/
 ├── task.toml            # schema_version = "1.4", separate verifier
 ├── instruction.md       # /app/inputs/ → /logs/artifacts/
-├── environment/inputs/  # raw image, video, audio, 3D .glb, CSV
-└── verifier.md          # strict binary {0, 1} tolerances &amp; gates</code></pre>
+├── verifier.md          # strict binary {0, 1} tolerances &amp; gates
+└── inputs.lock.json     # SHA-256 locked unpacked HF clue media</code></pre>
 </div>
 <div class="harbor-spec-col">
 <div class="harbor-spec-head">
 <span class="pipe-k" data-zh="快速启动 · HARBOR RUN">EVALUATE WITH HARBOR</span>
 <button type="button" id="copyHarborCmd" class="cite-copy"><svg class="ico"><use href="#copy"/></svg><span data-zh="复制命令">Copy CLI</span></button>
 </div>
-<pre id="harborCmdText" class="harbor-code"><code># Pull verified tasks &amp; run any agent in an isolated Harbor sandbox
-hf download Detective-Dojo/DD78 --repo-type dataset --local-dir ./dd78
-harbor run -p ./dd78/tasks -a codex -m &lt;model&gt;</code></pre>
+<pre id="harborCmdText" class="harbor-code"><code># Install unified CLI, hydrate unpacked HF media (SHA-256) &amp; run Harbor
+uv tool install git+https://github.com/Detective-Dojo/Detective-Dojo
+dojo run dd78-044 -a codex -m &lt;model&gt;</code></pre>
 </div>
 </div>
 </div></section>
@@ -292,7 +292,7 @@ harbor run -p ./dd78/tasks -a codex -m &lt;model&gt;</code></pre>
 <div class="contrib-box">
 <div>
 <h2><span data-zh="一键贡献一道新题">Contribute a case</span><span class="end">.</span></h2>
-<p data-zh="不需要按文件大小手动拆分，也不需要填冗长表单。给 Claude Code / Codex / Antigravity 装上我们的 Agent Skill，或直接运行零依赖 dd-submit CLI：自动扫描并抹除 EXIF/GPS 隐私元数据、生成原生 Harbor 目录、大视频无感托管至 Hugging Face 并回填 SHA-256，一条命令开出 GitHub PR。">Skip manual file-size splitting and boilerplate forms. Install our cross-agent Skill or run the zero-dependency dd-submit CLI: it scrubs EXIF/GPS privacy metadata, scaffolds a runnable native Harbor task, transparently hosts heavy raw video/audio on Hugging Face with SHA-256 locks, and opens your GitHub PR in one command.</p>
+<p data-zh="不需要按文件大小手动拆分，也不需要填冗长表单。全部 78 题都在主仓库 tasks/ 下，装上统一 Agent Skill 或零依赖 dojo CLI：自动剥离 EXIF/GPS 隐私、将原始素材按单题拆包托管至 Hugging Face 并用 inputs.lock.json 锁定 SHA-256，一条命令开出纯文本 GitHub PR。">All 78 cases live under tasks/ with zero binary blobs in Git. Install our cross-agent Skill or the unified dojo CLI: it scrubs EXIF/GPS privacy metadata, uploads unpacked clue media to Hugging Face locked via inputs.lock.json, and opens a pure-text GitHub PR in one command.</p>
 <div class="contrib-cmd">
 <div class="contrib-cmd-bar">
 <span data-zh="AGENT SKILL · 一键安装">AGENT SKILL · ONE-LINE INSTALL</span>
@@ -302,14 +302,14 @@ harbor run -p ./dd78/tasks -a codex -m &lt;model&gt;</code></pre>
 </div>
 <div class="contrib-actions">
 <a class="primary" href="./submit/" id="ctaSubmit"><span data-zh="打开一键供题中心">Contribute Hub</span><svg class="ico ico-go"><use href="#go"/></svg></a>
-<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/skills/detective-dojo-contribute/SKILL.md" target="_blank" rel="noopener noreferrer"><span data-zh="查看 SKILL.md">SKILL.md</span><svg class="ico"><use href="#go"/></svg></a>
-<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/src/dd_submit/__init__.py" target="_blank" rel="noopener noreferrer"><span data-zh="dd-submit CLI">dd-submit CLI</span><svg class="ico"><use href="#go"/></svg></a>
-<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo/tree/main/tasks/EXAMPLE-acoustic-watch-rate" target="_blank" rel="noopener noreferrer"><span data-zh="Harbor 示例目录">Example Task</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/skills/detective-dojo/SKILL.md" target="_blank" rel="noopener noreferrer"><span data-zh="查看 SKILL.md">SKILL.md</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/src/dojo/__init__.py" target="_blank" rel="noopener noreferrer"><span data-zh="dojo CLI">dojo CLI</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo/tree/main/tasks" target="_blank" rel="noopener noreferrer"><span data-zh="浏览 78 题目录">78 Tasks Tree</span><svg class="ico"><use href="#go"/></svg></a>
 </div>
 </div>
 <dl class="contrib-stats">
 <div><dt data-zh="Agent Skill · 一句话出题">Agent Skill</dt><dd data-zh="Claude / Codex / AGY 自动打包提 PR">1 sentence in Claude · Codex · AGY</dd></div>
-<div><dt data-zh="一键 CLI · 无感大素材托管">dd-submit CLI</dt><dd data-zh="自动清 EXIF + 大视频透明传 HF">Auto EXIF scrub · Auto HF media lock</dd></div>
+<div><dt data-zh="统一 dojo CLI · 零大文件入 Git">dojo CLI</dt><dd data-zh="GitHub 锁文本 + HF 拆包存原片">Pure-text Git · Unpacked HF media</dd></div>
 <div><dt data-zh="出题人权益">Recognition</dt><dd data-zh="Git 提交署名 &amp; 论文共创">Git credit &amp; co-authorship</dd></div>
 </dl>
 </div>

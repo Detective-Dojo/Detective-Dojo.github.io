@@ -152,7 +152,7 @@ async function addFiles(bucket, fileList) {
   for (const file of Array.from(fileList || [])) {
     if (bucket === 'gt' && state.gt.length >= 4) break;
     if (file.size > maxMb * 1024 * 1024) {
-      showStatus('err', tx(`"${file.name}" is over ${maxMb} MB for in-browser zipping — use \`dd-submit init\` in your terminal instead (zero size limit).`, `文件「${file.name}」超过浏览器打包上限（${maxMb} MB），建议直接用终端 \`dd-submit init\` 一键处理（无大小限制）。`));
+      showStatus('err', tx(`"${file.name}" is over ${maxMb} MB for in-browser zipping — use \`dojo new\` in your terminal instead (zero size limit).`, `文件「${file.name}」超过浏览器打包上限（${maxMb} MB），建议直接用终端 \`dojo new\` 一键处理（无大小限制）。`));
       continue;
     }
     const buf = await file.arrayBuffer();
@@ -439,9 +439,9 @@ function updatePreview() {
 
   if ($('#treePreview')) {
     $('#treePreview').textContent =
-      `# Run locally or submit with transparent HF media hosting:\n` +
-      `harbor run -p ./tasks/${m.task_id}\n` +
-      `dd-submit submit ./tasks/${m.task_id}`;
+      `# Hydrate / test locally, or upload unpacked media to HF & open pure-text PR:\n` +
+      `dojo run ./tasks/${m.task_id}\n` +
+      `dojo submit ./tasks/${m.task_id}`;
   }
   if ($('#vaultBadge')) {
     $('#vaultBadge').textContent = state.lastZipSha
@@ -466,11 +466,25 @@ $('#caseForm').addEventListener('submit', e => {
     return;
   }
   const folder = `tasks/${m.task_id}`;
+  const lockObj = {
+    schema: 'dd-inputs-lock-v1',
+    task_id: m.task_id,
+    hf_repo: 'Detective-Dojo/DD78-media',
+    hf_revision: 'main',
+    status: 'local-draft',
+    files: state.inputs.map(f => ({
+      filename: f.name,
+      bytes: f.size,
+      sha256: f.sha256,
+      hf_path: `community/${m.task_id}/${f.name}`
+    }))
+  };
   const entries = [
     { path: `${folder}/task.toml`, data: buildTaskToml(m) },
     { path: `${folder}/instruction.md`, data: buildInstructionMd(m) },
     { path: `${folder}/verifier.md`, data: buildVerifierMd(m) },
     { path: `${folder}/meta.json`, data: JSON.stringify(m, null, 2) + '\n' },
+    { path: `${folder}/inputs.lock.json`, data: JSON.stringify(lockObj, null, 2) + '\n' },
     { path: `PR_DESCRIPTION.md`, data: buildPrDescription(m) },
     ...state.inputs.map(f => ({ path: `${folder}/environment/inputs/${f.name}`, data: f.bytes }))
   ];
@@ -482,8 +496,8 @@ $('#caseForm').addEventListener('submit', e => {
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
   showStatus('ok',
-    tx(`<strong>Runnable Native Harbor task exported:</strong> <code>${filename}</code> (${fmtBytes(blob.size)})<br>Unzip and run <code>dd-submit submit ./tasks/${m.task_id}</code> (automatically scrubs metadata, hosts large media on HF, and opens your GitHub PR).`,
-      `<strong>原生 Harbor 任务目录已导出：</strong><code>${filename}</code>（${fmtBytes(blob.size)}）<br>解压后执行 <code>dd-submit submit ./tasks/${m.task_id}</code> 即可自动脱敏、托管大素材并开出 GitHub PR。`)
+    tx(`<strong>Runnable Native Harbor task exported:</strong> <code>${filename}</code> (${fmtBytes(blob.size)})<br>Unzip and run <code>dojo submit ./tasks/${m.task_id}</code> (scrubs metadata, uploads unpacked media to HF, locks inputs.lock.json, and opens your pure-text GitHub PR).`,
+      `<strong>原生 Harbor 任务目录已导出：</strong><code>${filename}</code>（${fmtBytes(blob.size)}）<br>解压后执行 <code>dojo submit ./tasks/${m.task_id}</code> 即可自动脱敏、上传拆包素材至 HF、锁定 inputs.lock.json 并开出纯文本 GitHub PR。`)
   );
 });
 

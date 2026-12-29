@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contribute a Case — Detective Dojo</title>
-<meta name="description" content="Submit a native Harbor multimodal reasoning task to Detective Dojo in one sentence via Agent Skill, one command via dd-submit CLI, or our streamlined web quick packager.">
+<meta name="description" content="Submit a native Harbor multimodal reasoning task to Detective Dojo in one sentence via Agent Skill, one command via the unified dojo CLI, or our streamlined web quick packager.">
 <link rel="canonical" href="https://detective-dojo.github.io/submit/">
 <meta property="og:title" content="Contribute a Case — Detective Dojo">
-<meta property="og:description" content="Agent Skill, zero-dependency CLI (dd-submit), and browser quick packager for native Harbor Detective Dojo tasks.">
+<meta property="og:description" content="Unified Agent Skill, zero-dependency dojo CLI, and browser quick packager for native Harbor Detective Dojo tasks.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://detective-dojo.github.io/submit/">
 <meta property="og:image" content="https://detective-dojo.github.io/share.jpg">
@@ -202,32 +202,32 @@
 </div>
 <div class="cmd-box">
 <div class="cmd-head"><span data-zh="随后直接对 Agent 说">THEN TELL YOUR AGENT</span><button type="button" class="copy-pill" data-copy-target="skillPromptText" data-zh="复制话术">Copy</button></div>
-<p id="skillPromptText" class="prompt-quote" data-zh="“使用 detective-dojo-contribute 把 ./my_clues/ 里的视频做成 Detective Dojo 原生 Harbor 题目，自动清理 EXIF/GPS 隐私元数据并帮我提交 PR。”">“Use detective-dojo-contribute to inspect ./my_clues/, scrub EXIF/GPS metadata, scaffold a native Harbor task, and open a PR.”</p>
+<p id="skillPromptText" class="prompt-quote" data-zh="“使用 detective-dojo 把 ./my_clues/ 里的视频做成 Detective Dojo 原生 Harbor 题目，自动清理 EXIF/GPS 隐私元数据、锁定 inputs.lock.json 并帮我提交 PR。”">“Use detective-dojo to inspect ./my_clues/, scrub EXIF/GPS metadata, scaffold a native Harbor task, and open a PR.”</p>
 </div>
 <div class="lane-links">
-<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/skills/detective-dojo-contribute/SKILL.md" target="_blank" rel="noopener noreferrer"><span data-zh="查看 SKILL.md ↗">View SKILL.md ↗</span></a>
-<a href="https://github.com/Detective-Dojo/Detective-Dojo/tree/main/tasks/EXAMPLE-acoustic-watch-rate" target="_blank" rel="noopener noreferrer"><span data-zh="标准 Harbor 示例 ↗">Example Task ↗</span></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/skills/detective-dojo/SKILL.md" target="_blank" rel="noopener noreferrer"><span data-zh="查看 SKILL.md ↗">View SKILL.md ↗</span></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/tree/main/tasks" target="_blank" rel="noopener noreferrer"><span data-zh="浏览 78 题真实目录 ↗">78 Real Tasks ↗</span></a>
 </div>
 </div>
 
 <div class="lane light">
-<span class="lane-k" data-zh="02 / 一键 CLI · 零第三方依赖 · PYTHON 3.11+ STDLIB">02 / ONE-COMMAND CLI · ZERO DEPS · PYTHON 3.11+</span>
-<h2 data-zh="dd-submit 终端一行命令，全自动透明托管">dd-submit CLI · zero manual splitting</h2>
-<p data-zh="直接用 uvx 零安装运行，无需手动分拣小文件或大视频：内置纯 Python JPEG/PNG EXIF 剥离与 lossless ffmpeg 脱敏，大素材自动上传 HF 并回填 SHA-256。">Run zero-install via uvx. Built-in pure-Python EXIF/GPS scrubber + lossless ffmpeg metadata stripping, live Harbor validation, and automatic Hugging Face hosting for heavy raw videos/audio.</p>
+<span class="lane-k" data-zh="02 / 统一 DOJO CLI · 零第三方依赖 · PYTHON 3.11+ STDLIB">02 / UNIFIED DOJO CLI · ZERO DEPS · PYTHON 3.11+</span>
+<h2 data-zh="dojo 终端一行命令：Git 纯文本 × HF 单题拆包">dojo CLI · pure-text Git × unpacked HF</h2>
+<p data-zh="一套 dojo 命令打通拉题、跑评与供题：内置纯 Python JPEG/PNG EXIF 剥离与 lossless ffmpeg 脱敏，所有原始素材统一按单题传 HF 并写入 inputs.lock.json，GitHub 永远 0 大文件。">One unified CLI for listing, pulling, running, and submitting: built-in EXIF/GPS scrubber + lossless ffmpeg tag removal, unpacked HF media hosting locked via inputs.lock.json, and 0 binary blobs in Git.</p>
 <div class="cmd-box">
-<div class="cmd-head"><span data-zh="初始化 + 脱敏 + 一键提 PR">INIT · SCRUB · SUBMIT</span><button type="button" class="copy-pill" data-copy-target="cliRunCode" data-zh="复制命令">Copy</button></div>
+<div class="cmd-head"><span data-zh="安装 · 脱敏建题 · 一键提 PR">INSTALL · SCRUB · SUBMIT</span><button type="button" class="copy-pill" data-copy-target="cliRunCode" data-zh="复制命令">Copy</button></div>
 <pre id="cliRunCode" class="cmd-pre">uv tool install git+https://github.com/Detective-Dojo/Detective-Dojo
-dd-submit init ./my_clues --scrub
-dd-submit submit ./tasks/&lt;task-id&gt;</pre>
+dojo new ./my_clues --scrub
+dojo submit ./tasks/&lt;task-id&gt;</pre>
 </div>
 <div class="lane-pills">
 <span class="lane-pill" data-zh="自动清 EXIF / GPS">Auto EXIF/GPS scrub</span>
-<span class="lane-pill" data-zh="大视频无感托管 HF">Auto HF large-media lock</span>
-<span class="lane-pill" data-zh="Harbor tomllib + TaskConfig 校验">Harbor validation</span>
-<span class="lane-pill" data-zh="可选本地模型自测">Optional harbor run</span>
+<span class="lane-pill" data-zh="inputs.lock.json 锁定 SHA-256">inputs.lock.json SHA-256</span>
+<span class="lane-pill" data-zh="GitHub 0 二进制大文件">0 binaries in Git</span>
+<span class="lane-pill" data-zh="支持 dojo pull / run">dojo pull &amp; run</span>
 </div>
 <div class="lane-links">
-<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/src/dd_submit/__init__.py" target="_blank" rel="noopener noreferrer"><span data-zh="查看 CLI 源码 ↗">CLI Source ↗</span></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/src/dojo/__init__.py" target="_blank" rel="noopener noreferrer"><span data-zh="查看 dojo CLI 源码 ↗">CLI Source ↗</span></a>
 <a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer"><span data-zh="出题规范 (TASK_DESIGN.md) ↗">TASK_DESIGN.md ↗</span></a>
 <a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><span data-zh="贡献指南 ↗">CONTRIBUTING.md ↗</span></a>
 </div>
@@ -240,7 +240,7 @@ dd-submit submit ./tasks/&lt;task-id&gt;</pre>
 <span class="lane-k" data-zh="03 / 备选 · 免装任何工具">03 / OPTIONAL · ZERO TERMINAL SETUP</span>
 <h2 data-zh="浏览器极简打包器">Web Quick Packager</h2>
 </div>
-<p data-zh="不想开终端？填完下面一张精简卡片即可一键导出可直接跑 Harbor 的标准目录包（.zip），解压后随时交由 dd-submit 或 git 提 PR。">Prefer a visual interface? Fill this single compact card to export a runnable native Harbor task folder (.zip) ready for harbor run or dd-submit submit.</p>
+<p data-zh="不想开终端？填完下面一张精简卡片即可一键导出含 inputs.lock.json 的原生 Harbor 目录包（.zip），解压后执行 dojo submit 自动托管原片并开 PR。">Prefer a visual interface? Fill this single compact card to export a runnable native Harbor task folder (.zip) with inputs.lock.json ready for dojo run or dojo submit.</p>
 </div>
 
 <div class="sub-layout">
@@ -330,7 +330,7 @@ dd-submit submit ./tasks/&lt;task-id&gt;</pre>
 <div class="dropzone" id="inputDrop">
 <input id="inputFiles" type="file" multiple accept="image/*,video/*,audio/*,.glb,.gltf,.ply,.obj,.stl,.pcd,.csv,.gcode,.json,.txt,.pdf,.zip">
 <strong data-zh="拖拽或点击添加线索素材（不限类型）">Drop clue files or click</strong>
-<small data-zh="视频 / 图像 / 音频 / 3D / 日志均可；解压后运行 dd-submit submit 自动透明托管大素材">Video, image, audio, 3D, or logs · run dd-submit submit to auto-host large media</small>
+<small data-zh="视频 / 图像 / 音频 / 3D / 日志均可；解压后运行 dojo submit 自动传 HF 并锁定 inputs.lock.json">Video, image, audio, 3D, or logs · run dojo submit to upload unpacked to HF &amp; lock SHA-256</small>
 </div>
 <div class="file-list" id="inputList"></div>
 </div>
@@ -418,8 +418,8 @@ dd-submit submit ./tasks/&lt;task-id&gt;</pre>
 
 <div class="aside-box light">
 <h3 data-zh="导出后一步提交">Submit After Export</h3>
-<p data-zh="解压目录包后，直接运行一行 dd-submit 自动清隐私、托管大素材并开出 GitHub PR：">Unzip the exported folder and run one command to scrub metadata, auto-host large media, and open your PR:</p>
-<pre id="treePreview" class="tree-code">dd-submit submit ./tasks/measurement-new-task</pre>
+<p data-zh="解压目录包后，直接运行一行 dojo submit 自动清隐私、传 HF 并开出纯文本 GitHub PR：">Unzip the exported folder and run one command to scrub metadata, host unpacked media on HF, and open your pure-text PR:</p>
+<pre id="treePreview" class="tree-code">dojo submit ./tasks/measurement-new-task</pre>
 <a href="../" class="aside-pill" id="backHomeBtn"><span data-zh="← 返回 Detective Dojo 主页">← Back to Detective Dojo</span></a>
 </div>
 </aside>
@@ -432,8 +432,8 @@ dd-submit submit ./tasks/&lt;task-id&gt;</pre>
 <a class="logo" href="../"><img src="../mark.svg" width="35" height="35" alt="">Detective Dojo</a>
 <div class="foot-links">
 <a href="../"><span data-zh="主页">Homepage</span><svg class="ico"><use href="#go"/></svg></a>
-<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/skills/detective-dojo-contribute/SKILL.md" target="_blank" rel="noopener noreferrer"><span>Agent Skill</span><svg class="ico"><use href="#go"/></svg></a>
-<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/src/dd_submit/__init__.py" target="_blank" rel="noopener noreferrer"><span>dd-submit CLI</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/skills/detective-dojo/SKILL.md" target="_blank" rel="noopener noreferrer"><span>Agent Skill</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo/blob/main/src/dojo/__init__.py" target="_blank" rel="noopener noreferrer"><span>dojo CLI</span><svg class="ico"><use href="#go"/></svg></a>
 <a href="https://github.com/Detective-Dojo/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>GitHub Repo</span><svg class="ico"><use href="#go"/></svg></a>
 </div>
 </div>

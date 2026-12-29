@@ -1,24 +1,26 @@
 # Detective Dojo · Official Website (`detective-dojo.github.io`)
 
-Static website source for **Detective Dojo** (`https://detective-dojo.github.io/`), featuring the interactive 78-case visual & multi-file explorer, benchmark capability distribution matrix, official English teaser V8, and the web entry point to our Agent-First contribution hub.
+Static website source for **Detective Dojo** (`https://detective-dojo.github.io/`), featuring the interactive 78-case visual & multi-file explorer, benchmark capability distribution matrix, Case 00 playable demo, official English teaser V8, and the contribution hub.
 
 - **Official Website:** https://detective-dojo.github.io/
-- **Main Repository (Agent Skill · `dd-submit` CLI · Community Task PRs):** https://github.com/Detective-Dojo/Detective-Dojo
+- **Main Repository (78 Tasks · `dojo` CLI · Agent Skill · PRs):** https://github.com/Detective-Dojo/Detective-Dojo
 - **Contribute Hub:** https://detective-dojo.github.io/submit/
 - **Official Teaser V8 (EN):** https://detective-dojo.github.io/watch/
-- **Hugging Face Dataset (`DD78`):** https://huggingface.co/datasets/Detective-Dojo/DD78
+- **Hugging Face Org:** https://huggingface.co/Detective-Dojo
 
-## Contributing a Task
+## Quickstart (`dojo` CLI & Agent Skill)
 
-Community task PRs, our cross-agent Skill (`skills/detective-dojo-contribute/SKILL.md`), and the zero-dependency `dd-submit` CLI live in the dedicated main repository **[`Detective-Dojo/Detective-Dojo`](https://github.com/Detective-Dojo/Detective-Dojo)** so cloning and `uvx` stay lightweight without website media assets:
+All 78 real task definitions (`tasks/`), the unified `dojo` CLI, and our cross-agent Skill live in **[`Detective-Dojo/Detective-Dojo`](https://github.com/Detective-Dojo/Detective-Dojo)**:
 
 ```sh
 # Agent Skill (Claude Code · Codex · Antigravity · Cursor)
 npx skills add Detective-Dojo/Detective-Dojo
 
-# One-command CLI
-uvx --from git+https://github.com/Detective-Dojo/Detective-Dojo dd-submit init ./my_clues --scrub
-uvx --from git+https://github.com/Detective-Dojo/Detective-Dojo dd-submit submit ./tasks/<task-id>
+# Unified CLI
+uv tool install git+https://github.com/Detective-Dojo/Detective-Dojo
+dojo list
+dojo new ./my_clues --scrub
+dojo submit ./tasks/<task-id>
 ```
 
 ## Local Website Preview
