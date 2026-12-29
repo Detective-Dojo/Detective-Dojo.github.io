@@ -248,6 +248,25 @@
 <div class="pipe-node"><span class="pipe-k">04 / OUTCOME</span><strong data-zh="严格二值 · 固定分母">Strict binary · Fixed denominator</strong><p data-zh="仅 CLEAN PASS 记 1；部分正确或失败记 0；基建与证据异常单独置 HOLD 待核。">Only CLEAN PASS counts as 1; PARTIAL/FAIL counts as 0; infrastructure or audit issues are held rather than dropped.</p></div>
 </div>
 </div>
+<div class="harbor-spec" aria-label="Native Harbor 1.4 task contract and quickstart">
+<div class="harbor-spec-col">
+<span class="pipe-k" data-zh="原生 HARBOR 1.4 单题目录契约 · 开箱即评">NATIVE HARBOR 1.4 TASK CONTRACT</span>
+<pre class="harbor-code"><code>tasks/&lt;case-id&gt;/
+├── task.toml            # schema_version = "1.4", separate verifier
+├── instruction.md       # /app/inputs/ → /logs/artifacts/
+├── environment/inputs/  # raw image, video, audio, 3D .glb, CSV
+└── verifier.md          # strict binary {0, 1} tolerances &amp; gates</code></pre>
+</div>
+<div class="harbor-spec-col">
+<div class="harbor-spec-head">
+<span class="pipe-k" data-zh="快速启动 · HARBOR RUN">EVALUATE WITH HARBOR</span>
+<button type="button" id="copyHarborCmd" class="cite-copy"><svg class="ico"><use href="#copy"/></svg><span data-zh="复制命令">Copy CLI</span></button>
+</div>
+<pre id="harborCmdText" class="harbor-code"><code># Pull verified tasks &amp; run any agent in an isolated Harbor sandbox
+hf download Detective-Dojo/DD78 --repo-type dataset --local-dir ./dd78
+harbor run -p ./dd78/tasks -a codex -m &lt;model&gt;</code></pre>
+</div>
+</div>
 </div></section>
 
 <section id="leaderboard" class="wrap chapter board">
@@ -269,22 +288,21 @@
 </section>
 
 <section id="contribute" class="wrap chapter contribute">
-<div class="eyebrow"><span>05</span><span data-zh="开放征题 · 1 PR = 1 Task 开源共创">Open Call for Cases · 1 PR = 1 Task</span></div>
+<div class="eyebrow"><span>05</span><span data-zh="开放征题 · 1 PR = 1 原生 HARBOR 任务">Open Call for Cases · 1 PR = 1 Native Harbor Task</span></div>
 <div class="contrib-box">
 <div>
-<h2 data-zh="通过 GitHub PR 贡献一道新题">Submit a case<span class="end">.</span></h2>
-<p data-zh="Detective Dojo 支持开放、透明的 GitHub「1 PR = 1 Task」社区共创流程：在 tasks/&lt;track&gt;-&lt;slug&gt;/ 下提交标准化的 task.json、README.md 与 verifier.md，由 GitHub Actions 自动校验 schema、金丝雀标记与隐私清单；对于超过 5 MB 或需延迟公开的原始素材，也可选本地 SHA-256 密封打包交付。">Detective Dojo welcomes community task contributions through an open GitHub 1 PR = 1 Task workflow: add a standardized folder under tasks/&lt;track&gt;-&lt;slug&gt;/ with automated CI schema, canary, and privacy checks. For media over 5 MB or embargoed ground truth, pair your PR with an optional client-side SHA-256 bundle.</p>
+<h2 data-zh="提交一道原生 Harbor 推理题">Submit a Harbor task<span class="end">.</span></h2>
+<p data-zh="每条社区 PR 直接交付一个完整的原生 Harbor 1.4 任务目录（task.toml、instruction.md、verifier.md 与 meta.json），由 GitHub Actions 自动用 tomllib 核验隔离配置、工作区契约、金丝雀串与隐私声明，合入即可直接执行 harbor run；≤5 MB 素材直接入 GitHub PR，超大原视频/音频/3D 文件直走 Hugging Face 数据集 PR。">Every community PR ships a drop-in native Harbor 1.4 task directory (task.toml, instruction.md, verifier.md, meta.json) verified automatically by GitHub Actions with tomllib so merged tasks run directly in Harbor. Commit ≤5 MB inputs via GitHub PR, or submit heavy raw video, audio, and 3D assets directly via Hugging Face Dataset PR.</p>
 <div class="contrib-actions">
-<a class="primary" href="./submit/" id="ctaSubmit"><span data-zh="打开 GitHub PR 投稿工坊">Open Task PR Studio</span><svg class="ico ico-go"><use href="#go"/></svg></a>
-<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer"><span data-zh="出题规范">Task Design</span><svg class="ico"><use href="#go"/></svg></a>
-<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><span data-zh="PR 指南">PR Guide</span><svg class="ico"><use href="#go"/></svg></a>
-<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/tree/main/tasks/EXAMPLE-acoustic-watch-rate" target="_blank" rel="noopener noreferrer"><span data-zh="示例 PR 模板">Example Task</span><svg class="ico"><use href="#go"/></svg></a>
-<a class="secondary contrib-gh" href="https://huggingface.co/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span data-zh="Hugging Face">Hugging Face</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="primary" href="./submit/" id="ctaSubmit"><span data-zh="打开原生 Harbor 投稿工坊">Open Harbor Task Studio</span><svg class="ico ico-go"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer"><span data-zh="Harbor 出题规范">Task Design</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/tree/main/tasks/EXAMPLE-acoustic-watch-rate" target="_blank" rel="noopener noreferrer"><span data-zh="Harbor 示例目录">Example Task</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://huggingface.co/datasets/Detective-Dojo/DD78/discussions/new?pull_request=true" target="_blank" rel="noopener noreferrer"><span data-zh="大文件走 HF PR">HF Dataset PR</span><svg class="ico"><use href="#go"/></svg></a>
 </div>
 </div>
 <dl class="contrib-stats">
-<div><dt data-zh="GitHub 原生共创">GitHub-Native Workflow</dt><dd data-zh="1 PR = 1 Task · 自动 CI 校验">1 PR = 1 Task · Auto CI</dd></div>
-<div><dt data-zh="防污染与隐私护栏">Contamination &amp; Privacy</dt><dd data-zh="金丝雀串 + 可选本地 .zip">Canary + optional .zip</dd></div>
+<div><dt data-zh="原生 Harbor 1.4">Native Harbor 1.4</dt><dd data-zh="合入即可直接 harbor run">Merge → runnable in Harbor</dd></div>
+<div><dt data-zh="大小文件双通道">Size-Smart Transport</dt><dd data-zh="≤5 MB GitHub · >5 MB HF PR">GitHub PR · HF Dataset PR</dd></div>
 <div><dt data-zh="出题人权益">Recognition</dt><dd data-zh="Git 提交署名 &amp; 论文共创">Git credit &amp; co-authorship</dd></div>
 </dl>
 </div>

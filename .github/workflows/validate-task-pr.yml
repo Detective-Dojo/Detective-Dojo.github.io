@@ -1,4 +1,4 @@
-name: Validate Task PR
+name: Validate Native Harbor Task PR
 
 on:
   pull_request:
@@ -14,10 +14,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Validate 1 PR = 1 Task schema & safety bounds
+      - name: Validate 1 PR = 1 Native Harbor 1.4 Task
         run: |
           python3 - <<'PY'
-          import json, os, pathlib, subprocess, sys
+          import json, os, pathlib, subprocess, sys, tomllib
 
           base_ref = os.environ.get("GITHUB_BASE_REF", "main")
           changed = subprocess.check_output(
@@ -33,35 +33,67 @@ jobs:
               sys.exit(f"FAIL: 1 PR must add/edit exactly ONE task folder under tasks/, found: {folders}")
 
           folder = pathlib.Path("tasks") / folders[0]
-          print(f"Validating task folder: {folder}")
+          print(f"Validating native Harbor task folder: {folder}")
 
-          req_files = ["task.json", "README.md", "verifier.md"]
+          req_files = ["task.toml", "instruction.md", "verifier.md", "meta.json"]
           for rf in req_files:
               if not (folder / rf).is_file():
-                  sys.exit(f"FAIL: Missing required file {folder / rf}")
+                  sys.exit(f"FAIL: Missing required Harbor task file {folder / rf}")
 
-          # Check file sizes (keep Git repo fast; large media belongs in private bundle)
           for p in folder.rglob("*"):
               if p.is_file():
                   mb = p.stat().st_size / (1024 * 1024)
                   if mb > 5.0:
-                      sys.exit(f"FAIL: {p} is {mb:.2f} MB (> 5 MB Git limit; keep large raw media in a local bundle and record bundle_sha256)")
+                      sys.exit(
+                          f"FAIL: {p} is {mb:.2f} MB (> 5 MB Git limit; submit large raw media via Hugging Face Dataset PR or record private_bundle_sha256)"
+                      )
 
-          data = json.loads((folder / "task.json").read_text(encoding="utf-8"))
-          assert data.get("schema") == "dd-task-pr-v1", "schema must be dd-task-pr-v1"
-          assert data.get("canary") == "DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN", "missing required canary string"
-          assert data.get("track") in {"transcription", "sequences", "spatial", "reconstruction", "measurement", "identification"}, f"invalid track: {data.get('track')}"
-          assert data.get("pillar") in {"inversion", "forensics", "spatial"}, f"invalid pillar: {data.get('pillar')}"
-          assert data.get("network_policy") in {"offline", "independent-web", "independent-web-audited"}, "invalid network_policy"
-          assert data.get("deliverable") in {"text", "one-image", "one-image-and-text", "evidence-alternatives"}, "invalid deliverable"
-          assert isinstance(data.get("title"), str) and len(data["title"].strip()) >= 4, "title too short"
-          assert isinstance(data.get("summary_question"), str) and len(data["summary_question"].strip()) >= 12, "summary_question too short"
-          assert isinstance(data.get("modalities"), list) and len(data["modalities"]) >= 1, "modalities must be non-empty list"
-          contrib = data.get("contributor") or {}
-          assert isinstance(contrib.get("name"), str) and contrib["name"].strip(), "contributor.name required"
-          att = data.get("attestations") or {}
+          # 1. Validate Native Harbor 1.4 task.toml
+          toml_data = tomllib.loads((folder / "task.toml").read_text(encoding="utf-8"))
+          assert toml_data.get("schema_version") == "1.4", "task.toml schema_version must be '1.4'"
+          t_sec = toml_data.get("task") or {}
+          m_sec = toml_data.get("metadata") or {}
+          a_sec = toml_data.get("agent") or {}
+          e_sec = toml_data.get("environment") or {}
+          v_sec = toml_data.get("verifier") or {}
+          ve_sec = v_sec.get("environment") or {}
+          assert str(t_sec.get("name", "")).startswith("detective-dojo/"), "task.name must start with 'detective-dojo/'"
+          assert m_sec.get("canary") == "DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN", "task.toml missing required canary"
+          assert m_sec.get("track") in {"transcription", "sequences", "spatial", "reconstruction", "measurement", "identification"}
+          assert m_sec.get("pillar") in {"inversion", "forensics", "spatial"}
+          assert m_sec.get("research_policy") in {"offline", "independent-web", "independent-web-audited"}
+          assert float(a_sec.get("timeout_sec", 0)) >= 300, "agent.timeout_sec must be >= 300"
+          assert e_sec.get("network_mode") == "no-network", "environment.network_mode must default to 'no-network' (operator relay handles authorized web)"
+          assert v_sec.get("environment_mode") == "separate", "verifier.environment_mode must be 'separate'"
+          assert ve_sec.get("network_mode") == "no-network", "verifier.environment.network_mode must be 'no-network'"
+
+          # 2. Validate instruction.md Harbor Workspace contract
+          inst = (folder / "instruction.md").read_text(encoding="utf-8")
+          assert len(inst.strip()) >= 40, "instruction.md too short"
+          assert "/app/inputs/" in inst, "instruction.md must reference /app/inputs/ workspace contract"
+          assert "/logs/artifacts/" in inst, "instruction.md must reference /logs/artifacts/ deliverable contract"
+
+          # 3. Validate verifier.md
+          ver = (folder / "verifier.md").read_text(encoding="utf-8")
+          assert len(ver.strip()) >= 40, "verifier.md too short"
+
+          # 4. Validate meta.json
+          meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+          assert meta.get("schema") == "dd-harbor-task-v1", "meta.json schema must be dd-harbor-task-v1"
+          assert meta.get("canary") == "DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN", "meta.json missing required canary"
+          assert meta.get("task_id") == m_sec.get("case_id"), "meta.json task_id must match task.toml metadata.case_id"
+          assert meta.get("track") == m_sec.get("track"), "meta.json track must match task.toml metadata.track"
+          assert meta.get("pillar") == m_sec.get("pillar"), "meta.json pillar must match task.toml metadata.pillar"
+          assert meta.get("network_policy") == m_sec.get("research_policy"), "meta.json network_policy must match task.toml"
+          assert meta.get("deliverable") in {"text", "one-image", "one-image-and-text", "evidence-alternatives"}
+          assert isinstance(meta.get("title"), str) and len(meta["title"].strip()) >= 4
+          assert isinstance(meta.get("summary_question"), str) and len(meta["summary_question"].strip()) >= 12
+          assert isinstance(meta.get("modalities"), list) and len(meta["modalities"]) >= 1
+          contrib = meta.get("contributor") or {}
+          assert isinstance(contrib.get("name"), str) and contrib["name"].strip()
+          att = meta.get("attestations") or {}
           for k in ("original_and_rights_cleared", "privacy_verified", "objectively_verifiable", "human_reviewed"):
               assert att.get(k) is True, f"attestations.{k} must be true"
 
-          print("PASS: Task PR schema, 1-task scope, canary, privacy attestations, and size bounds verified!")
+          print("PASS: Native Harbor 1.4 task.toml, instruction.md, verifier.md, meta.json, canary, and safety bounds verified!")
           PY

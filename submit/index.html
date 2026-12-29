@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Task PR Studio — Detective Dojo</title>
-<meta name="description" content="Contribute a real-world multimodal reasoning task to Detective Dojo via GitHub 1 PR = 1 Task, with automated CI validation and optional local SHA-256 media sealing.">
+<title>Harbor Task Studio — Detective Dojo</title>
+<meta name="description" content="Create and submit a native Harbor 1.4 multimodal reasoning task to Detective Dojo via GitHub or Hugging Face Pull Requests, with live CI validation.">
 <link rel="canonical" href="https://detective-dojo.github.io/submit/">
-<meta property="og:title" content="Task PR Studio — Detective Dojo">
-<meta property="og:description" content="Open a GitHub 1 PR = 1 Task contribution to Detective Dojo with CI-validated task.json, README.md, verifier.md, and optional local SHA-256 media bundling.">
+<meta property="og:title" content="Harbor Task Studio — Detective Dojo">
+<meta property="og:description" content="Compose a drop-in native Harbor 1.4 Detective Dojo task (task.toml, instruction.md, verifier.md, meta.json) with live CI preflight checks.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://detective-dojo.github.io/submit/">
 <meta property="og:image" content="https://detective-dojo.github.io/share.jpg">
@@ -20,8 +20,8 @@
 <link rel="stylesheet" href="../style.css">
 <style>
 .sub-hero{padding:clamp(42px,4.8vw,72px) 0 clamp(30px,3.4vw,48px);border-bottom:1px solid var(--hair)}
-.sub-hero h1{font:800 clamp(42px,5.8vw,88px)/.95 var(--display);letter-spacing:-.05em;margin:16px 0 16px -.02em}
-.sub-hero .lead{max-width:46em;font-size:clamp(16px,1.22vw,20.5px)}
+.sub-hero h1{font:800 clamp(42px,5.8vw,86px)/.95 var(--display);letter-spacing:-.05em;margin:16px 0 16px -.02em}
+.sub-hero .lead{max-width:48em;font-size:clamp(16px,1.22vw,20.5px)}
 .sub-hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .sub-hero-links a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:1px solid #c9c8bc;border-radius:40px;background:#fffef9;font:600 12.5px/1.2 var(--font);color:#3a3c36;transition:background .15s,color .15s,border-color .15s}
 .sub-hero-links a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -31,7 +31,7 @@
 .sub-pillar strong{display:block;font:700 16px/1.3 var(--display);letter-spacing:-.02em;margin-bottom:6px}
 .sub-pillar p{font-size:13.5px;line-height:1.58;color:var(--low)}
 
-.sub-layout{display:grid;grid-template-columns:1.42fr 1fr;gap:clamp(22px,3.2vw,48px);padding:clamp(32px,3.8vw,58px) 0 clamp(56px,5.6vw,90px);align-items:start}
+.sub-layout{display:grid;grid-template-columns:1.38fr 1fr;gap:clamp(22px,3.2vw,48px);padding:clamp(32px,3.8vw,58px) 0 clamp(56px,5.6vw,90px);align-items:start}
 .sub-form,.sub-aside,.sub-card,.aside-box,.fg,.fg-grid>div{min-width:0;max-width:100%}
 .sub-form{display:flex;flex-direction:column;gap:24px}
 .sub-card{background:#fffef9;border:1px solid #d8d8ce;border-radius:14px;padding:clamp(19px,2.2vw,30px)}
@@ -100,7 +100,6 @@
 .sub-aside{position:sticky;top:22px;display:flex;flex-direction:column;gap:16px}
 .aside-box{background:#191b19;color:var(--paper);border-radius:14px;padding:20px 22px}
 .aside-box h3{font:700 17.5px/1.25 var(--display);letter-spacing:-.02em;margin:0 0 10px}
-.aside-box ul{padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.58;color:#d2d1c8}
 .aside-box.light{background:#eae6d9;color:var(--ink)}
 .aside-box.light p{font-size:13px;line-height:1.6;color:#44453f}
 .ci-checklist{display:flex;flex-direction:column;gap:6px;margin-top:8px;font:400 12px/1.4 var(--mono)}
@@ -114,16 +113,17 @@
 .preview-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
 .preview-tabs button{padding:5px 10px;border-radius:40px;border:1px solid #3c3e39;background:#20221f;color:#cfcfc7;font:600 11.5px/1.2 var(--mono);transition:background .15s,color .15s}
 .preview-tabs button[aria-selected=true],.preview-tabs button:hover{background:var(--signal);border-color:var(--signal);color:#fff}
-.preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 11px/1.3 var(--mono);color:#9d9e96;margin-bottom:6px}
-.preview-copy{padding:4px 10px;border:1px solid #454741;border-radius:40px;color:#e6e4dc;font:600 11px var(--font)}
+.preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font:400 11px/1.35 var(--mono);color:#9d9e96;margin-bottom:6px}
+.preview-bar>span{min-width:0;overflow-wrap:anywhere}
+.preview-copy{padding:4px 10px;border:1px solid #454741;border-radius:40px;color:#e6e4dc;font:600 11px/1.2 var(--font);white-space:nowrap;flex:none}
 .preview-copy:hover{background:var(--paper);color:var(--ink)}
 .manifest-pre{margin:0;background:#111311;color:#d5d4cb;border:1px solid #2e302b;border-radius:8px;padding:12px;font:400 11.5px/1.55 var(--mono);max-height:330px;overflow:auto;white-space:pre-wrap;word-break:break-word}
-.aside-pill{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:600 12.5px var(--font);padding:7px 13px;border-radius:40px;border:1px solid #484a44;color:var(--paper)}
+.aside-pill{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:600 12px var(--font);padding:7px 12px;border-radius:40px;border:1px solid #484a44;color:var(--paper)}
 .aside-pill:hover{background:var(--paper);color:var(--ink)}
 .tree-code{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fffef9;border:1px solid #d5d3c6;font:400 11.5px/1.55 var(--mono);color:#2b2d28;overflow-x:auto}
 
 @media(max-width:960px){.sub-layout{grid-template-columns:1fr}.sub-aside{position:static}.sub-pillars{grid-template-columns:1fr}}
-@media(max-width:640px){.fg-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.fg-grid{grid-template-columns:1fr}html[lang=zh] .sub-hero h1{font-size:clamp(31px,8.4vw,42px);line-height:1.08}}
 </style>
 </head>
 <body id="top">
@@ -152,19 +152,19 @@
 
 <main id="main" class="wrap">
 <section class="sub-hero">
-<div class="tagline"><span></span><b data-zh="GitHub 原生共创 · 1 PR = 1 Task · 自动 CI 校验">GitHub-Native Community Contributions · 1 PR = 1 Task</b></div>
-<h1 data-zh="Task PR 投稿工坊">Task PR Studio<span class="end">.</span></h1>
-<p class="lead" data-zh="Detective Dojo 采用开放透明的「1 PR = 1 Task」社区共创流程。在这里一键生成符合 GitHub Actions 自动校验标准的任务目录（task.json、README.md、verifier.md）并直达 PR 页面；如需提交超大原始媒体（>5 MB）或延迟公开真值，还可在浏览器本地封装 SHA-256 密封包。">Compose CI-ready task files (task.json, README.md, verifier.md) for Detective Dojo's GitHub 1 PR = 1 Task workflow with live schema validation, open a pre-filled Pull Request in one click, or pair with an optional local SHA-256 bundle for large or embargoed media.</p>
+<div class="tagline"><span></span><b data-zh="原生 HARBOR 1.4 任务工坊 · 1 PR = 1 可运行任务 · 零格式转换">Native Harbor 1.4 Task Studio · 1 PR = 1 Runnable Task</b></div>
+<h1><span data-zh="原生 Harbor 投稿工坊">Harbor Task Studio</span><span class="end">.</span></h1>
+<p class="lead" data-zh="直接生成与 Detective Dojo 评测引擎完全对齐的原生 Harbor 1.4 任务目录（task.toml、instruction.md、verifier.md、meta.json 与 environment/inputs/）：CI 自动解析 TOML 并核验沙箱/工作区契约，合入即可直接执行 harbor run；小文件直提 GitHub PR，大视频/音频/3D 文件直走 Hugging Face 数据集 PR。">Build a drop-in native Harbor 1.4 task folder (task.toml, instruction.md, verifier.md, meta.json, and environment/inputs/) aligned directly with our sandbox runner. CI parses task.toml and verifies the /app/inputs/ to /logs/artifacts/ contract so merged PRs run in Harbor with zero manual conversion.</p>
 <div class="sub-hero-links">
-<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer"><span data-zh="出题设计规范 (TASK_DESIGN.md)">TASK_DESIGN.md ↗</span></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer"><span data-zh="Harbor 出题规范 (TASK_DESIGN.md)">TASK_DESIGN.md ↗</span></a>
 <a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><span data-zh="PR 贡献指南 (CONTRIBUTING.md)">CONTRIBUTING.md ↗</span></a>
-<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/tree/main/tasks/EXAMPLE-acoustic-watch-rate" target="_blank" rel="noopener noreferrer"><span data-zh="完整示例目录 (tasks/EXAMPLE)">Example Task Folder ↗</span></a>
-<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/pulls" target="_blank" rel="noopener noreferrer"><span data-zh="查看开放 PR">Open PRs ↗</span></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/tree/main/tasks/EXAMPLE-acoustic-watch-rate" target="_blank" rel="noopener noreferrer"><span data-zh="标准 Harbor 示例目录">Example Harbor Task ↗</span></a>
+<a href="https://huggingface.co/datasets/Detective-Dojo/DD78/discussions/new?pull_request=true" target="_blank" rel="noopener noreferrer"><span data-zh="大文件直走 HF Dataset PR">HF Dataset PR ↗</span></a>
 </div>
 <div class="sub-pillars">
-<div class="sub-pillar"><span data-zh="01 / 1 PR = 1 Task">01 / 1 PR = 1 Task</span><strong data-zh="目录透明、CI 自动体检">Clean folder layout &amp; CI checks</strong><p data-zh="每条 PR 对应 tasks/&lt;track&gt;-&lt;slug&gt;/ 下一个任务，GitHub Actions 自动核验 schema、金丝雀串、隐私勾选与 5 MB 文件上限。">Each PR adds one folder under tasks/&lt;track&gt;-&lt;slug&gt;/. GitHub Actions automatically validates schema, canary, privacy attestations, and the 5 MB Git file cap.</p></div>
-<div class="sub-pillar"><span data-zh="02 / 前沿难度 + 二值裁判">02 / Frontier &amp; Binary</span><strong data-zh="难倒前沿模型，严格 {0, 1} 核验">Stumps frontier AI, strict {0, 1}</strong><p data-zh="侧重隐状态反演、跨模态物理取证与空间物理重建，在 verifier.md 写明客观容差或结构判据。">Focuses on hidden-state inversion, cross-modal forensics, and spatial reconstruction with objective PASS/FAIL rules in verifier.md.</p></div>
-<div class="sub-pillar"><span data-zh="03 / 署名与可选密封包">03 / Credit &amp; Optional Vault</span><strong data-zh="Git 提交永久署名 + 论文共创">Permanent Git credit &amp; co-authorship</strong><p data-zh="通过审核合入的题目保留完整 Git 贡献记录；超大视频或暂不公开的答案可选用本地 SHA-256 .zip 单独交付。">Merged tasks keep transparent Git attribution and co-authorship eligibility. Large media (&gt;5 MB) or embargoed ground truth can ride via an optional local SHA-256 .zip.</p></div>
+<div class="sub-pillar"><span data-zh="01 / 原生 Harbor 1.4">01 / Native Harbor 1.4</span><strong data-zh="合入即评测，告别空壳与二次搬运">Merge straight into Harbor, zero re-authoring</strong><p data-zh="每个 PR 交付完整的 tasks/&lt;track&gt;-&lt;slug&gt;/ 目录：标准 task.toml（schema 1.4、独立裁判容器）+ instruction.md 工作区契约 + verifier.md 二值规则。">Each PR ships a complete tasks/&lt;track&gt;-&lt;slug&gt;/ directory with schema 1.4 task.toml, Harbor workspace instruction.md, and strict binary verifier.md.</p></div>
+<div class="sub-pillar"><span data-zh="02 / 按体量双通道">02 / Size-Smart Transport</span><strong data-zh="小素材进 GitHub，大视频直走 HF 文件树">GitHub for ≤5 MB, Hugging Face PR for heavy media</strong><p data-zh="≤5 MB 的图片/音频/日志可直接打包进 environment/inputs/ 提 GitHub PR；超大原视频、48 kHz WAV 或 3D 模型直走 HF 原生大文件树，不再塞笨重大压缩包。">Commit ≤5 MB inputs directly under environment/inputs/ on GitHub, or push heavy raw video, audio, and 3D assets via a Hugging Face Dataset PR without giant monolithic zips.</p></div>
+<div class="sub-pillar"><span data-zh="03 / 二值裁判 + 隐私护栏">03 / Binary &amp; Privacy Guard</span><strong data-zh="TOML 自动校验 + 逐帧隐私自查">tomllib CI checks + frame-by-frame redaction</strong><p data-zh="GitHub Actions 自动用 tomllib 核验隔离参数与金丝雀串，并强制四项版权、隐私打码与人工复核声明；合入保留完整 Git 署名。">GitHub Actions parses task.toml with tomllib, enforces separate no-network verifiers and canary strings, and requires four originality/privacy attestations.</p></div>
 </div>
 </section>
 
@@ -173,12 +173,12 @@
 
 <div class="sub-card">
 <div class="sub-card-head">
-<h2 data-zh="任务标识、题型与三大支柱">Task Identity, Track &amp; Pillar</h2>
+<h2 data-zh="Harbor 任务配置、题型与三大支柱">Harbor Config, Track &amp; Pillar</h2>
 <span class="sub-step">STEP 01 / 04</span>
 </div>
 <div class="fg-grid">
 <div class="fg">
-<label for="caseTitle"><span data-zh="英文题目标题 *">Task Title (EN) *</span><span class="hint" data-zh="用于生成 task_id">Generates task_id</span></label>
+<label for="caseTitle"><span data-zh="英文题目标题 *">Task Title (EN) *</span><span class="hint" data-zh="生成 detective-dojo/<task_id>">Generates task_id</span></label>
 <input id="caseTitle" type="text" required placeholder="e.g. Mechanical watch rate from contact mic audio">
 </div>
 <div class="fg">
@@ -199,7 +199,7 @@
 </select>
 </div>
 <div class="fg">
-<label for="casePillar"><span data-zh="前沿推理支柱 *">Frontier Difficulty Pillar *</span></label>
+<label for="casePillar"><span data-zh="前沿推理支柱 *">Difficulty Pillar *</span></label>
 <select id="casePillar" required>
 <option value="inversion" data-zh="隐状态反演 (inversion)">Hidden-State Inversion</option>
 <option value="forensics" data-zh="跨模态物理取证 (forensics)">Cross-Modal Forensics</option>
@@ -209,7 +209,7 @@
 </div>
 <div class="fg-grid">
 <div class="fg">
-<label for="caseNetwork"><span data-zh="联网策略 *">Network Policy *</span></label>
+<label for="caseNetwork"><span data-zh="联网策略 (research_policy) *">Research Policy *</span></label>
 <select id="caseNetwork" required>
 <option value="offline" data-zh="离线自洽 (offline)">Offline (self-contained)</option>
 <option value="independent-web" data-zh="允许独立检索 (independent-web)">Web-enabled (independent research)</option>
@@ -217,12 +217,12 @@
 </select>
 </div>
 <div class="fg">
-<label for="caseOutput"><span data-zh="交付形式 *">Deliverable *</span></label>
+<label for="caseOutput"><span data-zh="Harbor 交付物契约 *">Deliverable Contract *</span></label>
 <select id="caseOutput" required>
-<option value="text" data-zh="精确文本 / 数值 (text)">Exact text or numeric value</option>
-<option value="one-image" data-zh="必交 1 张复原图 (one-image)">1 required reconstructed image</option>
-<option value="one-image-and-text" data-zh="复原图 + 文本 (one-image-and-text)">1 reconstructed image + text</option>
-<option value="evidence-alternatives" data-zh="多证据核验 (evidence-alternatives)">Verified evidence alternatives</option>
+<option value="text" data-zh="精确文本 / 数值 (/logs/artifacts/answer.txt)">Exact text/value (/logs/artifacts/answer.txt)</option>
+<option value="one-image" data-zh="必交 1 张复原图 (/logs/artifacts/reconstruction.png)">1 reconstructed image (reconstruction.png)</option>
+<option value="one-image-and-text" data-zh="复原图 + 文本 (image + answer.txt)">1 reconstructed image + answer.txt</option>
+<option value="evidence-alternatives" data-zh="多证据核验 (answer.txt + artifacts)">Verified evidence artifacts</option>
 </select>
 </div>
 </div>
@@ -238,10 +238,11 @@
 </div>
 </div>
 <div class="fg">
-<label for="caseFileCount"><span data-zh="线索文件数 &amp; 期望脚本">Clue File Count &amp; Answer Script</span></label>
-<div style="display:grid;grid-template-columns:92px 1fr;gap:8px">
+<label for="caseTimeout"><span data-zh="超时 (秒) · 文件数 · 语言/单位">Timeout (s) · Files · Script</span></label>
+<div style="display:grid;grid-template-columns:86px 64px 1fr;gap:7px">
+<input id="caseTimeout" type="number" min="300" max="7200" step="300" value="3600" aria-label="Timeout seconds">
 <input id="caseFileCount" type="number" min="1" max="50" value="1" aria-label="File count">
-<input id="caseLang" type="text" placeholder="e.g. English / Numeric / Simplified Chinese">
+<input id="caseLang" type="text" placeholder="English / Numeric">
 </div>
 </div>
 </div>
@@ -249,34 +250,38 @@
 
 <div class="sub-card">
 <div class="sub-card-head">
-<h2 data-zh="一句话公开摘要与二值裁判规则">Summary Question &amp; Binary Verifier Spec</h2>
+<h2 data-zh="Harbor 题面 (instruction.md) 与二值裁判 (verifier.md)">Solver Instruction &amp; Binary Verifier</h2>
 <span class="sub-step">STEP 02 / 04</span>
 </div>
 <div class="fg">
-<label for="caseSummaryEn"><span data-zh="一句话公开问题描述 (EN) *">One-Sentence Public Summary Question (EN) *</span><span class="hint" data-zh="写入 task.json 与网页卡片，≥12 字符">Shown on explorer card · ≥12 chars</span></label>
+<label for="caseSummaryEn"><span data-zh="一句话公开摘要 (EN, 写入 meta.json 与浏览卡片) *">One-Sentence Public Summary (EN) *</span><span class="hint" data-zh="≥12 字符">≥12 chars</span></label>
 <textarea id="caseSummaryEn" required rows="2" placeholder="e.g. Measure the nominal beat rate (vph), signed daily rate error (s/day), and beat error (ms) of a resting mechanical watch from a mono recording."></textarea>
 </div>
 <div class="fg">
-<label for="caseSummaryZh"><span data-zh="一句话公开问题描述（中文，可选）">One-Sentence Summary Question (ZH, Optional)</span></label>
+<label for="caseSummaryZh"><span data-zh="一句话中文摘要（可选）">One-Sentence Summary (ZH, Optional)</span></label>
 <textarea id="caseSummaryZh" rows="2" placeholder="例如：基于单声道录音，精确测定平放机械表的名义振频、日差（秒/天）与偏振误差（毫秒）。"></textarea>
 </div>
 <div class="fg">
-<label for="caseRubric"><span data-zh="严格二值核验细则 (verifier.md) *">Strict Binary Verification Rules (verifier.md) *</span><span class="hint" data-zh="定义 CLEAN PASS=1 vs FAIL=0">Unambiguous PASS/FAIL tolerance</span></label>
-<textarea id="caseRubric" required rows="4" placeholder="Define exact PASS vs. FAIL tolerances, required fields/units, spatial alignment constraints, and any deterministic script or objective metric used in Stage 2 verification."></textarea>
+<label for="caseInstruction"><span data-zh="完整解题题面 (自动补全 Harbor /app/inputs/ 与 /logs/artifacts/ 块) *">Solver Task Instruction (instruction.md body) *</span><span class="hint" data-zh="留空则自动用上方英文摘要填充">Auto-appends Harbor ## Workspace block</span></label>
+<textarea id="caseInstruction" rows="3" placeholder="Exact question seen by the solver inside Harbor. Refer to clue files under /app/inputs/ and specify exact output units or format."></textarea>
+</div>
+<div class="fg">
+<label for="caseRubric"><span data-zh="严格二值核验规则 (verifier.md) *">Strict Binary Verification Rules (verifier.md) *</span><span class="hint" data-zh="CLEAN PASS=1 vs FAIL=0">Objective tolerances / landmarks</span></label>
+<textarea id="caseRubric" required rows="4" placeholder="Define exact PASS vs. FAIL tolerances, required fields/units, spatial alignment constraints, or deterministic verification checks."></textarea>
 </div>
 <div class="fg-grid">
 <div class="fg">
 <label for="caseModelsTested"><span data-zh="已自测的前沿模型（逗号分隔）">Frontier Models Self-Tested</span></label>
-<input id="caseModelsTested" type="text" placeholder="e.g. GPT-5 / Astra, Gemini, Claude">
+<input id="caseModelsTested" type="text" placeholder="e.g. GPT-6.3-Astra, Gemini-4-Neon">
 </div>
 <div class="fg">
 <label for="caseAiDisclosure"><span data-zh="AI 辅助披露 (ai_disclosure)">AI Assistance Disclosure</span></label>
-<input id="caseAiDisclosure" type="text" placeholder="e.g. None, or scaffolding only (human-verified)">
+<input id="caseAiDisclosure" type="text" placeholder="e.g. None (task human-reviewed)">
 </div>
 </div>
 <div class="fg">
 <label for="caseFailure"><span data-zh="前沿模型翻车现象说明">Observed Frontier Failure Modes</span></label>
-<textarea id="caseFailure" rows="2" placeholder="How did frontier models fail (e.g., hallucinated text, >40 s/day drift, swapped spatial topology)?"></textarea>
+<textarea id="caseFailure" rows="2" placeholder="How did frontier models fail (e.g., >40 s/day rate drift, wrong spatial topology, hallucinated transcript)?"></textarea>
 </div>
 </div>
 
@@ -305,54 +310,51 @@
 </select>
 </div>
 <div class="fg">
-<label for="authorEmail"><span data-zh="私密联系邮箱（仅本地密封包使用，绝不写入公开 PR）">Private Contact Email (Local .zip only, never in PR)</span></label>
-<input id="authorEmail" type="email" placeholder="Optional · omitted from public task.json">
+<label for="authorEmail"><span data-zh="私密联系邮箱（绝不写入公开 PR）">Private Contact Email (Never in public PR)</span></label>
+<input id="authorEmail" type="email" placeholder="Optional · kept strictly local">
 </div>
 </div>
 <div class="checks">
 <label class="chk"><input type="checkbox" id="chkOriginal" required><span><strong data-zh="原创与合法授权：">original_and_rights_cleared: </strong><span data-zh="所有线索素材为本人原创采集或已获合法授权，未侵犯第三方版权。">All clue media is original or rights-cleared with no third-party copyright infringement.</span></span></label>
-<label class="chk"><input type="checkbox" id="chkPrivacy" required><span><strong data-zh="隐私与人脸/证件自查：">privacy_verified: </strong><span data-zh="已逐帧核查全部图片/视频/音频，不含未打码的工牌、证件、人脸、地址或私密账号信息。">Inspected every image/video/audio clue to ensure zero unmasked badges, faces, addresses, IDs, or personal metadata.</span></span></label>
-<label class="chk"><input type="checkbox" id="chkVerifiable" required><span><strong data-zh="客观二值可核验：">objectively_verifiable: </strong><span data-zh="本题具备无歧义的 PASS/FAIL 标准，可在隔离环境中独立复现判定。">The task admits an objective, unambiguous binary PASS/FAIL verdict in an isolated sandbox.</span></span></label>
-<label class="chk"><input type="checkbox" id="chkHuman" required><span><strong data-zh="人工完整复核：">human_reviewed: </strong><span data-zh="本人已人工通检全部元信息、规则与难度，并接受 CI 自动化校验。">I have manually reviewed all metadata, verifier rules, and difficulty claims before opening the PR.</span></span></label>
+<label class="chk"><input type="checkbox" id="chkPrivacy" required><span><strong data-zh="逐帧隐私与脱敏自查：">privacy_verified: </strong><span data-zh="已逐帧核查全部图片/视频/音频，不含未打码工牌、证件、人脸、地址或个人元信息。">Inspected every image/video/audio clue to ensure zero unmasked badges, faces, addresses, IDs, or personal metadata.</span></span></label>
+<label class="chk"><input type="checkbox" id="chkVerifiable" required><span><strong data-zh="客观二值可核验：">objectively_verifiable: </strong><span data-zh="本题具备无歧义的 PASS/FAIL 标准，可在隔离 Harbor 裁判容器中独立复现判定。">The task admits an objective, unambiguous binary PASS/FAIL verdict in an isolated verifier container.</span></span></label>
+<label class="chk"><input type="checkbox" id="chkHuman" required><span><strong data-zh="人工完整复核：">human_reviewed: </strong><span data-zh="本人已人工通检 task.toml、instruction.md、verifier.md 与难度记录，符合单任务 PR 规范。">I have manually reviewed task.toml, instruction.md, verifier.md, and difficulty claims for this single-task PR.</span></span></label>
 </div>
 </div>
 
 <div class="sub-card optional">
 <div class="sub-card-head">
-<h2 data-zh="可选通道：本地 SHA-256 媒体密封包（>5 MB 或暂不公开答案）">Optional Vault: Local SHA-256 Bundle (&gt;5 MB or Embargoed GT)</h2>
-<span class="sub-step opt">STEP 04 · OPTIONAL</span>
+<h2 data-zh="线索素材挂接（直接进 Harbor 目录，或大文件本地 SHA-256 密封）">Clue Media &amp; Optional Private Ground-Truth Vault</h2>
+<span class="sub-step opt">STEP 04 · MEDIA</span>
 </div>
-<p style="font-size:13.5px;line-height:1.58;color:#4a4c44;margin-bottom:16px" data-zh="如果你的原始视频/点云超过 Git 的 5 MB 限制，或希望在评审阶段将完整题面与标准答案保留在本地，可在此添加文件并生成私有 .zip；生成的 SHA-256 指纹会自动写入上方 task.json 的 private_bundle_sha256 字段，零公网泄露。">If your raw media exceeds the 5 MB Git cap or you want to keep full prompts and ground truth off public Git during review, attach files below to build a local .zip. Its WebCrypto SHA-256 digest is injected straight into task.json.</p>
-<div class="fg">
-<label for="casePrompt"><span data-zh="完整题面 Prompt（仅进本地 .zip，绝不发到公开 PR）">Full Solver Prompt (Local .zip only, omitted from public PR)</span></label>
-<textarea id="casePrompt" rows="3" placeholder="Exact prompt seen by the solver inside /workspace/input_media/ (kept inside private .zip)."></textarea>
-</div>
-<div class="fg">
-<label for="caseGT"><span data-zh="私有标准答案 Ground Truth（仅进本地 .zip）">Private Ground Truth Answer (Local .zip only)</span></label>
-<textarea id="caseGT" rows="2" placeholder="Exact ground-truth value or canonical reference (kept inside private .zip)."></textarea>
-</div>
+<p style="font-size:13.5px;line-height:1.58;color:#4a4c44;margin-bottom:14px" data-zh="在此挂载线索文件后，文件名会自动写入 instruction.md：单文件 ≤5 MB 可直接随 Harbor 任务文件夹打包进 environment/inputs/ 提 GitHub PR；超大原视频/音频/3D 建议通过 Hugging Face Dataset PR 提交，或在此封装本地私有密封包并把 SHA-256 自动写入 meta.json。">Attached clue filenames automatically appear in instruction.md. Files ≤5 MB can be packaged straight into environment/inputs/ inside the Harbor task folder for GitHub PRs; for large raw video/audio/3D files, submit via Hugging Face Dataset PR or build an optional local SHA-256 vault below.</p>
 <div class="fg-grid">
 <div class="fg">
-<label><span data-zh="线索文件（本地计算 SHA-256）">Clue Files (Hashed Locally)</span></label>
+<label><span data-zh="线索文件 (environment/inputs/)">Clue Files (environment/inputs/)</span></label>
 <div class="dropzone" id="inputDrop">
 <input id="inputFiles" type="file" multiple accept="image/*,video/*,audio/*,.glb,.gltf,.ply,.obj,.stl,.pcd,.csv,.gcode,.json,.txt,.pdf,.zip">
 <strong data-zh="拖拽或点击添加线索素材">Drop clue files or click</strong>
-<small data-zh="支持图/视频/音频/GLB/CSV · 单文件 ≤50 MB">Image, video, audio, GLB, CSV · ≤50 MB</small>
+<small data-zh="≤5 MB 可直入 GitHub Harbor 目录 · >5 MB 推荐 HF PR">≤5 MB fits GitHub · >5 MB via HF PR</small>
 </div>
 <div class="file-list" id="inputList"></div>
 </div>
 <div class="fg">
-<label><span data-zh="私有参考图（仅裁判可见，最多 4 个）">Private Reference Media (Judge-Only, ≤4)</span></label>
+<label><span data-zh="私有参考图 / 裁判真值（仅进本地密封包，绝不入公开 PR）">Private Reference Media (Local vault only)</span></label>
 <div class="dropzone" id="gtDrop">
 <input id="gtFiles" type="file" multiple accept="image/*,video/*,.pdf,.txt,.json">
-<strong data-zh="拖拽或点击添加参考图">Drop reference files or click</strong>
-<small data-zh="用于 Stage 2 独立核验">Used exclusively by Stage 2 verifier</small>
+<strong data-zh="拖拽或点击添加私有参考图（可选）">Drop private reference files (optional)</strong>
+<small data-zh="仅用于 Stage 2 独立裁判">Used exclusively by Stage 2 verifier</small>
 </div>
 <div class="file-list" id="gtList"></div>
 </div>
 </div>
+<div class="fg" style="margin-top:14px">
+<label for="caseGT"><span data-zh="私有标准答案 Ground Truth（仅进本地密封包，绝不入公开 PR）">Private Ground Truth Answer (Local vault only)</span></label>
+<textarea id="caseGT" rows="2" placeholder="Optional: exact ground truth kept strictly inside local vault_manifest.json."></textarea>
+</div>
+<label class="chk" style="margin-top:10px"><input type="checkbox" id="chkEmbedSmall" checked><span data-zh="下载 Harbor 任务文件夹包时，自动把 ≤5 MB 的线索文件放进 tasks/&lt;task_id&gt;/environment/inputs/（开箱即用 harbor run）">Embed attached ≤5 MB clue files directly under tasks/&lt;task_id&gt;/environment/inputs/ when exporting the Harbor folder</span></label>
 <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-<button type="button" id="buildPrivateZipBtn" class="btn-sec"><span data-zh="生成本地私有密封包 (.zip) 并写入 SHA-256">Build Local Sealed Vault (.zip) &amp; Inject SHA-256</span></button>
+<button type="button" id="buildPrivateZipBtn" class="btn-sec"><span data-zh="可选：生成本地私有密封包 (.zip) 并注入 SHA-256">Optional: Seal Private Vault (.zip) &amp; Inject SHA-256</span></button>
 <button type="button" id="directSendBtn" class="btn-sec" hidden><span data-zh="直传私有评审通道">Send to Private Intake</span></button>
 <span id="vaultBadge" style="font:400 11.5px/1.4 var(--mono);color:#5c5d55"></span>
 </div>
@@ -361,45 +363,50 @@
 <div id="subStatus" class="sub-status" role="status" aria-live="polite"></div>
 
 <div class="sub-actions">
-<button type="submit" id="openPrBtn" class="btn-main"><span data-zh="1. 一键打开 GitHub PR 提交 task.json ↗">1. Open Pre-Filled GitHub PR (task.json) ↗</span></button>
-<button type="button" id="downloadPrFolderBtn" class="btn-sec"><span data-zh="2. 下载完整 PR 文件夹包 (.zip)">2. Download Full Task PR Folder (.zip)</span></button>
-<button type="button" id="copyPrBodyBtn" class="btn-sec"><span data-zh="复制 PR 模板正文">Copy PR Description</span></button>
+<button type="submit" id="downloadPrFolderBtn" class="btn-main"><span data-zh="1. 导出可直接跑 Harbor 的任务目录 (.zip)">1. Export Runnable Harbor Task Folder (.zip)</span></button>
+<button type="button" id="openPrBtn" class="btn-sec"><span data-zh="2. GitHub 网页新建 task.toml PR ↗">2. Open GitHub PR (task.toml) ↗</span></button>
+<a id="openHfPrBtn" class="btn-sec" href="https://huggingface.co/datasets/Detective-Dojo/DD78/discussions/new?pull_request=true" target="_blank" rel="noopener noreferrer"><span data-zh="3. 大文件走 HF Dataset PR ↗">3. Open HF Dataset PR ↗</span></a>
+<button type="button" id="copyPrBodyBtn" class="btn-sec"><span data-zh="复制 PR 正文">Copy PR Body</span></button>
 </div>
 </form>
 
 <aside class="sub-aside">
 <div class="aside-box">
-<h3 data-zh="实时 CI 校验清单 (validate-task-pr.yml)">Live CI Preflight Check</h3>
+<h3 data-zh="实时 Harbor 1.4 CI 预检 (tomllib)">Live Harbor 1.4 CI Preflight</h3>
 <div id="ciChecklist" class="ci-checklist"></div>
 </div>
 
 <div class="aside-box">
-<h3 data-zh="实时 PR 文件预览（3 份核心文件 + PR 正文）">Live Task PR File Preview</h3>
+<h3 data-zh="实时生成原生 Harbor 文件（5 份）">Live Native Harbor Files</h3>
 <div class="preview-tabs" id="previewTabs" role="tablist">
-<button type="button" role="tab" data-tab="task" aria-selected="true">task.json</button>
-<button type="button" role="tab" data-tab="readme" aria-selected="false">README.md</button>
+<button type="button" role="tab" data-tab="toml" aria-selected="true">task.toml</button>
+<button type="button" role="tab" data-tab="instruction" aria-selected="false">instruction.md</button>
 <button type="button" role="tab" data-tab="verifier" aria-selected="false">verifier.md</button>
+<button type="button" role="tab" data-tab="meta" aria-selected="false">meta.json</button>
 <button type="button" role="tab" data-tab="pr" aria-selected="false">PR Body</button>
 </div>
 <div class="preview-bar">
-<span id="previewPath">tasks/measurement-example/task.json</span>
+<span id="previewPath">tasks/measurement-new-task/task.toml</span>
 <button type="button" id="copyActiveTabBtn" class="preview-copy" data-zh="复制当前文件">Copy file</button>
 </div>
-<pre id="manifestPreview" class="manifest-pre">{}</pre>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
-<a id="ghTaskLink" href="#" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0">task.json PR ↗</a>
-<a id="ghReadmeLink" href="#" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0">README.md ↗</a>
-<a id="ghVerifierLink" href="#" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0">verifier.md ↗</a>
+<pre id="manifestPreview" class="manifest-pre"></pre>
+<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:12px">
+<a id="ghTomlLink" href="#" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0">task.toml ↗</a>
+<a id="ghInstLink" href="#" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0">instruction.md ↗</a>
+<a id="ghVerLink" href="#" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0">verifier.md ↗</a>
+<a id="ghMetaLink" href="#" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0">meta.json ↗</a>
 </div>
 </div>
 
 <div class="aside-box light">
-<h3 data-zh="标准 1 PR = 1 Task 目录结构">Standard 1 PR = 1 Task Layout</h3>
-<p data-zh="你可以点下方「下载完整 PR 文件夹包」后解压到仓库根目录直接 git push，也可以点上方按钮在 GitHub 网页端逐个新建文件提交 PR：">Unzip the downloaded Task PR folder straight into your fork root and open a PR, or create the files directly in GitHub Web UI:</p>
+<h3 data-zh="标准原生 Harbor 1.4 目录结构">Native Harbor 1.4 Folder Layout</h3>
+<p data-zh="导出后解压到仓库根目录即可提 PR 或直接用 harbor run 验证：">Unzip into your fork root to open a single-task PR, or run directly with Harbor:</p>
 <pre id="treePreview" class="tree-code">tasks/&lt;track&gt;-&lt;slug&gt;/
-├── task.json       (dd-task-pr-v1 + canary)
-├── README.md       (public task card)
-└── verifier.md     (strict binary {0,1} rules)</pre>
+├── task.toml          (Harbor schema 1.4)
+├── instruction.md     (/app/inputs/ → /logs/artifacts/)
+├── verifier.md        (strict binary {0,1} rules)
+├── meta.json          (dd-harbor-task-v1 + canary)
+└── environment/inputs/(≤5 MB in Git; >5 MB via HF PR)</pre>
 <div id="deliveryHint" style="margin-top:10px;font:400 11.5px/1.5 var(--mono);color:#5c5d55"></div>
 <a href="../" class="aside-pill" id="backHomeBtn" style="color:var(--ink);border-color:#9e9d91"><span data-zh="← 返回 Detective Dojo 主页">← Back to Detective Dojo</span></a>
 </div>
@@ -415,12 +422,12 @@
 <a href="../"><span data-zh="主页">Homepage</span><svg class="ico"><use href="#go"/></svg></a>
 <a href="../watch/"><span data-zh="预告片 V8">Teaser V8</span><svg class="ico"><use href="#go"/></svg></a>
 <a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io" target="_blank" rel="noopener noreferrer"><span>GitHub Repo</span><svg class="ico"><use href="#go"/></svg></a>
-<a href="https://huggingface.co/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>Hugging Face</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://huggingface.co/datasets/Detective-Dojo/DD78" target="_blank" rel="noopener noreferrer"><span>HF Dataset</span><svg class="ico"><use href="#go"/></svg></a>
 </div>
 </div>
 <div class="foot-bottom">
-<span data-zh="公开 PR 不包含私有真值或联系邮箱；可选本地 .zip 全程在浏览器内完成。">Public PR files never contain private contact email or embargoed ground truth. Optional .zip sealing runs 100% locally.</span>
-<span>Schema: dd-task-pr-v1 · Canary protected</span>
+<span data-zh="原生 Harbor 1.4 任务契约 · 私有真值与联系邮箱绝不写入公开 PR。">Native Harbor 1.4 task contract · Private ground truth and contact emails are never placed in public PR files.</span>
+<span>Harbor schema 1.4 · dd-harbor-task-v1</span>
 </div>
 </div>
 </footer>

@@ -1,15 +1,14 @@
-# Community Tasks (`tasks/`)
+# Community Native Harbor Tasks (`tasks/`)
 
-Each subdirectory under `tasks/` represents **one proposed Detective Dojo benchmark task** submitted via a single Pull Request (`1 PR = 1 Task`).
-
-## Directory Convention
+Each community Pull Request contributes **exactly one native Harbor `1.4` task folder** under `tasks/<track>-<slug>/`:
 
 ```text
-tasks/<track>-<short-slug>/
-  task.json      # Required: schema dd-task-pr-v1 metadata + canary + attestations
-  README.md      # Required: task overview, clue explanation & frontier failure notes
-  verifier.md    # Required: objective binary PASS/FAIL specification
-  preview.webp   # Optional: clean, privacy-verified visual thumbnail (≤ 1 MB)
+tasks/<track>-<slug>/
+├── task.toml             # Required: Native Harbor 1.4 config (schema_version = "1.4", separate verifier)
+├── instruction.md        # Required: Solver prompt + /app/inputs/ & /logs/artifacts/ contract
+├── verifier.md           # Required: Strict binary {0, 1} verification rules and tolerances
+├── meta.json             # Required: dd-harbor-task-v1 catalog metadata, canary, & privacy attestations
+└── environment/inputs/   # Optional: Small clue files (≤ 5 MB/file in Git; large media goes via HF PR or sealed vault)
 ```
 
-See [`EXAMPLE-acoustic-watch-rate/`](./EXAMPLE-acoustic-watch-rate/) for a complete template, or generate a ready-to-submit task folder visually at [https://detective-dojo.github.io/submit/](https://detective-dojo.github.io/submit/).
+See [`EXAMPLE-acoustic-watch-rate/`](EXAMPLE-acoustic-watch-rate/) for a complete CI-verified reference, or generate all four files directly in the [Harbor Task Studio](https://detective-dojo.github.io/submit/).

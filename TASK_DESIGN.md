@@ -1,50 +1,42 @@
-# Detective Dojo · Task Design Guide
+# Detective Dojo · Native Harbor Task Design Guide
 
-Detective Dojo evaluates whether frontier multimodal and coding agents can reconstruct hidden facts from real-world physical clues inside an isolated **Harbor** execution sandbox.
+Every Detective Dojo task is a self-contained **Harbor `1.4` multimodal investigation**: an agent receives raw real-world evidence in `/app/inputs/`, runs any local Python/signal/vision/3D tools inside an isolated sandbox, and delivers an objectively verifiable result to `/logs/artifacts/`.
 
-Every contributed task must satisfy **four core standards**:
+## 1. Six Reasoning Tracks & Three Difficulty Pillars
 
----
-
-## 1. Track Classification (`track`)
-
-Choose the single primary track that best matches the core reasoning challenge:
-
-| Track ID | Track Name | Typical Clue & Output |
+| Track (`track`) | Focus | Typical Modalities |
 |---|---|---|
-| `transcription` | Language & transcription | Out-of-view writing/typing, motion blur, mosaic, Braille, cursive, lip-reading → exact text |
-| `sequences` | Sequences & events | Sleight-of-hand card tracking, hidden dial/dice state, ATM cycles, spin classification → ordered state/sequence |
-| `spatial` | Spatial inference | 3D point clouds (`.glb`), fractured geometry, G-code + IMU matching, acoustic localization, outdoor geolocation → pairing / 3D geometry / coordinates |
-| `reconstruction` | Reconstruction | Torn/shredded paper, irregular jigsaws, crumpled prints, lensless PSF deconvolution, holograms → flat image reconstruction |
-| `measurement` | Measurement | Watch beat rate, Doppler speed, pouring acoustics, rPPG pulse, vinyl groove audio → numeric estimate with explicit tolerance |
-| `identification` | Identification | Silent guitar fretwork, isolated drums, transmitted light, material impact acoustics, multi-source vessel/aircraft ID → canonical identity |
+| `transcription` | Recover obscured, silent, or out-of-frame text/speech | Video, audio, image |
+| `sequences` | Track multi-step physical state transitions & occlusion | Video, audio |
+| `spatial` | 3D geometry, localization, kinematics, multi-sensor alignment | Image, 3D `.glb`, toolpath/CSV, audio+image |
+| `reconstruction` | Flatten, deconvolve, or reassemble distorted/torn visuals | Image, video |
+| `measurement` | Quantitative physical/acoustic/timing estimation with tolerances | Audio, video, image |
+| `identification` | Cross-modal recognition without direct labels or sound | Video, audio, image |
 
----
+Each task also maps to one frontier difficulty pillar (`pillar`):
+- **`inversion`** — Hidden-state inversion from indirect partial traces.
+- **`forensics`** — Fine-grained cross-modal acoustic, timing, material, or micro-motion analysis.
+- **`spatial`** — 3D geometry, optical/refractive recovery, or multi-sensor physical reconstruction.
 
-## 2. Frontier Difficulty Pillars (`pillar`)
+## 2. Native Harbor `1.4` Directory Contract
 
-Every task should stress at least one **human-or-AI bottleneck** where superficial captioning fails:
+```text
+tasks/<track>-<slug>/
+├── task.toml             # schema_version = "1.4", separate no-network verifier
+├── instruction.md        # Solver prompt + Workspace block (/app/inputs/, /logs/artifacts/)
+├── verifier.md           # Objective strict binary {0, 1} verification rules
+├── meta.json             # dd-harbor-task-v1 catalog metadata + canary + attestations
+└── environment/inputs/   # Clue files (≤ 5 MB in Git; > 5 MB via HF Dataset PR or private_bundle_sha256)
+```
 
-1. **Hidden-State Inversion (`inversion`)**: The target signal is physically occluded, blurred, muted, or indirect (e.g., pen cap trajectory, thumb kinematics, floor light shadows, blurred pixels) and must be inverted mathematically or kinematically.
-2. **Cross-Modal Forensics (`forensics`)**: Solvers must fuse subtle cues across modalities or time — acoustic transients, millisecond timing offsets, Doppler shifts, optical rPPG pulses, or sleight-of-hand frame sequences.
-3. **Spatial & Physical Reconstruction (`spatial`)**: Solvers must restore precise geometry, spatial adjacency, or 3D structure (jigsaws, crumpled sheets, 3D point clouds, lensless imaging, wave superposition) where *"looks roughly similar"* is NOT enough.
+### Workspace & Deliverable Rules (`instruction.md`)
+- **Inputs:** mounted read-only at `/app/inputs/` (never embed ground truth or hints in filenames or EXIF).
+- **Text / evidence tasks:** write UTF-8 final response to `/logs/artifacts/answer.txt` (+ optional supporting files in `/logs/artifacts/`).
+- **Image reconstruction tasks (`one-image`):** write the single reconstructed image to `/logs/artifacts/reconstruction.png` or `.jpg`.
+- **Network isolation:** `environment.network_mode = "no-network"` in `task.toml`; authorized web tasks (`independent-web` / `independent-web-audited`) route strictly through the operator's audited research broker.
 
----
+## 3. Two-Stage Trusted Verification & Safety Guardrails
 
-## 3. Strict Binary Verifiability (`{0, 1}`)
-
-- Every task is graded **strictly binary (`CLEAN PASS = 1`, `PARTIAL/FAIL = 0`)** by an independent two-stage Trusted Judge (Stage 1 Auditor + Stage 2 Isolated Verifier).
-- Provide **objective, zero-ambiguity acceptance rules**:
-  - Exact text / ordered sequence / pairing, OR
-  - Explicit numeric tolerance (e.g., `±0.5 s/day`, `< 10 m`), OR
-  - Verifiable spatial layout & landmark rules for image reconstructions (`PNG`/`JPG` output).
-- **Tool-friendly yet hard**: Agents run inside Harbor Docker with Python, OpenCV, FFmpeg, SciPy, Pillow, and Trimesh. Good tasks reward writing real signal-processing, computer-vision, or geometry scripts — not guessing or reverse-image searching.
-
----
-
-## 4. Originality, Privacy & Anti-Contamination
-
-- **Original or rights-cleared**: Clue media must be newly captured, synthetically generated, or properly licensed — never scraped from public puzzle walkthroughs.
-- **Privacy clean**: Scrub any faces, personal IDs, workstation badges, license numbers, or private metadata **before** uploading previews or submitting a PR.
-- **Frontier self-testing**: Test your task against at least one frontier model (e.g., GPT, Gemini, DeepSeek, Claude) and document how it failed in your PR.
-- **Canary string**: Include `"canary": "DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN"` in every `task.json`.
+1. **Stage 1 (Auditor):** Read-only sandbox audits observable actions, search compliance, and absence of reverse-image or solution lookup.
+2. **Stage 2 (Verifier):** Isolated host-side verifier (`verifier.environment_mode = "separate"`, `network_mode = "no-network"`) compares deliverables against ground truth and objective metrics (`CLEAN PASS = 1`, `PARTIAL / FAIL = 0`).
+3. **Canary & Privacy:** Every task includes `DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN` and passes frame-by-frame PII/badge/face redaction before submission.

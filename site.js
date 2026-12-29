@@ -835,21 +835,24 @@ fetch('./data/leaderboard.json', { cache: 'no-cache' })
   .then(d => { lbData = d; renderLeaderboard(); })
   .catch(() => { });
 
-// Copy BibTeX
-const copyBtn = $('#copyBibtex');
-if (copyBtn) {
-  copyBtn.addEventListener('click', async () => {
-    const text = $('#bibtexText')?.textContent?.trim() || '';
+// Copy BibTeX & Harbor CLI Quickstart
+function wireCopy(btnSel, srcSel, enLabel, zhLabel) {
+  const b = $(btnSel);
+  if (!b) return;
+  b.addEventListener('click', async () => {
+    const text = $(srcSel)?.textContent?.trim() || '';
     try { await navigator.clipboard.writeText(text); } catch { }
-    copyBtn.classList.add('copied');
-    const sp = $('span', copyBtn);
+    b.classList.add('copied');
+    const sp = $('span', b);
     if (sp) sp.textContent = tx('Copied', '已复制');
     setTimeout(() => {
-      copyBtn.classList.remove('copied');
-      if (sp) sp.textContent = tx('Copy BibTeX', '复制 BibTeX');
+      b.classList.remove('copied');
+      if (sp) sp.textContent = tx(enLabel, zhLabel);
     }, 1800);
   });
 }
+wireCopy('#copyBibtex', '#bibtexText', 'Copy BibTeX', '复制 BibTeX');
+wireCopy('#copyHarborCmd', '#harborCmdText', 'Copy CLI', '复制命令');
 
 $$('[data-zh]').forEach(n => n.dataset.en = n.textContent);
 function localize() {

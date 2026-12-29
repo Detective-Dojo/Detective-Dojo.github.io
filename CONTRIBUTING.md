@@ -1,51 +1,25 @@
-# Contributing to Detective Dojo (`1 PR = 1 Task`)
+# Contributing to Detective Dojo (`1 PR = 1 Native Harbor Task`)
 
-We welcome community contributions of original, real-world multimodal reasoning tasks through an open `1 PR = 1 Task` GitHub workflow, evaluated in **Detective Dojo's** Harbor sandbox with two-stage trusted verification.
+We welcome community contributions of original, real-world multimodal reasoning tasks packaged directly in **native Harbor `1.4` format**, ready for isolated execution and two-stage trusted verification.
 
-Accepted high-quality original tasks shipped into upcoming benchmark releases (`v1.1+`) receive **public contributor credit** and are eligible for **paper co-authorship**.
+## Why Native Harbor `1 PR = 1 Task`?
 
----
+Unlike static metadata forms that require manual re-authoring before evaluation, every Detective Dojo PR follows the exact **Harbor `schema_version = "1.4"`** directory contract used by our benchmark runner (`task.toml`, `instruction.md`, `verifier.md`, `meta.json`). Once reviewed and merged, a task can be staged directly into Harbor with zero format conversion.
 
-## Quick Start (`1 PR = 1 Task`)
+## How to Submit
 
-1. **Read [TASK_DESIGN.md](./TASK_DESIGN.md)** and check the current **Wanted Directions** (especially **3D geometry / `.glb`**, **sensor & toolpath logs**, **multi-view reconstruction**, and **identification**).
-2. **Fork** [`Detective-Dojo/Detective-Dojo.github.io`](https://github.com/Detective-Dojo/Detective-Dojo.github.io) and create one folder under `tasks/`:
-   ```text
-   tasks/<track>-<short-slug>/
-     task.json       # Structured metadata, summary question, verifier rules & canary
-     README.md       # Human-readable overview, preview note & frontier model failure log
-     verifier.md     # Objective binary PASS/FAIL specification & tolerances
-     preview.webp    # Optional clean, privacy-safe preview thumbnail (≤ 1 MB)
-   ```
-   Copy [`tasks/EXAMPLE-acoustic-watch-rate/`](./tasks/EXAMPLE-acoustic-watch-rate/) as your template, or generate the files visually at **[https://detective-dojo.github.io/submit/](https://detective-dojo.github.io/submit/)**.
-3. **Open a Pull Request** targeting `main` using the prefix:
-   - `[Task] <task-id>: <short description>` (new benchmark task)
-   - `[Fix] <scope>: <short description>` (bug or preview fix)
-   - `[Infra] <short description>` (website / tooling improvement)
-4. **Automated CI Check**: GitHub Actions (`validate-task-pr.yml`) will automatically verify your `task.json` schema, single-task PR scope, canary string, and file size bounds.
+1. **Generate or copy the template**
+   - Use the browser-based [Harbor Task Studio](https://detective-dojo.github.io/submit/) to generate CI-ready `task.toml`, `instruction.md`, `verifier.md`, and `meta.json` files (plus a ready-to-run folder `.zip`), or copy [`tasks/EXAMPLE-acoustic-watch-rate/`](tasks/EXAMPLE-acoustic-watch-rate/).
+2. **Choose media transport by size**
+   - **Small clues (`≤ 5 MB/file`):** commit directly under `tasks/<track>-<slug>/environment/inputs/` in your GitHub PR.
+   - **Large raw video, 48 kHz audio, 16-bit TIFF, or 3D `.glb` (`> 5 MB`):** open a paired **Hugging Face Dataset PR** on [`Detective-Dojo/DD78`](https://huggingface.co/datasets/Detective-Dojo/DD78) (native Git/Xet large-file tree, no monolithic `.zip` needed), or seal a local `.zip` in the Task Studio and record its `private_bundle_sha256` in `meta.json`.
+3. **Open a single-task Pull Request**
+   - Title format: `[Task] <track>-<slug>: <short description>`
+   - Automated CI (`.github/workflows/validate-task-pr.yml`) validates `task.toml` via Python `tomllib`, checks the Harbor `/app/inputs/` & `/logs/artifacts/` contract in `instruction.md`, verifies `meta.json` schema + canary string + 4 privacy/review attestations, and enforces the `5 MB` Git limit.
 
----
+## Quality, Privacy & Recognition
 
-## Handling Large Media or Private Ground Truth
-
-- **Open PR lane (Recommended for most tasks)**: Put your `task.json`, `README.md`, `verifier.md`, and a clean, privacy-checked preview image (`≤ 1 MB`) directly in the PR so maintainers and the community can review the idea immediately.
-- **Large raw media (`> 5 MB`) or embargoed answer key**: Keep raw videos/audio/ground truth out of Git history! Use **[https://detective-dojo.github.io/submit/](https://detective-dojo.github.io/submit/)** to build a local `.zip` bundle and paste its `bundle_sha256` into `task.json`. Once your PR passes design review, maintainers will arrange private transfer and verify the SHA-256 hash.
-
----
-
-## PR Checklist & Rules
-
-- **1 PR = 1 Task**: Never bundle multiple unrelated tasks in one Pull Request.
-- **Human Review & AI Disclosure**: You may use coding agents to scaffold files or verifier scripts, but the task itself, solvability check, and PR description **must be human-verified**. Disclose any AI tools used in the PR form.
-- **Privacy First**: Ensure zero unmasked faces, workstation IDs, badges, or personal information appear in any preview or media file.
-- **Allow Maintainer Edits**: Keep *"Allow edits by maintainers"* checked on your PR.
-- **Frozen Baselines**: The 78-case `DD78-EN02` baseline remains version-locked; merged community tasks enter the next versioned release (`v1.1`).
-
----
-
-## Project Ecosystem
-
-- **Official Website & 78-Case Visual Explorer**: https://detective-dojo.github.io/
-- **Visual Task PR Builder**: https://detective-dojo.github.io/submit/
-- **Hugging Face Organization**: https://huggingface.co/Detective-Dojo
-- **Hugging Face Interactive Space**: https://huggingface.co/spaces/Detective-Dojo/Detective-Dojo
+- **Objective binary scoring (`{0, 1}`):** `verifier.md` must specify unambiguous tolerances, exact script/unit rules, or required spatial landmarks.
+- **Privacy first:** inspect every frame and audio clip before submission—mask badges, faces, license plates, addresses, and personal metadata.
+- **Attribution:** merged tasks preserve full Git contributor history and are eligible for release credit and co-authorship consideration.
+- **Versioned releases:** the official `DD78-EN02` 78-case benchmark remains frozen for apples-to-apples comparisons; merged community tasks enter upcoming benchmark releases (`v1.1+`).
