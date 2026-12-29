@@ -187,12 +187,14 @@ const plots = [
 const tr = x => x[Number(cn)];
 let current = 0;
 
-// Unified All-78 Visual Explorer (real source previews + full-duration compressed video/audio)
-let rosterData = null, rosterExpanded = false, rosterQuery = '', rosterPolicy = 'all', rosterModality = 'all';
+// Unified All-78 Visual Explorer + Interactive Benchmark Distribution Panel
+let rosterData = null, rosterExpanded = false, rosterQuery = '', rosterPolicy = 'all', rosterModality = 'all', rosterPillar = 'all';
 let activeFilter = 'all';
 let currentFiltered = [];
 let activeCaseIdx = 0;
+let activeFileIdx = 0;
 
+const escHtml = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const modLabel = k => ({
   image: tx('Image', '图像'),
   video: tx('Video', '视频'),
@@ -207,10 +209,207 @@ const delivLabel = d => ({
   'one-image-and-text': tx('Image + text', '图 + 文本'),
   'evidence-alternatives': tx('Verified evidence', '多证据核验')
 }[d] || d);
+const pillarMeta = {
+  inversion: {
+    en: 'Hidden-State Inversion',
+    zh: '隐状态反演',
+    shortEn: 'Inversion',
+    shortZh: '隐状态反演',
+    descEn: 'Recover obscured text, out-of-frame strokes, dial pads, or occluded symbols from partial indirect traces.',
+    descZh: '从马赛克、画外笔尾、遮挡键盘与局部残影中反演不可见的原始状态或字符。'
+  },
+  forensics: {
+    en: 'Cross-Modal Forensics',
+    zh: '跨模态物理取证',
+    shortEn: 'Forensics',
+    shortZh: '物理取证',
+    descEn: 'Extract fine-grained acoustic, timing, material, or micro-motion cues across audio and video.',
+    descZh: '结合音频频谱、微妙时差、材质敲击声与连续动作轨迹完成跨模态取证推理。'
+  },
+  spatial: {
+    en: 'Spatial & Physical Reconstruction',
+    zh: '空间与物理重建',
+    shortEn: 'Spatial / Recon',
+    shortZh: '空间重建',
+    descEn: 'Reconstruct 3D geometry, flattened surfaces, refractive layouts, or multi-sensor kinematics.',
+    descZh: '对三维点云、揉皱图像、光学折射、多视角几何与传感器路径执行空间物理重建。'
+  }
+};
+const pillarShort = p => pillarMeta[p] ? tx(pillarMeta[p].shortEn, pillarMeta[p].shortZh) : '';
+const caseTitle = r => cn ? (r.title_zh || r.title) : r.title;
+const caseQuestion = r => cn ? (r.question_zh || r.question_en || '') : (r.question_en || '');
+function caseBucket(r) {
+  const m = r.modalities || [];
+  if (m.includes('audio') && m.includes('image')) return 'hybrid';
+  if (m.includes('model') || m.includes('toolpath')) return '3d';
+  if (m.includes('video')) return 'video';
+  if (m.includes('image')) return 'image';
+  if (m.includes('audio')) return 'audio';
+  return 'image';
+}
 function fmtDur(sec) {
   if (!Number.isFinite(sec) || sec <= 0) return '';
   const s = Math.round(sec);
   return Math.floor(s / 60) + ':' + pad(s % 60);
+}
+function syncSelectControls() {
+  if ($('#rosterModality')) $('#rosterModality').value = rosterModality;
+  if ($('#rosterPillar')) $('#rosterPillar').value = rosterPillar;
+  if ($('#rosterPolicy')) $('#rosterPolicy').value = rosterPolicy;
+  if ($('#rosterSearch')) $('#rosterSearch').value = rosterQuery;
+}
+function resetAllFilters() {
+  activeFilter = 'all';
+  rosterModality = 'all';
+  rosterPillar = 'all';
+  rosterPolicy = 'all';
+  rosterQuery = '';
+  syncSelectControls();
+  renderDistribution();
+  renderCaseGallery();
+}
+
+function renderDistribution() {
+  const legEl = $('#distLegend'), barsEl = $('#distBars'), splitsEl = $('#distSplits'), pillarsEl = $('#distPillars'), resetBtn = $('#distReset');
+  if (!barsEl || !rosterData || !Array.isArray(rosterData.cases)) return;
+  const cases = rosterData.cases;
+  const hasFilter = activeFilter !== 'all' || rosterModality !== 'all' || rosterPillar !== 'all' || rosterPolicy !== 'all' || rosterQuery.trim() !== '';
+  if (resetBtn) resetBtn.hidden = !hasFilter;
+  const hintEl = $('#distActiveHint');
+  if (hintEl) {
+    hintEl.textContent = hasFilter
+      ? tx('Filter active — click Reset to show all 78 cases', '筛选已生效 — 点击「清除筛选」恢复全部 78 题')
+      : tx('Click any track, modality, or pillar to filter the explorer below', '点击任意题型、模态或支柱可即时筛选下方题库');
+  }
+
+  const bucketDefs = [
+    { key: 'video', filterVal: 'video', color: '#f15225', en: 'Video', zh: '视频' },
+    { key: 'image', filterVal: 'image', color: '#1f2421', en: 'Image', zh: '图像' },
+    { key: 'audio', filterVal: 'audio', color: '#3d6870', en: 'Audio', zh: '音频' },
+    { key: '3d', filterVal: '3d', color: '#b68432', en: '3D & Toolpath', zh: '3D / 轨迹' },
+    { key: 'hybrid', filterVal: 'audio', color: '#78496c', en: 'Hybrid Img+Aud', zh: '图+音混合' }
+  ];
+  const bucketTotals = Object.fromEntries(bucketDefs.map(b => [b.key, 0]));
+  const matrix = tracks.map(() => Object.fromEntries(bucketDefs.map(b => [b.key, 0])));
+  for (const r of cases) {
+    const b = caseBucket(r);
+    bucketTotals[b] = (bucketTotals[b] || 0) + 1;
+    if (matrix[r.track_idx]) matrix[r.track_idx][b] = (matrix[r.track_idx][b] || 0) + 1;
+  }
+
+  if (legEl) {
+    legEl.innerHTML = bucketDefs.map(b => {
+      const pressed = rosterModality === b.filterVal && b.key !== 'hybrid';
+      return '<button type="button" class="dist-leg-btn" data-mod="' + b.filterVal + '" aria-pressed="' + String(pressed) + '">' +
+        '<i style="background:' + b.color + '"></i><span>' + tx(b.en, b.zh) + ' (' + bucketTotals[b.key] + ')</span></button>';
+    }).join('');
+    $$('.dist-leg-btn', legEl).forEach(btn => btn.addEventListener('click', () => {
+      const v = btn.dataset.mod;
+      rosterModality = rosterModality === v ? 'all' : v;
+      syncSelectControls();
+      renderDistribution();
+      renderCaseGallery();
+    }));
+  }
+
+  const maxTrack = Math.max(...tracks.map(t => t[1]), 16);
+  barsEl.innerHTML = tracks.map((t, i) => {
+    const rowCounts = matrix[i];
+    const segs = bucketDefs.filter(b => rowCounts[b.key] > 0).map(b => {
+      const n = rowCounts[b.key];
+      const wPct = (n / maxTrack) * 100;
+      const isAct = activeFilter === String(i) && rosterModality === b.filterVal;
+      const tip = `${tr(t[0])} · ${tx(b.en, b.zh)}: ${n}`;
+      return '<button type="button" class="dist-seg' + (isAct ? ' active' : '') + '" data-ti="' + i + '" data-mod="' + b.filterVal + '" style="width:' + wPct.toFixed(2) + '%;background:' + b.color + '" title="' + escHtml(tip) + '" aria-label="' + escHtml(tip) + '">' + (n >= 2 ? n : '') + '</button>';
+    }).join('');
+    return '<div class="dist-row">' +
+      '<button type="button" class="dist-row-lbl" data-ti="' + i + '" aria-pressed="' + String(activeFilter === String(i)) + '"><span class="no">' + pad(i + 1) + '</span><span>' + tr(t[0]) + '</span></button>' +
+      '<div class="dist-bar-rail">' + segs + '</div>' +
+      '<span class="dist-row-cnt">' + t[1] + '</span></div>';
+  }).join('');
+
+  $$('.dist-row-lbl', barsEl).forEach(btn => btn.addEventListener('click', () => {
+    const ti = btn.dataset.ti;
+    activeFilter = activeFilter === ti ? 'all' : ti;
+    if (activeFilter !== 'all') selectTrack(Number(activeFilter), false);
+    renderDistribution();
+    renderCaseGallery();
+  }));
+  $$('.dist-seg', barsEl).forEach(btn => btn.addEventListener('click', () => {
+    const ti = btn.dataset.ti, mod = btn.dataset.mod;
+    if (activeFilter === ti && rosterModality === mod) {
+      activeFilter = 'all'; rosterModality = 'all';
+    } else {
+      activeFilter = ti; rosterModality = mod;
+      selectTrack(Number(ti), false);
+    }
+    syncSelectControls();
+    renderDistribution();
+    renderCaseGallery();
+  }));
+
+  if (splitsEl) {
+    const offlineCnt = cases.filter(r => r.network === 'offline').length;
+    const webCnt = cases.length - offlineCnt;
+    const textCnt = cases.filter(r => r.deliverable === 'text').length;
+    const imgCnt = cases.filter(r => r.deliverable === 'one-image' || r.deliverable === 'one-image-and-text').length;
+    const evCnt = cases.length - textCnt - imgCnt;
+    const multiCnt = cases.filter(r => r.file_count > 1).length;
+    const singleCnt = cases.length - multiCnt;
+    splitsEl.innerHTML =
+      '<div class="dist-split-card"><div class="dist-split-k">' + tx('Network Policy', '联网策略') + '</div>' +
+      '<div class="dist-split-bar"><span style="width:' + (offlineCnt / cases.length * 100).toFixed(1) + '%;background:#1f2421"></span><span style="width:' + (webCnt / cases.length * 100).toFixed(1) + '%;background:#f15225"></span></div>' +
+      '<div class="dist-split-vals"><button type="button" data-pol="offline" aria-pressed="' + String(rosterPolicy === 'offline') + '">' + tx('Offline', '离线') + ' ' + offlineCnt + '</button>' +
+      '<button type="button" data-pol="web" aria-pressed="' + String(rosterPolicy === 'web') + '">' + tx('Web', '联网') + ' ' + webCnt + '</button></div></div>' +
+
+      '<div class="dist-split-card"><div class="dist-split-k">' + tx('Deliverable', '交付形式') + '</div>' +
+      '<div class="dist-split-bar"><span style="width:' + (textCnt / cases.length * 100).toFixed(1) + '%;background:#3d6870"></span><span style="width:' + (imgCnt / cases.length * 100).toFixed(1) + '%;background:#f15225"></span><span style="width:' + (evCnt / cases.length * 100).toFixed(1) + '%;background:#b68432"></span></div>' +
+      '<div class="dist-split-vals"><span>' + tx('Text', '文本') + ' ' + textCnt + '</span><span>' + tx('Image', '复原图') + ' ' + imgCnt + '</span><span>' + tx('Evid.', '证据') + ' ' + evCnt + '</span></div></div>' +
+
+      '<div class="dist-split-card"><div class="dist-split-k">' + tx('Clue Structure', '线索文件数') + '</div>' +
+      '<div class="dist-split-bar"><span style="width:' + (singleCnt / cases.length * 100).toFixed(1) + '%;background:#5c5f56"></span><span style="width:' + (multiCnt / cases.length * 100).toFixed(1) + '%;background:#f15225"></span></div>' +
+      '<div class="dist-split-vals"><span>' + tx('Single', '单文件') + ' ' + singleCnt + '</span>' +
+      '<button type="button" data-multi="1" aria-pressed="' + String(rosterModality === 'multifile') + '">' + tx('Multi-file', '多文件') + ' ' + multiCnt + '</button></div></div>';
+
+    $$('[data-pol]', splitsEl).forEach(b => b.addEventListener('click', () => {
+      rosterPolicy = rosterPolicy === b.dataset.pol ? 'all' : b.dataset.pol;
+      syncSelectControls();
+      renderDistribution();
+      renderCaseGallery();
+    }));
+    $('[data-multi]', splitsEl)?.addEventListener('click', () => {
+      rosterModality = rosterModality === 'multifile' ? 'all' : 'multifile';
+      syncSelectControls();
+      renderDistribution();
+      renderCaseGallery();
+    });
+  }
+
+  if (pillarsEl) {
+    const order = ['inversion', 'forensics', 'spatial'];
+    pillarsEl.innerHTML = order.map(k => {
+      const cnt = cases.filter(r => r.pillar === k).length;
+      const pm = pillarMeta[k];
+      const active = rosterPillar === k;
+      return '<button type="button" class="dist-pillar-btn" data-pillar="' + k + '" aria-pressed="' + String(active) + '">' +
+        '<div class="dist-pillar-top"><strong>' + tx(pm.en, pm.zh) + '</strong><span>' + cnt + tx(' cases', ' 题') + '</span></div>' +
+        '<p>' + tx(pm.descEn, pm.descZh) + '</p></button>';
+    }).join('');
+    $$('.dist-pillar-btn', pillarsEl).forEach(btn => btn.addEventListener('click', () => {
+      const p = btn.dataset.pillar;
+      rosterPillar = rosterPillar === p ? 'all' : p;
+      syncSelectControls();
+      renderDistribution();
+      renderCaseGallery();
+    }));
+  }
+
+  // Keep Wanted PR links localized
+  $$('#distWantedTags a').forEach(a => {
+    const u = new URL(a.getAttribute('href'), location.href);
+    if (cn) u.searchParams.set('lang', 'zh'); else u.searchParams.delete('lang');
+    a.setAttribute('href', './submit/' + u.search);
+  });
 }
 
 function renderExhibitSamples() {
@@ -221,8 +420,7 @@ function renderExhibitSamples() {
     box.innerHTML = '';
     return;
   }
-  const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-  const inTrack = rosterData.cases.filter(r => r.track_idx === current);
+  const inTrack = rosterData.cases.filter(r => r.track_idx === current && r.preview_type !== 'updating');
   // Pick 3 visually diverse representatives from this track (prefer distinct preview_types when available)
   const picks = [];
   const seenTypes = new Set();
@@ -240,9 +438,10 @@ function renderExhibitSamples() {
     const tag = r.preview_type === 'video' ? '▶ ' + fmtDur(r.duration_s)
       : (r.preview_type === 'audio' || r.preview_type === 'image_audio') ? '♪ ' + fmtDur(r.duration_s)
       : r.preview_type === '3d' ? '3D' : r.preview_type === 'toolpath' ? 'GCODE' : 'IMG';
-    return '<button type="button" class="exhibit-mini" data-cid="' + esc(r.id) + '" title="' + esc(r.title) + '">' +
-      '<div class="exhibit-mini-img"><img src="' + esc(r.thumb) + '" width="320" height="180" loading="lazy" alt="' + esc(r.title) + '"><span class="exhibit-mini-pill">' + tag + '</span></div>' +
-      '<span class="exhibit-mini-title">' + esc(r.title) + '</span></button>';
+    const title = caseTitle(r);
+    return '<button type="button" class="exhibit-mini" data-cid="' + escHtml(r.id) + '" title="' + escHtml(title) + '">' +
+      '<div class="exhibit-mini-img"><img src="' + escHtml(r.thumb) + '" width="320" height="180" loading="lazy" alt="' + escHtml(title) + '"><span class="exhibit-mini-pill">' + tag + '</span></div>' +
+      '<span class="exhibit-mini-title">' + escHtml(title) + '</span></button>';
   }).join('');
   $$('.exhibit-mini', box).forEach(btn => btn.addEventListener('click', () => openCaseById(btn.dataset.cid)));
 }
@@ -260,6 +459,7 @@ function selectTrack(i, syncGallery = false) {
   renderExhibitSamples();
   if (syncGallery) {
     activeFilter = String(i);
+    renderDistribution();
     renderCaseGallery();
   }
 }
@@ -280,37 +480,44 @@ function renderCaseGallery() {
   $$('button', filtersEl).forEach(b => b.addEventListener('click', () => {
     activeFilter = b.dataset.tf;
     if (activeFilter !== 'all') selectTrack(Number(activeFilter), false);
+    renderDistribution();
     renderCaseGallery();
   }));
 
   if (!rosterData || !Array.isArray(rosterData.cases)) return;
-  const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const q = rosterQuery.trim().toLowerCase();
 
   currentFiltered = rosterData.cases.filter(r => {
+    const mods = r.modalities || [];
     if (activeFilter !== 'all' && String(r.track_idx) !== activeFilter) return false;
     if (rosterPolicy === 'offline' && r.network !== 'offline') return false;
     if (rosterPolicy === 'web' && r.network === 'offline') return false;
-    if (rosterModality === 'video' && r.preview_type !== 'video') return false;
-    if (rosterModality === 'image' && r.preview_type !== 'image' && r.preview_type !== 'image_audio') return false;
-    if (rosterModality === 'audio' && r.preview_type !== 'audio' && r.preview_type !== 'image_audio') return false;
-    if (rosterModality === '3d' && r.preview_type !== '3d' && r.preview_type !== 'toolpath') return false;
+    if (rosterPillar !== 'all' && r.pillar !== rosterPillar) return false;
+    if (rosterModality === 'video' && !mods.includes('video')) return false;
+    if (rosterModality === 'image' && !mods.includes('image')) return false;
+    if (rosterModality === 'audio' && !mods.includes('audio')) return false;
+    if (rosterModality === '3d' && !mods.includes('model') && !mods.includes('toolpath')) return false;
+    if (rosterModality === 'multifile' && !(r.file_count > 1)) return false;
     if (q) {
-      const hay = `${r.slot} ${r.id} ${r.title} ${r.track} ${r.network} ${r.deliverable} ${(r.modalities || []).join(' ')}`.toLowerCase();
+      const hay = `${r.slot} ${r.id} ${r.title} ${r.title_zh || ''} ${r.question_en || ''} ${r.question_zh || ''} ${r.track} ${r.pillar || ''} ${r.network} ${r.deliverable} ${mods.join(' ')}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
-  const showAll = rosterExpanded || q || activeFilter !== 'all' || rosterPolicy !== 'all' || rosterModality !== 'all';
+  const showAll = rosterExpanded || q || activeFilter !== 'all' || rosterPolicy !== 'all' || rosterModality !== 'all' || rosterPillar !== 'all';
   const shown = showAll ? currentFiltered : currentFiltered.slice(0, 12);
 
   gridEl.innerHTML = shown.map((r, idx) => {
     const isWeb = r.network !== 'offline';
     const polTxt = r.network === 'offline' ? tx('Offline', '离线') : (r.network === 'independent-web-audited' ? tx('Web · Audited', '联网 · 源审查') : tx('Web', '联网'));
     const modTxt = (r.file_count > 1 ? r.file_count + '× ' : '') + (r.modalities || []).map(modLabel).join(' + ');
+    const title = caseTitle(r);
+    const question = caseQuestion(r);
+    const multiBadge = r.file_count > 1 ? '<span class="case-multi-pill">' + r.file_count + tx(' FILES', ' 文件') + '</span>' : '';
     let pill = '';
-    if (r.preview_type === 'video') pill = '<span class="case-play-pill"><svg viewBox="0 0 24 24"><use href="#play"/></svg>' + fmtDur(r.duration_s) + '</span>';
+    if (r.preview_type === 'updating') pill = '<span class="case-play-pill updating">' + tx('UPDATING', '脱敏更新中') + '</span>';
+    else if (r.preview_type === 'video') pill = '<span class="case-play-pill"><svg viewBox="0 0 24 24"><use href="#play"/></svg>' + fmtDur(r.duration_s) + '</span>';
     else if (r.preview_type === 'audio' || r.preview_type === 'image_audio') pill = '<span class="case-play-pill">♪ ' + fmtDur(r.duration_s) + '</span>';
     else if (r.preview_type === '3d') pill = '<span class="case-play-pill">3D</span>';
     else if (r.preview_type === 'toolpath') pill = '<span class="case-play-pill">GCODE</span>';
@@ -318,21 +525,22 @@ function renderCaseGallery() {
 
     return '<button type="button" class="case-card" data-case-idx="' + idx + '">' +
       '<div class="case-thumb">' +
-      '<img src="' + esc(r.thumb) + '" width="640" height="360" loading="lazy" alt="' + esc(r.title) + '">' +
+      '<img src="' + escHtml(r.thumb) + '" width="640" height="360" loading="lazy" alt="' + escHtml(title) + '">' +
       '<span class="case-badge ' + (isWeb ? 'web' : '') + '">#' + pad(r.slot) + ' · ' + polTxt + '</span>' +
-      pill +
+      multiBadge + pill +
       '</div>' +
       '<div class="case-card-body">' +
-      '<div class="case-card-meta"><span>' + tr(tracks[r.track_idx][0]) + '</span><span>ID ' + esc(r.id) + '</span></div>' +
-      '<h4>' + esc(r.title) + '</h4>' +
-      '<div class="case-card-sub"><span>' + esc(modTxt) + '</span><span>' + esc(delivLabel(r.deliverable)) + '</span></div>' +
+      '<div class="case-card-meta"><span>' + tr(tracks[r.track_idx][0]) + '</span><span>ID ' + escHtml(r.id) + '</span></div>' +
+      '<h4>' + escHtml(title) + '</h4>' +
+      (question ? '<p class="case-q">' + escHtml(question) + '</p>' : '') +
+      '<div class="case-card-sub"><span>' + escHtml(modTxt) + '</span><span class="case-pillar-chip">' + escHtml(pillarShort(r.pillar)) + '</span></div>' +
       '</div></button>';
   }).join('') || '<p class="roster-count">' + tx('No matching cases.', '没有匹配的题目。') + '</p>';
 
   $$('.case-card', gridEl).forEach(card => card.addEventListener('click', () => openCasePreview(Number(card.dataset.caseIdx))));
   if (cntEl) cntEl.textContent = tx(`Showing ${shown.length} of ${currentFiltered.length} cases (78 total)`, `当前展示 ${shown.length} / ${currentFiltered.length} 题（共 78 题）`);
   if (toggleBtn) {
-    const canToggle = !q && activeFilter === 'all' && rosterPolicy === 'all' && rosterModality === 'all' && currentFiltered.length > 12;
+    const canToggle = !q && activeFilter === 'all' && rosterPolicy === 'all' && rosterModality === 'all' && rosterPillar === 'all' && currentFiltered.length > 12;
     toggleBtn.hidden = !canToggle;
     if (canToggle) {
       toggleBtn.textContent = rosterExpanded
@@ -342,50 +550,59 @@ function renderCaseGallery() {
   }
 }
 
-// Unified Case Preview Lightbox (handles video, audio, image, image+audio, 3D, and toolpath for all 78 cases)
-const cpModal = $('#casePreviewModal'), cpVideo = $('#cpVideo'), cpImg = $('#cpImg'), cpAudioWrap = $('#cpAudioWrap'), cpAudio = $('#cpAudio'), cpReplay = $('#cpReplay');
+// Unified Case Preview Lightbox (handles video, audio, image, image+audio, 3D, toolpath, updating placeholder, and multi-file switching)
+const cpModal = $('#casePreviewModal'), cpVideo = $('#cpVideo'), cpImg = $('#cpImg'), cpAudioWrap = $('#cpAudioWrap'), cpAudio = $('#cpAudio'), cpReplay = $('#cpReplay'), cpFiles = $('#cpFiles'), cpFilesBtns = $('#cpFilesBtns'), cpFilesLabel = $('#cpFilesLabel');
 function stopCaseMedia() {
   if (cpVideo) { cpVideo.pause(); }
   if (cpAudio) { cpAudio.pause(); }
 }
-function loadCaseIntoModal(idx, autoplay = true) {
-  if (!currentFiltered.length) return;
-  activeCaseIdx = (idx + currentFiltered.length) % currentFiltered.length;
-  const r = currentFiltered[activeCaseIdx];
-  const polTxt = r.network === 'offline' ? tx('Offline', '离线') : (r.network === 'independent-web-audited' ? tx('Web · Source Audited', '联网 · 源审查') : tx('Web-enabled', '允许独立检索'));
-  const modTxt = (r.file_count > 1 ? r.file_count + '× ' : '') + (r.modalities || []).map(modLabel).join(' + ');
-  const durTxt = r.duration_s ? '  ·  ' + fmtDur(r.duration_s) : '';
-
-  $('#cpTitle').textContent = r.title;
-  $('#cpMeta').textContent = '#' + pad(r.slot) + ' / 78  ·  ID ' + r.id + durTxt;
-  $('#cpTags').innerHTML =
-    '<span class="accent">' + tr(tracks[r.track_idx][0]) + '</span>' +
-    '<span>' + modTxt + '</span>' +
-    '<span>' + polTxt + '</span>' +
-    '<span>' + delivLabel(r.deliverable) + '</span>';
-  $('#cpQuestion').textContent = tx(`Case ${r.id} — ${r.title}`, `题号 ${r.id} — ${r.title}`);
-  const descMap = {
-    video: tx(`Full-duration compressed video preview (${fmtDur(r.duration_s)})${r.file_count > 1 ? ` · primary of ${r.file_count} files` : ''}. Full prompt and answer key are omitted here.`, `保留完整时长的压缩视频预览（${fmtDur(r.duration_s)}）${r.file_count > 1 ? ` · 共 ${r.file_count} 个视频文件，展示主素材` : ''}；完整题面与答案此处省略。`),
-    audio: tx(`Real spectrogram & waveform render with full-duration audio playback (${fmtDur(r.duration_s)})${r.file_count > 1 ? ` · primary of ${r.file_count} audio files` : ''}.`, `由真实音频渲染的声谱图与波形，附完整时长试听（${fmtDur(r.duration_s)}）${r.file_count > 1 ? ` · 共 ${r.file_count} 段音频` : ''}。`),
-    image_audio: tx(`Real visual evidence paired with full-duration audio playback (${fmtDur(r.duration_s)}).`, `真实图像线索配完整时长音频试听（${fmtDur(r.duration_s)}）。`),
-    image: tx(`Source image preview (${r.file_count} file${r.file_count > 1 ? 's' : ''}). Verbatim prompt and reference answer omitted here.`, `真实原图缩略预览（共 ${r.file_count} 个文件）；完整题面与参考答案此处省略。`),
-    '3d': tx(`Dual-view 3D geometry render from source glTF (${r.meshes || 1} mesh${(r.meshes || 1) > 1 ? 'es' : ''}, ${(r.vertices || 0).toLocaleString()} vertices).`, `由真实 3D 模型渲染的双视角几何图（${r.meshes || 1} 网格 · ${(r.vertices || 0).toLocaleString()} 顶点）。`),
-    toolpath: tx(`Rendered from ${r.gcodes || 4} G-code toolpaths and ${r.csvs || 4} IMU motion trace CSV files.`, `由 ${r.gcodes || 4} 份 G-code 路径与 ${r.csvs || 4} 份运动轨迹 CSV 实时渲染。`)
-  };
-  $('#cpDesc').textContent = descMap[r.preview_type] || '';
-
+function renderModalMedia(r, itemIdx = 0, autoplay = true) {
   stopCaseMedia();
   if (cpVideo) cpVideo.hidden = true;
   if (cpImg) cpImg.hidden = true;
   if (cpAudioWrap) cpAudioWrap.hidden = true;
   if (cpReplay) cpReplay.hidden = true;
 
-  if (r.preview_type === 'video' && cpVideo && r.clip_mp4) {
+  const hasItems = Array.isArray(r.items) && r.items.length > 1 && r.preview_type !== 'updating';
+  activeFileIdx = hasItems ? clip(itemIdx, 0, r.items.length - 1) : 0;
+  const item = hasItems ? r.items[activeFileIdx] : null;
+  const kind = item ? item.kind : r.preview_type;
+  const thumb = item ? item.thumb : r.thumb;
+  const videoSrc = item ? (item.kind === 'video' ? item.src : '') : (r.clip_mp4 || '');
+  const audioSrc = item ? ((item.kind === 'audio' || item.kind === 'image_audio') ? item.src : '') : (r.audio_mp3 || '');
+  const dur = item?.duration_s ?? r.duration_s;
+
+  const durTxt = (r.preview_type !== 'updating' && dur) ? '  ·  ' + fmtDur(dur) : '';
+  const itemTxt = item ? '  ·  ' + item.label : '';
+  $('#cpMeta').textContent = '#' + pad(r.slot) + ' / 78  ·  ID ' + r.id + itemTxt + durTxt;
+
+  if (cpFiles && cpFilesBtns) {
+    cpFiles.hidden = !hasItems;
+    if (hasItems) {
+      if (cpFilesLabel) cpFilesLabel.textContent = tx(`FILE ${activeFileIdx + 1} / ${r.items.length}`, `线索文件 ${activeFileIdx + 1} / ${r.items.length}`);
+      cpFilesBtns.innerHTML = r.items.map((it, k) => {
+        const dStr = it.duration_s ? ' · ' + fmtDur(it.duration_s) : '';
+        return '<button type="button" class="cp-file-btn" role="tab" data-fidx="' + k + '" aria-selected="' + String(k === activeFileIdx) + '">' + escHtml(it.label + dStr) + '</button>';
+      }).join('');
+      $$('.cp-file-btn', cpFilesBtns).forEach(b => b.addEventListener('click', () => renderModalMedia(r, Number(b.dataset.fidx), true)));
+    }
+  }
+
+  if (kind === 'updating') {
+    if (cpImg) {
+      cpImg.hidden = false;
+      cpImg.src = thumb;
+      cpImg.alt = caseTitle(r);
+    }
+    return;
+  }
+
+  if (kind === 'video' && cpVideo && videoSrc) {
     cpVideo.hidden = false;
     if (cpReplay) cpReplay.hidden = false;
-    cpVideo.poster = r.thumb;
-    if (cpVideo.getAttribute('src') !== r.clip_mp4) {
-      cpVideo.setAttribute('src', r.clip_mp4);
+    cpVideo.poster = thumb;
+    if (cpVideo.getAttribute('src') !== videoSrc) {
+      cpVideo.setAttribute('src', videoSrc);
       cpVideo.load();
     } else {
       try { cpVideo.currentTime = 0; } catch { }
@@ -394,14 +611,14 @@ function loadCaseIntoModal(idx, autoplay = true) {
   } else {
     if (cpImg) {
       cpImg.hidden = false;
-      cpImg.src = r.thumb;
-      cpImg.alt = r.title;
+      cpImg.src = thumb;
+      cpImg.alt = caseTitle(r) + (item ? ' — ' + item.label : '');
     }
-    if ((r.preview_type === 'audio' || r.preview_type === 'image_audio') && cpAudioWrap && cpAudio && r.audio_mp3) {
+    if ((kind === 'audio' || kind === 'image_audio') && cpAudioWrap && cpAudio && audioSrc) {
       cpAudioWrap.hidden = false;
       if (cpReplay) cpReplay.hidden = false;
-      if (cpAudio.getAttribute('src') !== r.audio_mp3) {
-        cpAudio.setAttribute('src', r.audio_mp3);
+      if (cpAudio.getAttribute('src') !== audioSrc) {
+        cpAudio.setAttribute('src', audioSrc);
         cpAudio.load();
       } else {
         try { cpAudio.currentTime = 0; } catch { }
@@ -409,6 +626,34 @@ function loadCaseIntoModal(idx, autoplay = true) {
       if (autoplay) cpAudio.play().catch(() => { });
     }
   }
+}
+
+function loadCaseIntoModal(idx, autoplay = true, preserveFileIdx = false) {
+  if (!currentFiltered.length) return;
+  activeCaseIdx = (idx + currentFiltered.length) % currentFiltered.length;
+  const r = currentFiltered[activeCaseIdx];
+  const polTxt = r.network === 'offline' ? tx('Offline', '离线') : (r.network === 'independent-web-audited' ? tx('Web · Source Audited', '联网 · 源审查') : tx('Web-enabled', '允许独立检索'));
+  const modTxt = (r.file_count > 1 ? r.file_count + '× ' : '') + (r.modalities || []).map(modLabel).join(' + ');
+
+  $('#cpTitle').textContent = caseTitle(r);
+  $('#cpTags').innerHTML =
+    '<span class="accent">' + tr(tracks[r.track_idx][0]) + '</span>' +
+    (r.pillar ? '<span>' + escHtml(pillarShort(r.pillar)) + '</span>' : '') +
+    '<span>' + escHtml(modTxt) + '</span>' +
+    '<span>' + escHtml(polTxt) + '</span>' +
+    '<span>' + escHtml(delivLabel(r.deliverable)) + '</span>';
+  $('#cpQuestion').textContent = caseQuestion(r) || tx(`Case ${r.id} — ${r.title}`, `题号 ${r.id} — ${r.title}`);
+  const descMap = {
+    updating: tx('Preview media for Case #007 is temporarily paused while the privacy-redacted video replaces the original clip. No unmasked frames are hosted on this site.', '题号 #007 的公开预览已因隐私打码替换暂时下线，待官方脱敏版视频同步后恢复；本站不保留未打码画面。'),
+    video: tx(`Full-duration compressed video preview (${fmtDur(r.duration_s)})${r.items?.length > 1 ? ` · switch across all ${r.items.length} clips above` : ''}. Verbatim prompt and answer key omitted here.`, `保留完整时长的压缩视频预览（${fmtDur(r.duration_s)}）${r.items?.length > 1 ? ` · 可在上方切换查看全部 ${r.items.length} 段视频` : ''}；完整题面与答案此处省略。`),
+    audio: tx(`Real spectrogram & waveform render with full-duration audio playback (${fmtDur(r.duration_s)})${r.items?.length > 1 ? ` · switch across all ${r.items.length} audio files above` : ''}.`, `由真实音频渲染的声谱图与波形，附完整时长试听（${fmtDur(r.duration_s)}）${r.items?.length > 1 ? ` · 可在上方切换全部 ${r.items.length} 段音频` : ''}。`),
+    image_audio: tx(`Real visual evidence paired with full-duration audio playback (${fmtDur(r.duration_s)}). Toggle between the exposure plate and spectrogram above.`, `真实图像线索配完整时长音频试听（${fmtDur(r.duration_s)}），可在上方切换长曝光图与声谱图。`),
+    image: tx(`Source image preview (${r.file_count} file${r.file_count > 1 ? 's' : ''})${r.items?.length > 1 ? ' · switch all input images above' : ''}. Verbatim prompt and reference answer omitted here.`, `真实原图预览（共 ${r.file_count} 个文件）${r.items?.length > 1 ? ' · 可在上方切换查看全部原图' : ''}；完整题面与参考答案此处省略。`),
+    '3d': tx(`Dual-view 3D geometry render from source glTF (${r.meshes || 1} mesh${(r.meshes || 1) > 1 ? 'es' : ''}, ${(r.vertices || 0).toLocaleString()} vertices).`, `由真实 3D 模型渲染的双视角几何图（${r.meshes || 1} 网格 · ${(r.vertices || 0).toLocaleString()} 顶点）。`),
+    toolpath: tx(`Rendered from ${r.gcodes || 4} G-code toolpaths and ${r.csvs || 4} IMU motion trace CSV files. Switch plates above to inspect toolpaths and IMU logs.`, `由 ${r.gcodes || 4} 份 G-code 路径与 ${r.csvs || 4} 份 IMU 运动轨迹 CSV 渲染，可在上方切换分图。`)
+  };
+  $('#cpDesc').textContent = descMap[r.preview_type] || '';
+  renderModalMedia(r, preserveFileIdx ? activeFileIdx : 0, autoplay);
 }
 function openCasePreview(idx) {
   if (!cpModal || typeof cpModal.showModal !== 'function') return;
@@ -420,19 +665,17 @@ function openCaseById(caseId) {
   if (!rosterData || !Array.isArray(rosterData.cases)) return;
   let idx = currentFiltered.findIndex(r => r.id === caseId);
   if (idx === -1) {
-    activeFilter = 'all'; rosterPolicy = 'all'; rosterModality = 'all'; rosterQuery = '';
-    if ($('#rosterSearch')) $('#rosterSearch').value = '';
-    if ($('#rosterPolicy')) $('#rosterPolicy').value = 'all';
-    if ($('#rosterModality')) $('#rosterModality').value = 'all';
-    renderCaseGallery();
+    resetAllFilters();
     idx = currentFiltered.findIndex(r => r.id === caseId);
   }
   if (idx !== -1) openCasePreview(idx);
 }
 $('#jumpTrackLink')?.addEventListener('click', () => {
   activeFilter = String(current);
+  renderDistribution();
   renderCaseGallery();
 });
+$('#distReset')?.addEventListener('click', resetAllFilters);
 $('#cpClose')?.addEventListener('click', () => cpModal?.close());
 $('#cpPrev')?.addEventListener('click', () => loadCaseIntoModal(activeCaseIdx - 1, true));
 $('#cpNext')?.addEventListener('click', () => loadCaseIntoModal(activeCaseIdx + 1, true));
@@ -448,13 +691,14 @@ if (cpModal) {
     else if (e.key === 'ArrowRight') { e.preventDefault(); loadCaseIntoModal(activeCaseIdx + 1, true); }
   });
 }
-$('#rosterSearch')?.addEventListener('input', e => { rosterQuery = e.target.value; renderCaseGallery(); });
-$('#rosterPolicy')?.addEventListener('change', e => { rosterPolicy = e.target.value; renderCaseGallery(); });
-$('#rosterModality')?.addEventListener('change', e => { rosterModality = e.target.value; renderCaseGallery(); });
+$('#rosterSearch')?.addEventListener('input', e => { rosterQuery = e.target.value; renderDistribution(); renderCaseGallery(); });
+$('#rosterPolicy')?.addEventListener('change', e => { rosterPolicy = e.target.value; renderDistribution(); renderCaseGallery(); });
+$('#rosterModality')?.addEventListener('change', e => { rosterModality = e.target.value; renderDistribution(); renderCaseGallery(); });
+$('#rosterPillar')?.addEventListener('change', e => { rosterPillar = e.target.value; renderDistribution(); renderCaseGallery(); });
 $('#rosterToggle')?.addEventListener('click', () => { rosterExpanded = !rosterExpanded; renderCaseGallery(); });
 fetch('./data/cases_index.json', { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : null)
-  .then(d => { rosterData = d; renderExhibitSamples(); renderCaseGallery(); })
+  .then(d => { rosterData = d; renderExhibitSamples(); renderDistribution(); renderCaseGallery(); })
   .catch(() => { });
 
 const P = (x, y) => [32 + x * 22.2 + 3.8 * y, 56 + Math.cos((x + 2) / 2.9) * 22 + Math.sin(x / 6 + y / 8) * 9 + y * (13 + .35 * Math.sin(x))];
@@ -598,14 +842,14 @@ function localize() {
     if (el) el.href = submitHref;
   });
   const rs = $('#rosterSearch');
-  if (rs) rs.placeholder = tx('Search title, ID, modality…', '搜索题名、编号或模态…');
+  if (rs) rs.placeholder = tx('Search title, question, ID, modality…', '搜索题名、问题、编号或模态…');
   nav.setAttribute('aria-label', tx('Main', '主菜单'));
   hamb.setAttribute('aria-label', tx('Menu', '菜单'));
   actor.alt = tx('A detective slumps into a chair and holds his forehead.', '一名侦探瘫坐在椅子上，抬手扶额。');
   $('#trackList').setAttribute('aria-label', tx('Case tracks', '评测题型'));
   $$('.sectionhead h2').forEach(h => h.setAttribute('aria-label', $$('[data-zh]', h).map(s => s.textContent).join(cn ? '' : ' ')));
-  actorLabel(); timeUI(); soundButtons(); feedback(); trackList(); renderCaseGallery(); renderTrailerChapters(); renderLeaderboard();
-  if (cpModal?.open) loadCaseIntoModal(activeCaseIdx, false);
+  actorLabel(); timeUI(); soundButtons(); feedback(); trackList(); renderDistribution(); renderCaseGallery(); renderTrailerChapters(); renderLeaderboard();
+  if (cpModal?.open) loadCaseIntoModal(activeCaseIdx, false, true);
 }
 $('#lang').onclick = () => {
   cn = !cn; localize();

@@ -1,32 +1,51 @@
-# Contributing Cases to Detective Dojo
+# Contributing to Detective Dojo (`1 PR = 1 Task`)
 
-Thank you for helping build **Detective Dojo**, a real-world multimodal reasoning benchmark!
+We welcome community contributions of original, real-world multimodal reasoning tasks — inspired by the open GitHub PR workflows of **Vision's Last Exam** and **Humanity's Last Exam**, combined with **Detective Dojo's** Harbor sandbox and two-stage trusted verification.
 
-To encourage open community contributions (inspired by **Humanity's Last Exam / Vision Last Exam**) **without contaminating the held-out evaluation benchmark**, we use a **two-part commit-and-reveal PR workflow**:
+Accepted high-quality original tasks shipped into upcoming benchmark releases (`v1.1+`) receive **public contributor credit** and are eligible for **paper co-authorship**.
 
-## Step 1 — Package Your Private Case Locally (`/submit/`)
+---
 
-1. Open **[https://detective-dojo.github.io/submit/](https://detective-dojo.github.io/submit/)**.
-2. Fill in your case metadata, attach your clue evidence files (`inputs/`) and optional judge-only reference media (`private_gt/`), and write the prompt, ground truth, and verification rubric.
-3. Click **Generate Private Case Bundle (`.zip`)**. Everything runs 100% locally in your browser — nothing is uploaded publicly.
-4. Note the **Archive SHA-256** fingerprint printed on screen.
+## Quick Start (`1 PR = 1 Task`)
 
-## Step 2 — Open a Public GitHub Pull Request (Redacted Proposal Only)
+1. **Read [TASK_DESIGN.md](./TASK_DESIGN.md)** and check the current **Wanted Directions** (especially **3D geometry / `.glb`**, **sensor & toolpath logs**, **multi-view reconstruction**, and **identification**).
+2. **Fork** [`Detective-Dojo/Detective-Dojo.github.io`](https://github.com/Detective-Dojo/Detective-Dojo.github.io) and create one folder under `tasks/`:
+   ```text
+   tasks/<track>-<short-slug>/
+     task.json       # Structured metadata, summary question, verifier rules & canary
+     README.md       # Human-readable overview, preview note & frontier model failure log
+     verifier.md     # Objective binary PASS/FAIL specification & tolerances
+     preview.webp    # Optional clean, privacy-safe preview thumbnail (≤ 1 MB)
+   ```
+   Copy [`tasks/EXAMPLE-acoustic-watch-rate/`](./tasks/EXAMPLE-acoustic-watch-rate/) as your template, or generate the files visually at **[https://detective-dojo.github.io/submit/](https://detective-dojo.github.io/submit/)**.
+3. **Open a Pull Request** targeting `main` using the prefix:
+   - `[Task] <task-id>: <short description>` (new benchmark task)
+   - `[Fix] <scope>: <short description>` (bug or preview fix)
+   - `[Infra] <short description>` (website / tooling improvement)
+4. **Automated CI Check**: GitHub Actions (`validate-task-pr.yml`) will automatically verify your `task.json` schema, single-task PR scope, canary string, and file size bounds.
 
-1. Click **Download Redacted PR Proposal (`.json`)** (or copy the generated JSON) on `/submit/`.
-2. Add your redacted JSON file under `contributions/<your-case-slug>.json` and open a Pull Request against `Detective-Dojo/Detective-Dojo.github.io` (`main`).
-   - Quick link: [Create a new proposal file & PR on GitHub](https://github.com/Detective-Dojo/Detective-Dojo.github.io/new/main/contributions)
-3. **NEVER include** full verbatim prompts, raw evidence files, or ground-truth answers in a public PR or public Issue — include **only** the redacted metadata and your private `.zip` bundle's `bundle_sha256` commitment hash!
+---
 
-## Step 3 — Private Review & Co-Authorship
+## Handling Large Media or Private Ground Truth
 
-Once maintainers review your PR proposal for track fit, modality diversity, and verification clarity, we will contact you privately to transfer your sealed `.zip` archive (verified against your PR's `bundle_sha256`), run automated frontier difficulty screening, and complete independent adjudication.
+- **Open PR lane (Recommended for most tasks)**: Put your `task.json`, `README.md`, `verifier.md`, and a clean, privacy-checked preview image (`≤ 1 MB`) directly in the PR so maintainers and the community can review the idea immediately.
+- **Large raw media (`> 5 MB`) or embargoed answer key**: Keep raw videos/audio/ground truth out of Git history! Use **[https://detective-dojo.github.io/submit/](https://detective-dojo.github.io/submit/)** to build a local `.zip` bundle and paste its `bundle_sha256` into `task.json`. Once your PR passes design review, maintainers will arrange private transfer and verify the SHA-256 hash.
 
-Contributors whose original cases are accepted are credited on release and eligible for **co-authorship** on the benchmark paper.
+---
 
-## Links
+## PR Checklist & Rules
 
-- **Official Website**: https://detective-dojo.github.io/
-- **Case Submission Studio**: https://detective-dojo.github.io/submit/
+- **1 PR = 1 Task**: Never bundle multiple unrelated tasks in one Pull Request.
+- **Human Review & AI Disclosure**: You may use coding agents to scaffold files or verifier scripts, but the task itself, solvability check, and PR description **must be human-verified**. Disclose any AI tools used in the PR form.
+- **Privacy First**: Ensure zero unmasked faces, workstation IDs, badges, or personal information appear in any preview or media file.
+- **Allow Maintainer Edits**: Keep *"Allow edits by maintainers"* checked on your PR.
+- **Frozen Baselines**: The 78-case `DD78-EN02` baseline remains version-locked; merged community tasks enter the next versioned release (`v1.1`).
+
+---
+
+## Project Ecosystem
+
+- **Official Website & 78-Case Visual Explorer**: https://detective-dojo.github.io/
+- **Visual Task PR Builder**: https://detective-dojo.github.io/submit/
 - **Hugging Face Organization**: https://huggingface.co/Detective-Dojo
 - **Hugging Face Interactive Space**: https://huggingface.co/spaces/Detective-Dojo/Detective-Dojo

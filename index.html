@@ -138,20 +138,63 @@
 </div></article>
 </div>
 
+<div class="dist-panel" id="distPanel" aria-labelledby="distTitle">
+<div class="dist-head">
+<div>
+<span class="gallery-kicker" data-zh="数据集分布全景 · 6 大题型 × 多模态 × 3 大推理支柱">Benchmark Distribution · Tracks × Modalities × Frontier Pillars</span>
+<h3 id="distTitle" data-zh="78 道真实世界推理题能力图谱">Capability &amp; modality breakdown</h3>
+</div>
+<div class="dist-head-right">
+<span class="dist-active-hint" id="distActiveHint" data-zh="点击任意题型、模态或支柱可即时筛选下方题库">Click any track, modality, or pillar to filter the explorer below</span>
+<button type="button" id="distReset" class="dist-reset" hidden data-zh="清除筛选">Reset filters</button>
+</div>
+</div>
+<div class="dist-grid">
+<div class="dist-left">
+<div class="dist-legend" id="distLegend" role="group" aria-label="Filter by modality"></div>
+<div class="dist-bars" id="distBars"></div>
+<div class="dist-splits" id="distSplits"></div>
+</div>
+<div class="dist-right">
+<div class="dist-subhead" data-zh="三大前沿推理难度支柱（点击筛选）">Three frontier difficulty pillars (click to filter)</div>
+<div class="dist-pillars" id="distPillars"></div>
+<div class="dist-wanted">
+<div class="dist-wanted-head">
+<span data-zh="社区 PR 急需方向 · 1 PR = 1 Task">Wanted Community PRs · 1 PR = 1 Task</span>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer" data-zh="出题规范 ↗">TASK_DESIGN.md ↗</a>
+</div>
+<div class="dist-wanted-tags" id="distWantedTags">
+<a href="./submit/?track=spatial&amp;pillar=spatial" data-zh="3D 点云与网格 (当前 2 题)">3D geometry &amp; point clouds (2)</a>
+<a href="./submit/?track=spatial&amp;pillar=spatial" data-zh="传感器 / 轨迹日志 (当前 1 题)">Sensor &amp; toolpath logs (1)</a>
+<a href="./submit/?track=identification&amp;pillar=forensics" data-zh="跨模态目标识别 (当前 9 题)">Cross-modal identification (9)</a>
+<a href="./submit/?track=reconstruction&amp;pillar=spatial" data-zh="多视角视觉复原 (当前 13 题)">Multi-view reconstruction (13)</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
 <div class="case-gallery" id="allCases" aria-labelledby="galleryTitle">
 <div class="gallery-head">
 <div>
-<span class="gallery-kicker" data-zh="全部 78 题真素材可视化预览 · 视频/音频保留完整时长">All 78 Cases · Real Visual &amp; Full-Duration Previews</span>
-<h3 id="galleryTitle" data-zh="浏览全部 78 道真实线索（点击任意卡片放大/完整播放）">Explore all 78 real-world mysteries</h3>
+<span class="gallery-kicker" data-zh="全部 78 题真素材可视化预览 · 完整时长 · 支持多文件切换">All 78 Cases · Real Visual &amp; Multi-File Explorer</span>
+<h3 id="galleryTitle" data-zh="浏览全部 78 道真实线索（点击任意卡片放大 / 完整播放 / 切换多文件）">Explore all 78 real-world mysteries</h3>
 </div>
 <div class="roster-tools">
-<input id="rosterSearch" type="search" placeholder="Search title, ID, modality…" aria-label="Search 78 cases">
+<input id="rosterSearch" type="search" placeholder="Search title, question, ID, modality…" aria-label="Search 78 cases">
 <select id="rosterModality" aria-label="Filter by modality">
 <option value="all" data-zh="全部模态 (78)">All modalities (78)</option>
 <option value="video" data-zh="视频 Video (37)">Video (37)</option>
 <option value="image" data-zh="图像 Image (25)">Image (25)</option>
 <option value="audio" data-zh="音频 Audio (14)">Audio (14)</option>
 <option value="3d" data-zh="3D / 轨迹 (3)">3D &amp; Toolpath (3)</option>
+<option value="multifile" data-zh="多文件线索 (8)">Multi-file cases (8)</option>
+</select>
+<select id="rosterPillar" aria-label="Filter by difficulty pillar">
+<option value="all" data-zh="全部推理支柱 (78)">All pillars (78)</option>
+<option value="inversion" data-zh="隐状态反演 (19)">Hidden-State Inversion (19)</option>
+<option value="forensics" data-zh="跨模态物理取证 (33)">Cross-Modal Forensics (33)</option>
+<option value="spatial" data-zh="空间与物理重建 (26)">Spatial &amp; Physical Recon (26)</option>
 </select>
 <select id="rosterPolicy" aria-label="Filter by network policy">
 <option value="all" data-zh="全部策略 (78)">All policies (78)</option>
@@ -166,7 +209,7 @@
 <button type="button" id="rosterToggle" class="roster-more" data-zh="展开全部 78 道题 ↓">Show all 78 cases ↓</button>
 <span class="roster-count" id="rosterCount"></span>
 </div>
-<p class="gallery-note" data-zh="所有预览均由真实原素材压缩/渲染生成（视频与音频保留完整时长、压缩画质；题面原文与参考答案此处省略），完整评测数据通过 GitHub 与 Hugging Face 仓库管理。">All previews are generated directly from source media (compressed quality, full duration preserved; verbatim prompts and answer keys omitted here). Full benchmark files are managed via GitHub and Hugging Face.</p>
+<p class="gallery-note" data-zh="所有预览均由真实原素材压缩/渲染生成（视频与音频保留完整时长、压缩画质；8 道多文件题支持弹窗内切换查看；完整题面原文与参考答案此处省略），完整评测数据通过 GitHub 与 Hugging Face 仓库协作管理。">All previews are generated directly from source media (compressed quality, full duration preserved; interactive file switcher for all 8 multi-file cases; verbatim prompts and answer keys omitted here). Full benchmark files are managed via GitHub and Hugging Face.</p>
 </div>
 </section>
 
@@ -209,21 +252,23 @@
 </section>
 
 <section id="contribute" class="wrap chapter contribute">
-<div class="eyebrow"><span>05</span><span data-zh="开放征题 · 类似 HLE / Vision Last Exam">Open Call for Cases</span></div>
+<div class="eyebrow"><span>05</span><span data-zh="开放征题 · 1 PR = 1 Task 开源共创">Open Call for Cases · 1 PR = 1 Task</span></div>
 <div class="contrib-box">
 <div>
-<h2 data-zh="提交一道难倒 AI 的谜题">Submit a case<span class="end">.</span></h2>
-<p data-zh="像 Humanity's Last Exam / Vision Last Exam 一样，我们欢迎全球研究者与推理爱好者贡献原创真实世界多模态谜题。所有线索文件与私有参考答案均在浏览器本地打包并生成 SHA-256 指纹，杜绝公开污染；入选优质题目将署名并有机会受邀联合署名。">Inspired by Humanity's Last Exam and Vision Last Exam, we invite researchers and puzzle creators to contribute original, real-world multimodal mysteries. Package clue files and private ground truth locally in your browser with SHA-256 receipts — accepted contributors receive credit and co-authorship eligibility.</p>
+<h2 data-zh="通过 GitHub PR 贡献一道新题">Submit a case<span class="end">.</span></h2>
+<p data-zh="借鉴 Vision's Last Exam 的开源共创模式，Detective Dojo 支持原生的 GitHub「1 PR = 1 Task」提交流程：在 tasks/&lt;track&gt;-&lt;slug&gt;/ 下提交标准化的 task.json、README.md 与 verifier.md，由 GitHub Actions 自动校验 schema、金丝雀标记与隐私清单；对于超过 5 MB 或需延迟公开的原始素材，也可选本地 SHA-256 密封打包交付。">Inspired by Vision's Last Exam, Detective Dojo welcomes community contributions through a GitHub-native 1 PR = 1 Task workflow: add a standardized folder under tasks/&lt;track&gt;-&lt;slug&gt;/ with automated CI schema, canary, and privacy checks. For media over 5 MB or embargoed ground truth, pair your PR with an optional client-side SHA-256 bundle.</p>
 <div class="contrib-actions">
-<a class="primary" href="./submit/" id="ctaSubmit"><span data-zh="打开投稿工坊 / 提 PR">Submit a case</span><svg class="ico ico-go"><use href="#go"/></svg></a>
-<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><span data-zh="GitHub PR 贡献指南">PR Guide</span><svg class="ico"><use href="#go"/></svg></a>
-<a class="secondary contrib-gh" href="https://huggingface.co/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span data-zh="Hugging Face 主页">Hugging Face</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="primary" href="./submit/" id="ctaSubmit"><span data-zh="打开 GitHub PR 投稿工坊">Open Task PR Studio</span><svg class="ico ico-go"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/TASK_DESIGN.md" target="_blank" rel="noopener noreferrer"><span data-zh="出题规范">Task Design</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><span data-zh="PR 指南">PR Guide</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/tree/main/tasks/EXAMPLE-acoustic-watch-rate" target="_blank" rel="noopener noreferrer"><span data-zh="示例 PR 模板">Example Task</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://huggingface.co/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span data-zh="Hugging Face">Hugging Face</span><svg class="ico"><use href="#go"/></svg></a>
 </div>
 </div>
 <dl class="contrib-stats">
-<div><dt data-zh="支持模态">Modalities</dt><dd data-zh="图 / 视频 / 音频 / 3D">Img · Vid · Aud · 3D</dd></div>
-<div><dt data-zh="防污染机制">Contamination Guard</dt><dd data-zh="本地打包 + 私有核验">Local SHA-256 bundle</dd></div>
-<div><dt data-zh="出题人权益">Recognition</dt><dd data-zh="署名 &amp; 共创邀请">Credit &amp; co-authorship</dd></div>
+<div><dt data-zh="GitHub 原生共创">GitHub-Native Workflow</dt><dd data-zh="1 PR = 1 Task · 自动 CI 校验">1 PR = 1 Task · Auto CI</dd></div>
+<div><dt data-zh="防污染与隐私护栏">Contamination &amp; Privacy</dt><dd data-zh="金丝雀串 + 可选本地 .zip">Canary + optional .zip</dd></div>
+<div><dt data-zh="出题人权益">Recognition</dt><dd data-zh="Git 提交署名 &amp; 论文共创">Git credit &amp; co-authorship</dd></div>
 </dl>
 </div>
 </section>
@@ -258,6 +303,13 @@
 <div id="cpAudioWrap" class="cp-audio-wrap" hidden>
 <audio id="cpAudio" controls preload="metadata"></audio>
 </div>
+</div>
+<div id="cpFiles" class="cp-files" hidden>
+<div class="cp-files-head">
+<span id="cpFilesLabel">FILES</span>
+<span id="cpFilesHint" data-zh="点击切换查看本题全部原始线索文件">Switch across all clue files in this case</span>
+</div>
+<div id="cpFilesBtns" class="cp-files-btns" role="tablist" aria-label="Case files"></div>
 </div>
 <div class="cp-body">
 <div class="cp-main">

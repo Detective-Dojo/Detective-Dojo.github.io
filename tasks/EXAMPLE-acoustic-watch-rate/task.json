@@ -1,0 +1,33 @@
+{
+  "schema": "dd-task-pr-v1",
+  "canary": "DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN",
+  "task_id": "measurement-acoustic-watch-rate",
+  "title": "Mechanical Watch Rate from Contact Mic Audio",
+  "title_zh": "接触式麦克风录音测定机械表走时误差",
+  "track": "measurement",
+  "pillar": "forensics",
+  "network_policy": "offline",
+  "deliverable": "text",
+  "expected_script": "Numeric (vph, s/day, ms)",
+  "modalities": ["audio"],
+  "file_count": 1,
+  "summary_question": "Measure the nominal beat rate (vph), signed daily rate error (s/day), and beat error (ms) of a resting mechanical watch from a 48 kHz mono recording.",
+  "summary_question_zh": "基于 48 kHz 单声道录音，精确测定平放机械表的名义振频、日差（秒/天）与偏振误差（毫秒）。",
+  "frontier_self_test": {
+    "models_tested": ["GPT-6.3-Astra", "Gemini-4-Neon"],
+    "observed_failure": "Models estimated coarse tick counts correctly but drifted >40 s/day due to failing to isolate impulse onset peaks and correct for clock drift."
+  },
+  "private_bundle_sha256": "<optional-64-hex-sha256-if-raw-media-transferred-privately>",
+  "contributor": {
+    "name": "Example Contributor (@handle)",
+    "affiliation": "Independent Researcher",
+    "attribution_preference": "coauthor-and-credit"
+  },
+  "ai_disclosure": "None (or list any coding assistant used for scaffolding; task human-reviewed).",
+  "attestations": {
+    "original_and_rights_cleared": true,
+    "privacy_verified": true,
+    "objectively_verifiable": true,
+    "human_reviewed": true
+  }
+}

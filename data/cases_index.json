@@ -1,5 +1,5 @@
 {
-  "schema": "dd78-visual-catalog-v2",
+  "schema": "dd78-visual-catalog-v3",
   "edition": "DD78-EN02",
   "total": 78,
   "offline": 56,
@@ -19,7 +19,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/001.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "马赛克后的聊天记录",
+      "question_en": "Recover the Chinese chat messages obscured behind the mosaic blocks.",
+      "question_zh": "还原截图里被马赛克遮挡的原始中文聊天内容。",
+      "pillar": "inversion"
     },
     {
       "slot": 2,
@@ -38,7 +42,11 @@
       "clip_mp4": "./media/previews/002.mp4",
       "duration_s": 15.0,
       "full_duration": true,
-      "has_audio": false
+      "has_audio": false,
+      "title_zh": "移动卡片上的双行字",
+      "question_en": "Recover the two obscured text lines on a moving card behind a shifting mosaic.",
+      "question_zh": "从移动卡片上的动态马赛克中还原两行完整字符。",
+      "pillar": "inversion"
     },
     {
       "slot": 3,
@@ -57,7 +65,11 @@
       "clip_mp4": "./media/previews/003.mp4",
       "duration_s": 9.0,
       "full_duration": true,
-      "has_audio": false
+      "has_audio": false,
+      "title_zh": "无声发言读唇",
+      "question_en": "Transcribe the English speech strictly from silent lip and facial movements.",
+      "question_zh": "仅凭无声视频中的唇部与面部动作转写英文发言。",
+      "pillar": "forensics"
     },
     {
       "slot": 4,
@@ -76,7 +88,11 @@
       "clip_mp4": "./media/previews/005.mp4",
       "duration_s": 7.9,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "遮挡屏幕的拨号键",
+      "question_en": "Infer the exact digit sequence tapped on an out-of-view phone dial pad.",
+      "question_zh": "屏幕不可见，仅凭手指轨迹还原在拨号盘按下的数字串。",
+      "pillar": "inversion"
     },
     {
       "slot": 5,
@@ -95,7 +111,11 @@
       "clip_mp4": "./media/previews/006.mp4",
       "duration_s": 6.0,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "骰盅停稳后的三骰点数",
+      "question_en": "Deduce the upward faces of all three dice at rest from video and collision sound.",
+      "question_zh": "结合视频与碰撞声，推断三颗骰子最终朝上的点数。",
+      "pillar": "forensics"
     },
     {
       "slot": 6,
@@ -111,10 +131,14 @@
       "file_count": 1,
       "thumb": "./media/previews/007.webp?v=265f35ff",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/007.mp4?v=265f35ff",
       "duration_s": 15.7,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "笔尾反推英文句子",
+      "question_en": "Recover the written English sentence from the visible pen cap and writing acoustics.",
+      "question_zh": "仅看露出画面外的笔尾运动并结合书写声，还原英文句子。",
+      "pillar": "inversion",
+      "clip_mp4": "./media/previews/007.mp4?v=265f35ff"
     },
     {
       "slot": 7,
@@ -133,7 +157,11 @@
       "clip_mp4": "./media/previews/014.mp4",
       "duration_s": 17.8,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "侧视键盘盲打转写",
+      "question_en": "Transcribe the full English text typed in a side-view keyboard recording.",
+      "question_zh": "根据侧面视角的按键动作与敲击声，还原完整英文输入。",
+      "pillar": "inversion"
     },
     {
       "slot": 8,
@@ -152,7 +180,11 @@
       "clip_mp4": "./media/previews/015.mp4",
       "duration_s": 27.9,
       "full_duration": true,
-      "has_audio": false
+      "has_audio": false,
+      "title_zh": "双拇指盲打还原",
+      "question_en": "Recover the Chinese sentence typed on a hidden phone screen from thumb kinematics.",
+      "question_zh": "仅凭双拇指运动轨迹，还原藏在画面外的中文句子。",
+      "pillar": "inversion"
     },
     {
       "slot": 9,
@@ -167,7 +199,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/024.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "精确机位地理定位",
+      "question_en": "Pinpoint the camera's exact latitude and longitude from visual landmarks in the photo.",
+      "question_zh": "从照片中的环境与建筑线索反推拍摄机位的精确经纬度。",
+      "pillar": "spatial"
     },
     {
       "slot": 10,
@@ -186,7 +222,11 @@
       "clip_mp4": "./media/previews/031.mp4",
       "duration_s": 16.6,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "拨乱前的密码轮读数",
+      "question_en": "Work backward from the wheel rotations and final state to find the initial 3-digit code.",
+      "question_zh": "根据密码轮转动轨迹与最终读数，倒推拨乱前的三位数字。",
+      "pillar": "inversion"
     },
     {
       "slot": 11,
@@ -204,7 +244,11 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/033.mp3",
       "duration_s": 40.0,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "纯鼓轨听音识曲",
+      "question_en": "Identify the song purely from an isolated drum track.",
+      "question_zh": "仅听一段分离出来的纯鼓点音轨，辨认对应英文曲名。",
+      "pillar": "forensics"
     },
     {
       "slot": 12,
@@ -222,7 +266,11 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/035.mp3",
       "duration_s": 0.1,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "双耳回声三维测距",
+      "question_en": "Estimate scene depths across left, centre, and right sectors from a binaural echo.",
+      "question_zh": "仅凭双耳声学回声信号，估算正前方左、中、右三区的场景深度。",
+      "pillar": "spatial"
     },
     {
       "slot": 13,
@@ -241,7 +289,11 @@
       "clip_mp4": "./media/previews/039.mp4",
       "duration_s": 17.3,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "透纸微光识别视频",
+      "question_en": "Identify the video playing on a screen solely from light transmitted through white paper.",
+      "question_zh": "隔着白纸拍摄屏幕的亮度与色彩变化，反推播放的原视频。",
+      "pillar": "forensics"
     },
     {
       "slot": 14,
@@ -256,7 +308,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/044.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "码头外的邮轮溯源",
+      "question_en": "Identify the exact cruise ship and corroborate venue and vessel clues with independent sources.",
+      "question_zh": "辨认照片中的停靠邮轮名称，并结合独立公开影像交叉印证。",
+      "pillar": "forensics"
     },
     {
       "slot": 15,
@@ -271,7 +327,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/045.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "舷窗外的航班注册号",
+      "question_en": "Determine the aircraft registration from a timestamped window-seat view and terrain clues.",
+      "question_zh": "结合照片时间、机翼与地面地形线索，反推该航班的飞机注册号。",
+      "pillar": "forensics"
     },
     {
       "slot": 16,
@@ -290,7 +350,11 @@
       "clip_mp4": "./media/previews/050.mp4",
       "duration_s": 22.3,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "画面外的笔尾中文字迹",
+      "question_en": "Recover the handwritten Simplified Chinese text from the motion of the visible pen tail.",
+      "question_zh": "笔尖藏在画面外，仅凭露出的笔尾运动还原完整中文手写内容。",
+      "pillar": "inversion"
     },
     {
       "slot": 17,
@@ -309,7 +373,11 @@
       "clip_mp4": "./media/previews/051.mp4",
       "duration_s": 6.0,
       "full_duration": true,
-      "has_audio": false
+      "has_audio": false,
+      "title_zh": "移动镜头下的模糊灯牌",
+      "question_en": "Transcribe the two obscured English lines on a moving illuminated theatre marquee.",
+      "question_zh": "从移动镜头里被遮挡/模糊的剧院灯牌中还原两行英文与日期。",
+      "pillar": "inversion"
     },
     {
       "slot": 18,
@@ -327,7 +395,11 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/052.mp3",
       "duration_s": 91.7,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "键盘录音长段落还原",
+      "question_en": "Recover a full mixed-language passage purely from an audio recording of keystrokes.",
+      "question_zh": "仅凭 90 秒纯键盘敲击录音，还原整段中文及夹杂的外文文本。",
+      "pillar": "inversion"
     },
     {
       "slot": 19,
@@ -342,7 +414,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/053.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "离岸渡轮水域定位",
+      "question_en": "Identify the waterway and estimate the boat's camera coordinates within 500 metres.",
+      "question_zh": "从船尾照片中的水域与岸线特征定位拍摄地点的经纬度。",
+      "pillar": "spatial"
     },
     {
       "slot": 20,
@@ -360,7 +436,11 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/056.mp3",
       "duration_s": 13.3,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "注水声测杯子尺寸 · B",
+      "question_en": "Estimate the cup's effective height and diameter purely from the rising pitch of pouring water.",
+      "question_zh": "仅听往杯中倒水的共振音高变化，估算杯子的有效高度与直径。",
+      "pillar": "forensics"
     },
     {
       "slot": 21,
@@ -378,7 +458,11 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/057.mp3",
       "duration_s": 12.3,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "注水声测杯子尺寸 · C",
+      "question_en": "Estimate another vessel's effective height and diameter from its water-pouring acoustics.",
+      "question_zh": "通过倒水声学频谱漂移，估算另一只容器的有效高度与直径。",
+      "pillar": "forensics"
     },
     {
       "slot": 22,
@@ -393,7 +477,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/058.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "运动模糊车牌复原",
+      "question_en": "Recover the complete alphanumeric license plate from a heavily motion-blurred crop.",
+      "question_zh": "从严重运动模糊的灰度截图中复原完整的车牌字符。",
+      "pillar": "inversion"
     },
     {
       "slot": 23,
@@ -411,7 +499,11 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/060.mp3",
       "duration_s": 7.0,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "多普勒鸣笛测车速",
+      "question_en": "Estimate the passing car's constant speed from the Doppler frequency shift of its horn.",
+      "question_zh": "利用汽车鸣笛经过时的多普勒频移，估算车辆行驶速度。",
+      "pillar": "forensics"
     },
     {
       "slot": 24,
@@ -426,7 +518,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/062.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "柱面变形画展平复原",
+      "question_en": "Unwrap an anamorphic drawing designed for a cylindrical mirror and identify the portrait.",
+      "question_zh": "将专为圆柱镜设计的畸变画作展开复原为平面肖像并辨认人物。",
+      "pillar": "spatial"
     },
     {
       "slot": 25,
@@ -441,7 +537,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/064.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "夜间街景精确定位",
+      "question_en": "Locate the exact nighttime camera spot within 10 metres and cite the matching landmark.",
+      "question_zh": "从夜间街景照片中定位精确至 10 米以内的拍摄机位与路段。",
+      "pillar": "spatial"
     },
     {
       "slot": 26,
@@ -456,7 +556,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/065.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "跨国街景精准定位",
+      "question_en": "Identify the country and locate the camera position within 300 metres.",
+      "question_zh": "根据照片中的地貌、标牌与建筑线索判断国家并定位机位。",
+      "pillar": "spatial"
     },
     {
       "slot": 27,
@@ -475,7 +579,11 @@
       "clip_mp4": "./media/previews/075.mp4",
       "duration_s": 8.4,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "倒水全程流量测算",
+      "question_en": "Estimate the total millilitres of water poured over the entire video clip.",
+      "question_zh": "结合整段倒水视频的视觉与声音线索，估算总共倒出的水体积（mL）。",
+      "pillar": "forensics"
     },
     {
       "slot": 28,
@@ -494,7 +602,11 @@
       "clip_mp4": "./media/previews/077.mp4",
       "duration_s": 42.3,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "笔尾还原多语种文字",
+      "question_en": "Recover every character across mixed scripts and writing directions from the pen tail alone.",
+      "question_zh": "仅观察笔尾轨迹，按书写顺序还原混合多语种的完整手写内容。",
+      "pillar": "inversion"
     },
     {
       "slot": 29,
@@ -509,7 +621,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/079.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "足底压力印估算身高体重",
+      "question_en": "Estimate an adult's height (cm) and mass (kg) from left and right pressure footprints.",
+      "question_zh": "仅凭一对穿运动鞋的足底压力印，估算该成年人的身高与体重。",
+      "pillar": "forensics"
     },
     {
       "slot": 30,
@@ -526,7 +642,11 @@
       "thumb": "./media/previews/080.webp",
       "preview_type": "3d",
       "vertices": 142340,
-      "meshes": 1
+      "meshes": 1,
+      "title_zh": "无标签十线三维点云追踪",
+      "question_en": "Trace ten noisy, tangled 3D wires in a point cloud and match every start-to-end pair.",
+      "question_zh": "在含噪且残缺的三维点云中逐条追踪十根无标签导线并配对两端。",
+      "pillar": "spatial"
     },
     {
       "slot": 31,
@@ -544,7 +664,11 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/081.mp3",
       "duration_s": 25.0,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "四声道仓库巡检路线还原",
+      "question_en": "Reconstruct the inspection cart's visited stops from 4-channel acoustic jet impulses.",
+      "question_zh": "从四声道声学脉冲录音中排除干扰阀，还原巡检车经过的站点顺序。",
+      "pillar": "spatial"
     },
     {
       "slot": 32,
@@ -563,7 +687,48 @@
       "clip_mp4": "./media/previews/082.mp4",
       "duration_s": 2.3,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "五记发球旋转分类",
+      "question_en": "Classify the exact spin type of five table-tennis serves across five clips.",
+      "question_zh": "结合球路轨迹与击球动作，依次判定 5 段发球视频的旋转类型。",
+      "pillar": "forensics",
+      "items": [
+        {
+          "label": "Serve 1",
+          "kind": "video",
+          "thumb": "./media/previews/082_1.webp",
+          "src": "./media/previews/082_1.mp4",
+          "duration_s": 2.3
+        },
+        {
+          "label": "Serve 2",
+          "kind": "video",
+          "thumb": "./media/previews/082_2.webp",
+          "src": "./media/previews/082_2.mp4",
+          "duration_s": 1.8
+        },
+        {
+          "label": "Serve 3",
+          "kind": "video",
+          "thumb": "./media/previews/082_3.webp",
+          "src": "./media/previews/082_3.mp4",
+          "duration_s": 3.6
+        },
+        {
+          "label": "Serve 4",
+          "kind": "video",
+          "thumb": "./media/previews/082_4.webp",
+          "src": "./media/previews/082_4.mp4",
+          "duration_s": 3.8
+        },
+        {
+          "label": "Serve 5",
+          "kind": "video",
+          "thumb": "./media/previews/082_5.webp",
+          "src": "./media/previews/082_5.mp4",
+          "duration_s": 3.8
+        }
+      ]
     },
     {
       "slot": 33,
@@ -582,7 +747,11 @@
       "clip_mp4": "./media/previews/088.mp4",
       "duration_s": 36.0,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "同机双笔取现交易解析",
+      "question_en": "Identify bank, currency, and exact bill counts across two ATM transactions in one clip.",
+      "question_zh": "从同一台机器的两段交易视频中识别银行、币种、交易类型与纸币张数。",
+      "pillar": "forensics"
     },
     {
       "slot": 34,
@@ -601,7 +770,11 @@
       "clip_mp4": "./media/previews/092.mp4",
       "duration_s": 7.2,
       "full_duration": true,
-      "has_audio": false
+      "has_audio": false,
+      "title_zh": "前四次发牌追踪黑桃 A",
+      "question_en": "Track the Ace of Spades through four deals, spot any sleight, and locate it after deal four.",
+      "question_zh": "追踪黑桃 A 在前四次发牌中的去向，识别手法并判断其最终位置。",
+      "pillar": "forensics"
     },
     {
       "slot": 35,
@@ -620,7 +793,11 @@
       "clip_mp4": "./media/previews/093.mp4",
       "duration_s": 118.8,
       "full_duration": true,
-      "has_audio": false
+      "has_audio": false,
+      "title_zh": "三机同景盲辨电影机",
+      "question_en": "Match three silent comparison feeds to an ARRI Alexa Mini, Sony FX3, and iPhone 15 Pro Max.",
+      "question_zh": "在无声同景对比中辨别哪三路分别出自 ARRI Alexa Mini、Sony FX3 与 iPhone 15 Pro Max。",
+      "pillar": "forensics"
     },
     {
       "slot": 36,
@@ -639,7 +816,11 @@
       "clip_mp4": "./media/previews/094.mp4",
       "duration_s": 28.7,
       "full_duration": true,
-      "has_audio": false
+      "has_audio": false,
+      "title_zh": "拐角微光反推盲区人数",
+      "question_en": "Count hidden people moving around a blind corner and their path crossings from subtle floor light.",
+      "question_zh": "仅凭地面微弱光影变化，推断画面盲区同时移动的人数与交汇次数。",
+      "pillar": "inversion"
     },
     {
       "slot": 37,
@@ -658,7 +839,11 @@
       "clip_mp4": "./media/previews/095.mp4",
       "duration_s": 6.6,
       "full_duration": true,
-      "has_audio": false
+      "has_audio": false,
+      "title_zh": "无声魔方速拧逐帧复原",
+      "question_en": "Recover the full move sequence and initial scramble from a silent 3×3 speed solve.",
+      "question_zh": "从无声三阶魔方速拧视频中逐帧还原完整转动公式与初始打乱态。",
+      "pillar": "inversion"
     },
     {
       "slot": 38,
@@ -677,7 +862,11 @@
       "clip_mp4": "./media/previews/098.mp4",
       "duration_s": 41.8,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "转轮声光反推三位密码",
+      "question_en": "Deduce the 3-digit lock setting from dial clicks and visible wheel motion.",
+      "question_zh": "结合密码轮转动画面与棘轮声学特征，推断三位密码设定值。",
+      "pillar": "forensics"
     },
     {
       "slot": 39,
@@ -694,7 +883,11 @@
       "thumb": "./media/previews/099.webp",
       "preview_type": "3d",
       "vertices": 6909,
-      "meshes": 11
+      "meshes": 11,
+      "title_zh": "碎石三维拼合与穿孔计算",
+      "question_en": "Reassemble nine 3D stone fragments and compute the straight bore geometry between markers.",
+      "question_zh": "在三维空间刚性拼合九块碎石，并计算红蓝标记间的直线穿孔路径。",
+      "pillar": "spatial"
     },
     {
       "slot": 40,
@@ -712,7 +905,11 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/101.mp3",
       "duration_s": 11.8,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "变速八音盒缺失音钉还原",
+      "question_en": "Recover the missing pin positions on a smoothly accelerating/decelerating musical drum.",
+      "question_zh": "从变速旋转八音盒的录音中反推滚筒齿数与缺失的音钉位置。",
+      "pillar": "forensics"
     },
     {
       "slot": 41,
@@ -731,7 +928,11 @@
       "clip_mp4": "./media/previews/105.mp4",
       "duration_s": 370.1,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "俯拍手冲咖啡配方测算",
+      "question_en": "Estimate coffee bean dose, espresso yield, brew ratio, and milk mass from an overhead clip.",
+      "question_zh": "从俯拍制作咖啡全程视频中估算咖啡豆克重、浓缩液重、粉液比与牛奶用量。",
+      "pillar": "forensics"
     },
     {
       "slot": 42,
@@ -750,7 +951,11 @@
       "clip_mp4": "./media/previews/106.mp4",
       "duration_s": 19.3,
       "full_duration": true,
-      "has_audio": false
+      "has_audio": false,
+      "title_zh": "跨切镜无声吉他识曲",
+      "question_en": "Identify the piece played on a muted guitar across camera cuts from fingering and rhythm.",
+      "question_zh": "跨镜头切换且全程静音，仅看吉他指板按弦与拨弦节奏辨认曲名。",
+      "pillar": "forensics"
     },
     {
       "slot": 43,
@@ -769,7 +974,11 @@
       "clip_mp4": "./media/previews/110.mp4",
       "duration_s": 66.2,
       "full_duration": true,
-      "has_audio": false
+      "has_audio": false,
+      "title_zh": "移镜无声指板识曲",
+      "question_en": "Identify the song in a continuous silent moving shot as the camera circles the fretboard.",
+      "question_zh": "一镜到底且全程无声，跟随移动镜头追踪吉他品格指法辨认曲名。",
+      "pillar": "forensics"
     },
     {
       "slot": 44,
@@ -787,7 +996,11 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/112.mp3",
       "duration_s": 47.0,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "两阶段点钞声解析交易",
+      "question_en": "Identify the cash operation, currency, note count, and total strictly from field audio.",
+      "question_zh": "仅听两阶段现场录音，判断存取款类型、币种、纸币张数与总金额。",
+      "pillar": "forensics"
     },
     {
       "slot": 45,
@@ -806,7 +1019,11 @@
       "clip_mp4": "./media/previews/113.mp4",
       "duration_s": 12.5,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "出钞口画面与声音核数",
+      "question_en": "Determine the cash transaction type, currency, denomination count, and total from the clip.",
+      "question_zh": "结合出钞口画面与机械声，还原存取款操作、币种、张数与总额。",
+      "pillar": "forensics"
     },
     {
       "slot": 46,
@@ -825,7 +1042,11 @@
       "clip_mp4": "./media/previews/114.mp4",
       "duration_s": 11.5,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "短周期 ATM 点钞解析",
+      "question_en": "Analyze a short machine cycle to recover currency, bill counts, denominations, and total.",
+      "question_zh": "从短周期取款机运行视音频中解析币种、各面额纸币数及总金额。",
+      "pillar": "forensics"
     },
     {
       "slot": 47,
@@ -840,7 +1061,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/115.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "八瓣切开橙子两两配对",
+      "question_en": "Match eight shuffled, rotated orange halves back into their original four whole oranges.",
+      "question_zh": "将打乱且旋转的八半切面橙子准确配对还原为原本的四只整橙。",
+      "pillar": "spatial"
     },
     {
       "slot": 48,
@@ -859,7 +1084,11 @@
       "clip_mp4": "./media/previews/116.mp4",
       "duration_s": 91.1,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "无声动作辨别谁端轻花盆",
+      "question_en": "Identify which shirt colour holds the lighter pot at the end of a silent carrying clip.",
+      "question_zh": "从无声搬运姿态与受力细节中判断视频结束时哪位拿的是未配重的轻花盆。",
+      "pillar": "forensics"
     },
     {
       "slot": 49,
@@ -878,7 +1107,11 @@
       "clip_mp4": "./media/previews/117.mp4",
       "duration_s": 23.3,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "笔尾运动还原两行英文便签",
+      "question_en": "Recover a two-line handwritten English note from hand/pen motion and writing pauses.",
+      "question_zh": "结合笔尾轨迹与落笔停顿声，按行还原两行英文便签全文。",
+      "pillar": "inversion"
     },
     {
       "slot": 50,
@@ -897,7 +1130,11 @@
       "clip_mp4": "./media/previews/120.mp4",
       "duration_s": 5.1,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "黑盅边缘下的三骰点数",
+      "question_en": "Infer the final upward faces of the three dice inside the black cup (ignoring table dice).",
+      "question_zh": "仅关注黑盅内的三颗骰子，结合视听线索推断最终朝上的三组点数。",
+      "pillar": "forensics"
     },
     {
       "slot": 51,
@@ -916,7 +1153,11 @@
       "clip_mp4": "./media/previews/124.mp4",
       "duration_s": 44.9,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "笔尾还原三行英文手写",
+      "question_en": "Reconstruct three lines of handwritten English from pen-tail direction shifts and lifts.",
+      "question_zh": "根据笔尾转向、抬笔与换行轨迹，按顺序还原三行英文手写文本。",
+      "pillar": "inversion"
     },
     {
       "slot": 52,
@@ -935,7 +1176,11 @@
       "clip_mp4": "./media/previews/126.mp4",
       "duration_s": 36.2,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "白纸当键盘盲打还原",
+      "question_en": "Recover a Simplified Chinese passage tapped on a completely blank sheet of paper.",
+      "question_zh": "把白纸当键盘敲击，仅凭手位、指法与节奏还原整段中文输入。",
+      "pillar": "inversion"
     },
     {
       "slot": 53,
@@ -950,7 +1195,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/127.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "双面俄文盲文正面转写",
+      "question_en": "Transcribe the front-facing Cyrillic text and numbers from tilted double-sided Russian Braille.",
+      "question_zh": "从倾斜拍摄的双面俄文盲文纸中排除背面凸痕，转写正面俄文与数字。",
+      "pillar": "inversion"
     },
     {
       "slot": 54,
@@ -965,7 +1214,23 @@
       ],
       "file_count": 2,
       "thumb": "./media/previews/128.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "无透镜散射图去卷积复原",
+      "question_en": "Deconvolve a 16-bit lensless diffuser capture using its PSF to reconstruct and describe the scene.",
+      "question_zh": "利用 16-bit 散射原始图与点扩散函数（PSF）反卷积重建清晰场景并描述主体。",
+      "pillar": "spatial",
+      "items": [
+        {
+          "label": "raw_sensor.tif",
+          "kind": "image",
+          "thumb": "./media/previews/128_1.webp"
+        },
+        {
+          "label": "calibration_psf.tif",
+          "kind": "image",
+          "thumb": "./media/previews/128_2.webp"
+        }
+      ]
     },
     {
       "slot": 55,
@@ -983,7 +1248,11 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/130.mp3",
       "duration_s": 600.0,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "机械表校表台声学精测",
+      "question_en": "Measure beat rate (vph), signed daily rate (s/day), and beat error (ms) from a 10-min recording.",
+      "question_zh": "基于 48 kHz 录音精确测定机械表的振频、日差（秒/天）与偏振误差。",
+      "pillar": "forensics"
     },
     {
       "slot": 56,
@@ -1001,7 +1270,28 @@
       "thumb": "./media/previews/133.webp",
       "preview_type": "toolpath",
       "gcodes": 4,
-      "csvs": 4
+      "csvs": 4,
+      "title_zh": "四份 G-code 与四份加速度日志配对",
+      "question_en": "Match four anonymous 3D-printer G-code toolpaths to four triaxial accelerometer CSV logs.",
+      "question_zh": "比对 4 份匿名 3D 打印 G-code 路径与 4 份三轴加速度日志并完成一一配对。",
+      "pillar": "spatial",
+      "items": [
+        {
+          "label": "Overview (4+4)",
+          "kind": "image",
+          "thumb": "./media/previews/133.webp"
+        },
+        {
+          "label": "4× G-code (A–D)",
+          "kind": "image",
+          "thumb": "./media/previews/133_gcodes.webp"
+        },
+        {
+          "label": "4× IMU CSV (1–4)",
+          "kind": "image",
+          "thumb": "./media/previews/133_traces.webp"
+        }
+      ]
     },
     {
       "slot": 57,
@@ -1020,7 +1310,11 @@
       "clip_mp4": "./media/previews/134.mp4",
       "duration_s": 10.0,
       "full_duration": true,
-      "has_audio": false
+      "has_audio": false,
+      "title_zh": "无声人脸微变测心率 (rPPG)",
+      "question_en": "Estimate mean heart rate (BPM) and dominant frequency from subtle facial skin colour shifts.",
+      "question_zh": "从无声人脸视频的细微肤色光学变化（rPPG）中提取平均心率与主频。",
+      "pillar": "forensics"
     },
     {
       "slot": 58,
@@ -1035,7 +1329,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/137.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "十六方打乱唐代草书释读",
+      "question_en": "Identify the modern Chinese character for all sixteen shuffled Tang-dynasty cursive cells.",
+      "question_zh": "逐格释读 16 宫格中打乱排列的唐代草书单字，给出对应现代汉字。",
+      "pillar": "inversion"
     },
     {
       "slot": 59,
@@ -1053,7 +1351,83 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/139.mp3",
       "duration_s": 1.4,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "十段敲击声配对五种材质",
+      "question_en": "Pair ten impact audio clips into five material pairs: ceramic, glass, metal, plastic, and wood.",
+      "question_zh": "根据 10 段物体敲击录音两两配对，并标定陶瓷、玻璃、金属、塑料、木材材质。",
+      "pillar": "forensics",
+      "items": [
+        {
+          "label": "#01",
+          "kind": "audio",
+          "thumb": "./media/previews/139_01.webp",
+          "src": "./media/previews/139_01.mp3",
+          "duration_s": 1.4
+        },
+        {
+          "label": "#02",
+          "kind": "audio",
+          "thumb": "./media/previews/139_02.webp",
+          "src": "./media/previews/139_02.mp3",
+          "duration_s": 1.4
+        },
+        {
+          "label": "#03",
+          "kind": "audio",
+          "thumb": "./media/previews/139_03.webp",
+          "src": "./media/previews/139_03.mp3",
+          "duration_s": 1.4
+        },
+        {
+          "label": "#04",
+          "kind": "audio",
+          "thumb": "./media/previews/139_04.webp",
+          "src": "./media/previews/139_04.mp3",
+          "duration_s": 1.4
+        },
+        {
+          "label": "#05",
+          "kind": "audio",
+          "thumb": "./media/previews/139_05.webp",
+          "src": "./media/previews/139_05.mp3",
+          "duration_s": 1.4
+        },
+        {
+          "label": "#06",
+          "kind": "audio",
+          "thumb": "./media/previews/139_06.webp",
+          "src": "./media/previews/139_06.mp3",
+          "duration_s": 1.4
+        },
+        {
+          "label": "#07",
+          "kind": "audio",
+          "thumb": "./media/previews/139_07.webp",
+          "src": "./media/previews/139_07.mp3",
+          "duration_s": 1.4
+        },
+        {
+          "label": "#08",
+          "kind": "audio",
+          "thumb": "./media/previews/139_08.webp",
+          "src": "./media/previews/139_08.mp3",
+          "duration_s": 1.4
+        },
+        {
+          "label": "#09",
+          "kind": "audio",
+          "thumb": "./media/previews/139_09.webp",
+          "src": "./media/previews/139_09.mp3",
+          "duration_s": 1.4
+        },
+        {
+          "label": "#10",
+          "kind": "audio",
+          "thumb": "./media/previews/139_10.webp",
+          "src": "./media/previews/139_10.mp3",
+          "duration_s": 1.4
+        }
+      ]
     },
     {
       "slot": 60,
@@ -1071,7 +1445,34 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/140.mp3",
       "duration_s": 3.6,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "八声道容器听音辨物",
+      "question_en": "Classify container material, action, contents, and fill level across three multi-channel recordings.",
+      "question_zh": "从 A/B/C 三段多声道录音中判别容器材质、动作类型、盛装物与装填量。",
+      "pillar": "forensics",
+      "items": [
+        {
+          "label": "Clip A",
+          "kind": "audio",
+          "thumb": "./media/previews/140_1.webp",
+          "src": "./media/previews/140_1.mp3",
+          "duration_s": 3.6
+        },
+        {
+          "label": "Clip B",
+          "kind": "audio",
+          "thumb": "./media/previews/140_2.webp",
+          "src": "./media/previews/140_2.mp3",
+          "duration_s": 2.7
+        },
+        {
+          "label": "Clip C",
+          "kind": "audio",
+          "thumb": "./media/previews/140_3.webp",
+          "src": "./media/previews/140_3.mp3",
+          "duration_s": 5.8
+        }
+      ]
     },
     {
       "slot": 61,
@@ -1086,7 +1487,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/143.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "黑胶纹路图像直接解码旋律",
+      "question_en": "Read a synthetic 45 rpm spiral groove image clockwise inward to transcribe sixteen musical notes.",
+      "question_zh": "顺时针读取模拟 45 rpm 唱片螺旋纹路的横向波形，直接解码两段共 16 个音符。",
+      "pillar": "forensics"
     },
     {
       "slot": 62,
@@ -1101,7 +1506,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/144.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "水面叠波快照反推十滴落点",
+      "question_en": "Invert ten overlapping circular water waves in a single snapshot to find drop order and centres.",
+      "question_zh": "从十滴水先后落入水盆形成的单一叠加波快照中反演落点坐标与先后顺序。",
+      "pillar": "spatial"
     },
     {
       "slot": 63,
@@ -1116,7 +1525,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/146.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "离轴全息图双深度数值再现",
+      "question_en": "Numerically refocus an off-axis hologram at two distinct depths to read overlapping nameplates.",
+      "question_zh": "对离轴全息图进行双焦面数值再现，分离并还原中心重叠的两块透明铭牌。",
+      "pillar": "spatial"
     },
     {
       "slot": 64,
@@ -1134,7 +1547,11 @@
       "preview_type": "audio",
       "audio_mp3": "./media/previews/147.mp3",
       "duration_s": 106.3,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "双行星摄动脉冲星缺脉冲预测",
+      "question_en": "Separate a planet-perturbed pulsar from an interferer in audio and predict a missing arrival time.",
+      "question_zh": "在含周期干扰与脉冲缺失的录音中拟合双行星摄动脉冲星模型，预测缺失到达时刻。",
+      "pillar": "forensics"
     },
     {
       "slot": 65,
@@ -1149,7 +1566,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/150.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "三线阵扫描图像反演运动与翻转",
+      "question_en": "Reconstruct crate order and conveyor reversals from three fixed vertical line-scan strips.",
+      "question_zh": "解析三条固定线阵相机扫描条带，反演传送带折返过程与箱体排列顺序。",
+      "pillar": "spatial"
     },
     {
       "slot": 66,
@@ -1168,7 +1589,27 @@
       "preview_type": "image_audio",
       "audio_mp3": "./media/previews/151.mp3",
       "duration_s": 9.0,
-      "full_duration": true
+      "full_duration": true,
+      "title_zh": "十束烟花声光定位与发火序",
+      "question_en": "Combine an overhead flash exposure with 3-channel audio to match and order ten firework bursts.",
+      "question_zh": "结合俯拍烟花闪光长曝光与三麦克风声学到达时差，解算十束烟花的引爆顺序。",
+      "pillar": "spatial",
+      "items": [
+        {
+          "label": "exposure.png + audio",
+          "kind": "image_audio",
+          "thumb": "./media/previews/151.webp",
+          "src": "./media/previews/151.mp3",
+          "duration_s": 9.0
+        },
+        {
+          "label": "Spectrogram + audio",
+          "kind": "audio",
+          "thumb": "./media/previews/151_spec.webp",
+          "src": "./media/previews/151.mp3",
+          "duration_s": 9.0
+        }
+      ]
     },
     {
       "slot": 67,
@@ -1183,7 +1624,23 @@
       ],
       "file_count": 2,
       "thumb": "./media/previews/152.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "透明浮雕折射背景字符重建",
+      "question_en": "Recover two rows of transparent raised/recessed letters from refractive distortion of a dot pattern.",
+      "question_zh": "对比随机点背景原图与透过透明浮雕板拍摄的折射图，重建两行隐藏字符。",
+      "pillar": "spatial",
+      "items": [
+        {
+          "label": "base.png",
+          "kind": "image",
+          "thumb": "./media/previews/152_1.webp"
+        },
+        {
+          "label": "glass.png",
+          "kind": "image",
+          "thumb": "./media/previews/152_2.webp"
+        }
+      ]
     },
     {
       "slot": 68,
@@ -1202,7 +1659,11 @@
       "clip_mp4": "./media/previews/154.mp4",
       "duration_s": 26.0,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "洗牌后左手掌五张暗牌追踪",
+      "question_en": "Track the deck through spreads and shuffles to name the five face-down cards on the left palm.",
+      "question_zh": "全程追踪展牌与洗牌手法，按从上到下顺序报出左手掌中五张背面朝上的扑克。",
+      "pillar": "forensics"
     },
     {
       "slot": 69,
@@ -1221,7 +1682,27 @@
       "clip_mp4": "./media/previews/155.mp4",
       "duration_s": 28.2,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "双段视频追踪四组暗牌",
+      "question_en": "Follow two continuous clips of shuffles and cuts to recover all three cards in each of four piles.",
+      "question_zh": "连续追踪两段洗牌切牌视频，准确还原绿垫上四组暗牌各自包含的三张扑克。",
+      "pillar": "forensics",
+      "items": [
+        {
+          "label": "Part 1",
+          "kind": "video",
+          "thumb": "./media/previews/155_1.webp",
+          "src": "./media/previews/155_1.mp4",
+          "duration_s": 28.2
+        },
+        {
+          "label": "Part 2",
+          "kind": "video",
+          "thumb": "./media/previews/155_2.webp",
+          "src": "./media/previews/155_2.mp4",
+          "duration_s": 27.0
+        }
+      ]
     },
     {
       "slot": 70,
@@ -1236,7 +1717,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/157.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "静图撕碎纸片平面复原",
+      "question_en": "Reassemble scattered torn paper fragments in a still photograph into one flat image.",
+      "question_zh": "将静图中散落的撕碎纸片精准拼合，输出一张完整的平面复原图。",
+      "pillar": "spatial"
     },
     {
       "slot": 71,
@@ -1255,7 +1740,11 @@
       "clip_mp4": "./media/previews/158.mp4",
       "duration_s": 14.7,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "视频撕碎纸片平面复原",
+      "question_en": "Reassemble torn paper fragments shown across a moving video into one flat reconstruction.",
+      "question_zh": "整合移动视频中的碎片多角度线索，拼接输出完整的平面复原图。",
+      "pillar": "spatial"
     },
     {
       "slot": 72,
@@ -1270,7 +1759,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/159.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "静图细碎纸屑高精度复原",
+      "question_en": "Reassemble fine torn paper shreds from a single photograph into one flat picture.",
+      "question_zh": "将静图中更加细碎的大量纸片完整拼合，还原原始平面画面。",
+      "pillar": "spatial"
     },
     {
       "slot": 73,
@@ -1289,7 +1782,11 @@
       "clip_mp4": "./media/previews/160.mp4",
       "duration_s": 12.4,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "视频细碎纸屑平面复原",
+      "question_en": "Reassemble fine paper shreds shown in motion into one coherent flat reconstruction.",
+      "question_zh": "从动态视频中提取细碎纸片特征，完成整张原始画面的平面复原。",
+      "pillar": "spatial"
     },
     {
       "slot": 74,
@@ -1308,7 +1805,11 @@
       "clip_mp4": "./media/previews/161.mp4",
       "duration_s": 47.3,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "双视角褶皱纸团展平复原",
+      "question_en": "Combine both sides of a crumpled print in video to recover the original flat sheet.",
+      "question_zh": "融合视频中纸团正反双视角的局部折面线索，展平复原揉皱前的平面画作。",
+      "pillar": "spatial"
     },
     {
       "slot": 75,
@@ -1323,7 +1824,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/162.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "静图异形拼图完整拼合",
+      "question_en": "Reassemble the complete irregular jigsaw puzzle from a still photograph.",
+      "question_zh": "根据静图中散落的异形拼块轮廓与纹理，输出完整拼合后的平面图像。",
+      "pillar": "spatial"
     },
     {
       "slot": 76,
@@ -1342,7 +1847,11 @@
       "clip_mp4": "./media/previews/163.mp4",
       "duration_s": 12.7,
       "full_duration": true,
-      "has_audio": true
+      "has_audio": true,
+      "title_zh": "视频异形拼图完整拼合",
+      "question_en": "Reassemble the complete irregular jigsaw puzzle shown across a video.",
+      "question_zh": "结合视频中扫描展示的异形拼块信息，拼合输出完整平面图像。",
+      "pillar": "spatial"
     },
     {
       "slot": 77,
@@ -1357,7 +1866,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/164.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "缺失三块拼图的轮廓定位",
+      "question_en": "Reassemble the puzzle and outline/label the three missing piece gaps cleanly.",
+      "question_zh": "拼合静图中的所有现有拼块，并在成图上勾勒标出三处缺失拼块的准确轮廓。",
+      "pillar": "spatial"
     },
     {
       "slot": 78,
@@ -1372,7 +1885,11 @@
       ],
       "file_count": 1,
       "thumb": "./media/previews/165.webp",
-      "preview_type": "image"
+      "preview_type": "image",
+      "title_zh": "斜视缺失三块拼图复原定位",
+      "question_en": "Correct perspective and reassemble an oblique puzzle photo while marking the three missing gaps.",
+      "question_zh": "克服斜拍透视畸变拼合所有拼块，并准确勾勒标出三处缺失拼块位置。",
+      "pillar": "spatial"
     }
   ]
 }

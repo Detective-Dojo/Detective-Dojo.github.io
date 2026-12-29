@@ -1,0 +1,67 @@
+name: Validate Task PR
+
+on:
+  pull_request:
+    paths:
+      - 'tasks/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate 1 PR = 1 Task schema & safety bounds
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, sys
+
+          base_ref = os.environ.get("GITHUB_BASE_REF", "main")
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", f"origin/{base_ref}...HEAD"], text=True
+          ).splitlines()
+          task_files = [f for f in changed if f.startswith("tasks/") and f != "tasks/README.md"]
+          if not task_files:
+              print("No task folder files modified; skipping.")
+              sys.exit(0)
+
+          folders = sorted({f.split("/")[1] for f in task_files if len(f.split("/")) >= 3})
+          if len(folders) != 1:
+              sys.exit(f"FAIL: 1 PR must add/edit exactly ONE task folder under tasks/, found: {folders}")
+
+          folder = pathlib.Path("tasks") / folders[0]
+          print(f"Validating task folder: {folder}")
+
+          req_files = ["task.json", "README.md", "verifier.md"]
+          for rf in req_files:
+              if not (folder / rf).is_file():
+                  sys.exit(f"FAIL: Missing required file {folder / rf}")
+
+          # Check file sizes (keep Git repo fast; large media belongs in private bundle)
+          for p in folder.rglob("*"):
+              if p.is_file():
+                  mb = p.stat().st_size / (1024 * 1024)
+                  if mb > 5.0:
+                      sys.exit(f"FAIL: {p} is {mb:.2f} MB (> 5 MB Git limit; keep large raw media in a local bundle and record bundle_sha256)")
+
+          data = json.loads((folder / "task.json").read_text(encoding="utf-8"))
+          assert data.get("schema") == "dd-task-pr-v1", "schema must be dd-task-pr-v1"
+          assert data.get("canary") == "DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN", "missing required canary string"
+          assert data.get("track") in {"transcription", "sequences", "spatial", "reconstruction", "measurement", "identification"}, f"invalid track: {data.get('track')}"
+          assert data.get("pillar") in {"inversion", "forensics", "spatial"}, f"invalid pillar: {data.get('pillar')}"
+          assert data.get("network_policy") in {"offline", "independent-web", "independent-web-audited"}, "invalid network_policy"
+          assert data.get("deliverable") in {"text", "one-image", "one-image-and-text", "evidence-alternatives"}, "invalid deliverable"
+          assert isinstance(data.get("title"), str) and len(data["title"].strip()) >= 4, "title too short"
+          assert isinstance(data.get("summary_question"), str) and len(data["summary_question"].strip()) >= 12, "summary_question too short"
+          assert isinstance(data.get("modalities"), list) and len(data["modalities"]) >= 1, "modalities must be non-empty list"
+          contrib = data.get("contributor") or {}
+          assert isinstance(contrib.get("name"), str) and contrib["name"].strip(), "contributor.name required"
+          att = data.get("attestations") or {}
+          for k in ("original_and_rights_cleared", "privacy_verified", "objectively_verifiable", "human_reviewed"):
+              assert att.get(k) is True, f"attestations.{k} must be true"
+
+          print("PASS: Task PR schema, 1-task scope, canary, privacy attestations, and size bounds verified!")
+          PY
