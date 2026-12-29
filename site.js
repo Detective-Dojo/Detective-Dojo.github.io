@@ -269,6 +269,11 @@ function resetAllFilters() {
   renderCaseGallery();
 }
 
+function scrollToExplorer() {
+  const el = $('#allCases');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function renderDistribution() {
   const legEl = $('#distLegend'), barsEl = $('#distBars'), splitsEl = $('#distSplits'), pillarsEl = $('#distPillars'), resetBtn = $('#distReset');
   if (!barsEl || !rosterData || !Array.isArray(rosterData.cases)) return;
@@ -279,7 +284,7 @@ function renderDistribution() {
   if (hintEl) {
     hintEl.textContent = hasFilter
       ? tx('Filter active — click Reset to show all 78 cases', '筛选已生效 — 点击「清除筛选」恢复全部 78 题')
-      : tx('Click any track, modality, or pillar to filter the explorer below', '点击任意题型、模态或支柱可即时筛选下方题库');
+      : tx('Click any track, modality, or pillar to filter the explorer above', '点击任意题型、模态或支柱可即时筛选上方题库');
   }
 
   const bucketDefs = [
@@ -309,6 +314,7 @@ function renderDistribution() {
       syncSelectControls();
       renderDistribution();
       renderCaseGallery();
+      scrollToExplorer();
     }));
   }
 
@@ -331,9 +337,10 @@ function renderDistribution() {
   $$('.dist-row-lbl', barsEl).forEach(btn => btn.addEventListener('click', () => {
     const ti = btn.dataset.ti;
     activeFilter = activeFilter === ti ? 'all' : ti;
-    if (activeFilter !== 'all') selectTrack(Number(activeFilter), false);
+    renderTrackBrief();
     renderDistribution();
     renderCaseGallery();
+    scrollToExplorer();
   }));
   $$('.dist-seg', barsEl).forEach(btn => btn.addEventListener('click', () => {
     const ti = btn.dataset.ti, mod = btn.dataset.mod;
@@ -341,11 +348,12 @@ function renderDistribution() {
       activeFilter = 'all'; rosterModality = 'all';
     } else {
       activeFilter = ti; rosterModality = mod;
-      selectTrack(Number(ti), false);
     }
     syncSelectControls();
+    renderTrackBrief();
     renderDistribution();
     renderCaseGallery();
+    scrollToExplorer();
   }));
 
   if (splitsEl) {
@@ -376,12 +384,14 @@ function renderDistribution() {
       syncSelectControls();
       renderDistribution();
       renderCaseGallery();
+      scrollToExplorer();
     }));
     $('[data-multi]', splitsEl)?.addEventListener('click', () => {
       rosterModality = rosterModality === 'multifile' ? 'all' : 'multifile';
       syncSelectControls();
       renderDistribution();
       renderCaseGallery();
+      scrollToExplorer();
     });
   }
 
@@ -401,10 +411,10 @@ function renderDistribution() {
       syncSelectControls();
       renderDistribution();
       renderCaseGallery();
+      scrollToExplorer();
     }));
   }
 
-  // Keep Wanted PR links localized
   $$('#distWantedTags a').forEach(a => {
     const u = new URL(a.getAttribute('href'), location.href);
     if (cn) u.searchParams.set('lang', 'zh'); else u.searchParams.delete('lang');
@@ -412,80 +422,59 @@ function renderDistribution() {
   });
 }
 
-function renderExhibitSamples() {
-  const box = $('#exhibitThumbs'), link = $('#jumpTrackLink');
-  if (!box) return;
-  if (link) link.textContent = tx(`All ${tracks[current][1]} cases ↓`, `查看全部 ${tracks[current][1]} 题 ↓`);
-  if (!rosterData || !Array.isArray(rosterData.cases)) {
-    box.innerHTML = '';
+function renderTrackBrief() {
+  const brief = $('#trackBrief');
+  if (!brief) return;
+  if (activeFilter === 'all') {
+    brief.hidden = true;
     return;
   }
-  const inTrack = rosterData.cases.filter(r => r.track_idx === current && r.preview_type !== 'updating');
-  // Pick 3 visually diverse representatives from this track (prefer distinct preview_types when available)
-  const picks = [];
-  const seenTypes = new Set();
-  for (const r of inTrack) {
-    if (!seenTypes.has(r.preview_type) && picks.length < 3) {
-      picks.push(r);
-      seenTypes.add(r.preview_type);
-    }
+  const i = Number(activeFilter);
+  if (!Number.isInteger(i) || !tracks[i]) {
+    brief.hidden = true;
+    return;
   }
-  for (const r of inTrack) {
-    if (picks.length >= 3) break;
-    if (!picks.includes(r)) picks.push(r);
-  }
-  box.innerHTML = picks.map(r => {
-    const tag = r.preview_type === 'video' ? '▶ ' + fmtDur(r.duration_s)
-      : (r.preview_type === 'audio' || r.preview_type === 'image_audio') ? '♪ ' + fmtDur(r.duration_s)
-      : r.preview_type === '3d' ? '3D' : r.preview_type === 'toolpath' ? 'GCODE' : 'IMG';
-    const title = caseTitle(r);
-    return '<button type="button" class="exhibit-mini" data-cid="' + escHtml(r.id) + '" title="' + escHtml(title) + '">' +
-      '<div class="exhibit-mini-img"><img src="' + escHtml(r.thumb) + '" width="320" height="180" loading="lazy" alt="' + escHtml(title) + '"><span class="exhibit-mini-pill">' + tag + '</span></div>' +
-      '<span class="exhibit-mini-title">' + escHtml(title) + '</span></button>';
-  }).join('');
-  $$('.exhibit-mini', box).forEach(btn => btn.addEventListener('click', () => openCaseById(btn.dataset.cid)));
-}
-
-function selectTrack(i, syncGallery = false) {
   current = i;
-  $$('.track').forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
+  brief.hidden = false;
   const r = tracks[i];
-  $('#modality').textContent = tr(r[2]);
+  $('#modality').textContent = tr(r[2]) + ' · ' + r[1] + tx(' cases', ' 题');
   $('#question').textContent = tr(r[3]);
   $('#description').textContent = tr(r[4]);
   $('#plate').textContent = tx('FIG. ', '图 ') + pad(i + 1);
   seed = 900 + i;
   $('#drawing').innerHTML = seq(12, x => seq(5, y => { let u = 39 + 40 * x, v = 42 + y * 40; return line('M' + u + ' ' + v + 'h4m-2-2v4', { 'stroke-width': 1, opacity: .21 }); })) + plots[i]();
-  renderExhibitSamples();
-  if (syncGallery) {
-    activeFilter = String(i);
-    renderDistribution();
-    renderCaseGallery();
-  }
-}
-function trackList() {
-  $('#trackList').innerHTML = tracks.map((t, i) => '<button class="track" aria-controls="exhibit" data-id="' + i + '"><span class="track-no">' + pad(i + 1) + '</span>' + tr(t[0]) + '<span class="track-count">' + t[1] + tx(' cases', ' 题') + '</span><svg class="ico" aria-hidden="true"><use href="#go"/></svg></button>').join('');
-  $$('.track').forEach((b, i) => b.addEventListener('click', () => selectTrack(i, true)));
-  selectTrack(current, false);
 }
 
-function renderCaseGallery() {
-  const filtersEl = $('#caseFilters'), gridEl = $('#caseGrid'), toggleBtn = $('#rosterToggle'), cntEl = $('#rosterCount');
-  if (!filtersEl || !gridEl) return;
-
-  const filterItems = [['all', tx('All (78)', '全部 (78)')], ...tracks.map((t, i) => [String(i), tr(t[0]) + ' (' + t[1] + ')'])];
-  filtersEl.innerHTML = filterItems.map(([val, lbl]) =>
-    '<button type="button" data-tf="' + val + '" aria-pressed="' + String(activeFilter === val) + '">' + lbl + '</button>'
+function renderTrackDeck() {
+  const deckEl = $('#trackDeck');
+  if (!deckEl) return;
+  const deckItems = [
+    { val: 'all', no: 'ALL', name: tx('All cases', '全部题目'), count: 78 },
+    ...tracks.map((t, i) => ({ val: String(i), no: pad(i + 1), name: tr(t[0]), count: t[1] }))
+  ];
+  deckEl.innerHTML = deckItems.map(it =>
+    '<button type="button" class="track-tab" role="tab" data-tf="' + it.val + '" aria-selected="' + String(activeFilter === it.val) + '">' +
+    '<div class="track-tab-top"><span>' + it.no + '</span><span class="track-tab-cnt">' + it.count + '</span></div>' +
+    '<span class="track-tab-name">' + escHtml(it.name) + '</span></button>'
   ).join('');
-  $$('button', filtersEl).forEach(b => b.addEventListener('click', () => {
+  $$('.track-tab', deckEl).forEach(b => b.addEventListener('click', () => {
     activeFilter = b.dataset.tf;
-    if (activeFilter !== 'all') selectTrack(Number(activeFilter), false);
+    renderTrackBrief();
     renderDistribution();
     renderCaseGallery();
   }));
+}
+
+function renderCaseGallery() {
+  renderTrackDeck();
+  renderTrackBrief();
+  const gridEl = $('#caseGrid'), toggleBtn = $('#rosterToggle'), toggleTop = $('#rosterToggleTop'), cntEl = $('#rosterCount'), cntTop = $('#rosterCountTop'), expReset = $('#explorerReset');
+  if (!gridEl) return;
 
   if (!rosterData || !Array.isArray(rosterData.cases)) return;
   const q = rosterQuery.trim().toLowerCase();
+  const hasFilter = activeFilter !== 'all' || rosterPolicy !== 'all' || rosterModality !== 'all' || rosterPillar !== 'all' || q !== '';
+  if (expReset) expReset.hidden = !hasFilter;
 
   currentFiltered = rosterData.cases.filter(r => {
     const mods = r.modalities || [];
@@ -505,7 +494,7 @@ function renderCaseGallery() {
     return true;
   });
 
-  const showAll = rosterExpanded || q || activeFilter !== 'all' || rosterPolicy !== 'all' || rosterModality !== 'all' || rosterPillar !== 'all';
+  const showAll = rosterExpanded || hasFilter;
   const shown = showAll ? currentFiltered : currentFiltered.slice(0, 12);
 
   gridEl.innerHTML = shown.map((r, idx) => {
@@ -538,14 +527,22 @@ function renderCaseGallery() {
   }).join('') || '<p class="roster-count">' + tx('No matching cases.', '没有匹配的题目。') + '</p>';
 
   $$('.case-card', gridEl).forEach(card => card.addEventListener('click', () => openCasePreview(Number(card.dataset.caseIdx))));
-  if (cntEl) cntEl.textContent = tx(`Showing ${shown.length} of ${currentFiltered.length} cases (78 total)`, `当前展示 ${shown.length} / ${currentFiltered.length} 题（共 78 题）`);
+  const countStr = tx(`Showing ${shown.length} / ${currentFiltered.length} cases`, `当前展示 ${shown.length} / ${currentFiltered.length} 题`);
+  if (cntEl) cntEl.textContent = countStr + tx(' (78 total)', '（共 78 题）');
+  if (cntTop) cntTop.textContent = countStr;
+  const canToggle = !hasFilter && currentFiltered.length > 12;
   if (toggleBtn) {
-    const canToggle = !q && activeFilter === 'all' && rosterPolicy === 'all' && rosterModality === 'all' && rosterPillar === 'all' && currentFiltered.length > 12;
     toggleBtn.hidden = !canToggle;
     if (canToggle) {
       toggleBtn.textContent = rosterExpanded
         ? tx('Collapse to 12 cases ↑', '收起为 12 题 ↑')
         : tx(`Show all ${currentFiltered.length} visual cases (${currentFiltered.length - 12} more) ↓`, `展开全部 ${currentFiltered.length} 道可视化实题（还有 ${currentFiltered.length - 12} 题）↓`);
+    }
+  }
+  if (toggleTop) {
+    toggleTop.hidden = !canToggle;
+    if (canToggle) {
+      toggleTop.textContent = rosterExpanded ? tx('Collapse to 12', '收起为 12 题') : tx('Show all 78', '展开全部 78 题');
     }
   }
 }
@@ -670,12 +667,8 @@ function openCaseById(caseId) {
   }
   if (idx !== -1) openCasePreview(idx);
 }
-$('#jumpTrackLink')?.addEventListener('click', () => {
-  activeFilter = String(current);
-  renderDistribution();
-  renderCaseGallery();
-});
 $('#distReset')?.addEventListener('click', resetAllFilters);
+$('#explorerReset')?.addEventListener('click', resetAllFilters);
 $('#cpClose')?.addEventListener('click', () => cpModal?.close());
 $('#cpPrev')?.addEventListener('click', () => loadCaseIntoModal(activeCaseIdx - 1, true));
 $('#cpNext')?.addEventListener('click', () => loadCaseIntoModal(activeCaseIdx + 1, true));
@@ -696,9 +689,10 @@ $('#rosterPolicy')?.addEventListener('change', e => { rosterPolicy = e.target.va
 $('#rosterModality')?.addEventListener('change', e => { rosterModality = e.target.value; renderDistribution(); renderCaseGallery(); });
 $('#rosterPillar')?.addEventListener('change', e => { rosterPillar = e.target.value; renderDistribution(); renderCaseGallery(); });
 $('#rosterToggle')?.addEventListener('click', () => { rosterExpanded = !rosterExpanded; renderCaseGallery(); });
+$('#rosterToggleTop')?.addEventListener('click', () => { rosterExpanded = !rosterExpanded; renderCaseGallery(); });
 fetch('./data/cases_index.json', { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : null)
-  .then(d => { rosterData = d; renderExhibitSamples(); renderDistribution(); renderCaseGallery(); })
+  .then(d => { rosterData = d; renderDistribution(); renderCaseGallery(); })
   .catch(() => { });
 
 const P = (x, y) => [32 + x * 22.2 + 3.8 * y, 56 + Math.cos((x + 2) / 2.9) * 22 + Math.sin(x / 6 + y / 8) * 9 + y * (13 + .35 * Math.sin(x))];
@@ -846,9 +840,9 @@ function localize() {
   nav.setAttribute('aria-label', tx('Main', '主菜单'));
   hamb.setAttribute('aria-label', tx('Menu', '菜单'));
   actor.alt = tx('A detective slumps into a chair and holds his forehead.', '一名侦探瘫坐在椅子上，抬手扶额。');
-  $('#trackList').setAttribute('aria-label', tx('Case tracks', '评测题型'));
+  $('#trackDeck')?.setAttribute('aria-label', tx('Filter by reasoning track', '按推理题型筛选'));
   $$('.sectionhead h2').forEach(h => h.setAttribute('aria-label', $$('[data-zh]', h).map(s => s.textContent).join(cn ? '' : ' ')));
-  actorLabel(); timeUI(); soundButtons(); feedback(); trackList(); renderDistribution(); renderCaseGallery(); renderTrailerChapters(); renderLeaderboard();
+  actorLabel(); timeUI(); soundButtons(); feedback(); renderDistribution(); renderCaseGallery(); renderTrailerChapters(); renderLeaderboard();
   if (cpModal?.open) loadCaseIntoModal(activeCaseIdx, false, true);
 }
 $('#lang').onclick = () => {

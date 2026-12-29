@@ -597,9 +597,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/077.webp",
+      "thumb": "./media/previews/077.webp?v=fe13116",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/077.mp4",
+      "clip_mp4": "./media/previews/077.mp4?v=fe13116",
       "duration_s": 42.3,
       "full_duration": true,
       "has_audio": true,

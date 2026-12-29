@@ -123,19 +123,62 @@
 </div></div></section>
 
 <section class="wrap chapter tracks" id="cases">
-<div class="eyebrow"><span>02</span><span data-zh="评测题型">Case files</span></div>
-<div class="sectionhead"><h2><span data-zh="六种">Six ways</span><br><span class="setting"><span class="original-copy" data-zh="推理任务">to infer.</span><svg class="type-cut" viewBox="0 -2 458 105" width="458" height="105" aria-hidden="true" fill-rule="evenodd" fill="currentColor" focusable="false"><path transform="translate(0 0)" d="M0 0H57V20H40V100H17V20H0Z"/><path transform="translate(61 0)" d="M0 31Q0 -1 31 -1Q62 -1 62 31V69Q62 101 31 101Q0 101 0 69ZM23 27V73Q23 83 31 83Q39 83 39 73V27Q39 17 31 17Q23 17 23 27Z"/><path transform="translate(152 0)" d="M0 0H22V100H0Z"/><path transform="translate(180 0)" d="M0 100V0H22L44 55H45L44 0H65V100H44L21 44H20L21 100Z"/><path transform="translate(251 0)" d="M0 0H50V19H22V42H46V61H22V100H0Z"/><path transform="translate(307 0)" d="M0 0H50V19H22V40H46V58H22V81H50V100H0Z"/><path transform="translate(363 0)" d="M0 100V0H31Q60 0 60 28V36Q60 54 48 60L63 100H39L28 65H22V100ZM22 47H29Q38 47 38 37V28Q38 18 29 18H22Z"/><circle fill="var(--signal)" cx="445.5" cy="89" r="12"/></svg></span></h2><p data-zh="同一类线索可以指向不同问题。选择一种题型，查看能得到的线索和需要提交的答案。">A clue can be a sound, a shadow, a point cloud or a change between frames. Select a track to see the evidence and the task.</p></div>
-<noscript>Explore six tracks covering transcription, sequences, spatial inference, reconstruction, measurement and identification by enabling JavaScript.</noscript>
-<div class="shelf">
-<div id="trackList" aria-label="Case tracks"></div>
-<article class="exhibit" id="exhibit" aria-live="polite"><div class="figtop"><span id="plate">FIG. 01</span><span data-zh="示意图">Schematic</span></div>
+<div class="eyebrow"><span>02</span><span data-zh="全部 78 道真实评测线索 · 按题型即时浏览">Case files · All 78 real-world mysteries</span></div>
+<div class="sectionhead cases-head"><h2><span data-zh="六种">Six ways</span><br><span class="setting"><span class="original-copy" data-zh="推理任务">to infer.</span><svg class="type-cut" viewBox="0 -2 458 105" width="458" height="105" aria-hidden="true" fill-rule="evenodd" fill="currentColor" focusable="false"><path transform="translate(0 0)" d="M0 0H57V20H40V100H17V20H0Z"/><path transform="translate(61 0)" d="M0 31Q0 -1 31 -1Q62 -1 62 31V69Q62 101 31 101Q0 101 0 69ZM23 27V73Q23 83 31 83Q39 83 39 73V27Q39 17 31 17Q23 17 23 27Z"/><path transform="translate(152 0)" d="M0 0H22V100H0Z"/><path transform="translate(180 0)" d="M0 100V0H22L44 55H45L44 0H65V100H44L21 44H20L21 100Z"/><path transform="translate(251 0)" d="M0 0H50V19H22V42H46V61H22V100H0Z"/><path transform="translate(307 0)" d="M0 0H50V19H22V40H46V58H22V81H50V100H0Z"/><path transform="translate(363 0)" d="M0 100V0H31Q60 0 60 28V36Q60 54 48 60L63 100H39L28 65H22V100ZM22 47H29Q38 47 38 37V28Q38 18 29 18H22Z"/><circle fill="var(--signal)" cx="445.5" cy="89" r="12"/></svg></span></h2><div class="cases-head-copy"><p data-zh="点选上方任意题型，直接展开该类全部真实线索；点击任意卡片即可放大、完整播放或切换多文件。">Select any track to browse every real case in that category right away. Click any card to inspect full-duration media or switch multi-file clues.</p><a href="#distPanel" class="cases-jump-dist"><span data-zh="查看 78 题能力与模态分布图谱 ↓">Benchmark distribution &amp; pillars ↓</span></a></div></div>
+<noscript>Explore all 78 cases across six reasoning tracks by enabling JavaScript.</noscript>
+
+<div class="case-explorer" id="allCases" aria-labelledby="allCasesLabel">
+<span id="allCasesLabel" class="spoken" data-zh="全部 78 道真实线索浏览器">All 78 real-world cases browser</span>
+<div class="track-deck" id="trackDeck" role="tablist" aria-label="Filter by reasoning track"></div>
+
+<article class="track-brief" id="trackBrief" aria-live="polite" hidden>
+<div class="track-brief-art">
+<span class="track-brief-plate" id="plate">FIG. 01</span>
 <svg id="drawing" viewBox="0 0 520 245" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-<div class="figfoot"><span id="modality"></span><h3 id="question"></h3><p id="description"></p>
-<div class="exhibit-samples">
-<div class="exhibit-samples-head"><span data-zh="该类真实线索（点击直接播放/放大）">Real clues in this track (click to preview)</span><a href="#allCases" id="jumpTrackLink" class="exhibit-all-link"></a></div>
-<div class="exhibit-thumbs" id="exhibitThumbs"></div>
 </div>
-</div></article>
+<div class="track-brief-copy">
+<span class="track-brief-mod" id="modality"></span>
+<h3 id="question"></h3>
+<p id="description"></p>
+</div>
+</article>
+
+<div class="explorer-bar">
+<div class="roster-tools">
+<input id="rosterSearch" type="search" placeholder="Search title, question, ID, modality…" aria-label="Search 78 cases">
+<select id="rosterModality" aria-label="Filter by modality">
+<option value="all" data-zh="全部模态 (78)">All modalities (78)</option>
+<option value="video" data-zh="视频 Video (37)">Video (37)</option>
+<option value="image" data-zh="图像 Image (25)">Image (25)</option>
+<option value="audio" data-zh="音频 Audio (14)">Audio (14)</option>
+<option value="3d" data-zh="3D / 轨迹 (3)">3D &amp; Toolpath (3)</option>
+<option value="multifile" data-zh="多文件线索 (8)">Multi-file cases (8)</option>
+</select>
+<select id="rosterPillar" aria-label="Filter by difficulty pillar">
+<option value="all" data-zh="全部推理支柱 (78)">All pillars (78)</option>
+<option value="inversion" data-zh="隐状态反演 (19)">Hidden-State Inversion (19)</option>
+<option value="forensics" data-zh="跨模态物理取证 (33)">Cross-Modal Forensics (33)</option>
+<option value="spatial" data-zh="空间与物理重建 (26)">Spatial &amp; Physical Recon (26)</option>
+</select>
+<select id="rosterPolicy" aria-label="Filter by network policy">
+<option value="all" data-zh="全部策略 (78)">All policies (78)</option>
+<option value="offline" data-zh="离线 Offline (56)">Offline (56)</option>
+<option value="web" data-zh="联网 Web-enabled (22)">Web-enabled (22)</option>
+</select>
+</div>
+<div class="explorer-meta">
+<span class="roster-count" id="rosterCountTop"></span>
+<button type="button" id="rosterToggleTop" class="explorer-expand-btn" hidden data-zh="展开全部 78 题">Show all 78</button>
+<button type="button" id="explorerReset" class="dist-reset" hidden data-zh="清除筛选">Reset</button>
+</div>
+</div>
+
+<div class="case-grid" id="caseGrid"></div>
+<div class="roster-foot">
+<button type="button" id="rosterToggle" class="roster-more" data-zh="展开全部 78 道题 ↓">Show all 78 cases ↓</button>
+<span class="roster-count" id="rosterCount"></span>
+</div>
+<p class="gallery-note" data-zh="所有预览均由真实原素材压缩/渲染生成（视频与音频保留完整时长、压缩画质；8 道多文件题支持弹窗内切换查看；完整题面原文与参考答案此处省略），完整评测数据通过 GitHub 与 Hugging Face 仓库协作管理。">All previews are generated directly from source media (compressed quality, full duration preserved; interactive file switcher for all 8 multi-file cases; verbatim prompts and answer keys omitted here). Full benchmark files are managed via GitHub and Hugging Face.</p>
 </div>
 
 <div class="dist-panel" id="distPanel" aria-labelledby="distTitle">
@@ -145,7 +188,7 @@
 <h3 id="distTitle" data-zh="78 道真实世界推理题能力图谱">Capability &amp; modality breakdown</h3>
 </div>
 <div class="dist-head-right">
-<span class="dist-active-hint" id="distActiveHint" data-zh="点击任意题型、模态或支柱可即时筛选下方题库">Click any track, modality, or pillar to filter the explorer below</span>
+<span class="dist-active-hint" id="distActiveHint" data-zh="点击任意题型、模态或支柱可即时筛选上方题库">Click any track, modality, or pillar to filter the explorer above</span>
 <button type="button" id="distReset" class="dist-reset" hidden data-zh="清除筛选">Reset filters</button>
 </div>
 </div>
@@ -172,44 +215,6 @@
 </div>
 </div>
 </div>
-</div>
-
-<div class="case-gallery" id="allCases" aria-labelledby="galleryTitle">
-<div class="gallery-head">
-<div>
-<span class="gallery-kicker" data-zh="全部 78 题真素材可视化预览 · 完整时长 · 支持多文件切换">All 78 Cases · Real Visual &amp; Multi-File Explorer</span>
-<h3 id="galleryTitle" data-zh="浏览全部 78 道真实线索（点击任意卡片放大 / 完整播放 / 切换多文件）">Explore all 78 real-world mysteries</h3>
-</div>
-<div class="roster-tools">
-<input id="rosterSearch" type="search" placeholder="Search title, question, ID, modality…" aria-label="Search 78 cases">
-<select id="rosterModality" aria-label="Filter by modality">
-<option value="all" data-zh="全部模态 (78)">All modalities (78)</option>
-<option value="video" data-zh="视频 Video (37)">Video (37)</option>
-<option value="image" data-zh="图像 Image (25)">Image (25)</option>
-<option value="audio" data-zh="音频 Audio (14)">Audio (14)</option>
-<option value="3d" data-zh="3D / 轨迹 (3)">3D &amp; Toolpath (3)</option>
-<option value="multifile" data-zh="多文件线索 (8)">Multi-file cases (8)</option>
-</select>
-<select id="rosterPillar" aria-label="Filter by difficulty pillar">
-<option value="all" data-zh="全部推理支柱 (78)">All pillars (78)</option>
-<option value="inversion" data-zh="隐状态反演 (19)">Hidden-State Inversion (19)</option>
-<option value="forensics" data-zh="跨模态物理取证 (33)">Cross-Modal Forensics (33)</option>
-<option value="spatial" data-zh="空间与物理重建 (26)">Spatial &amp; Physical Recon (26)</option>
-</select>
-<select id="rosterPolicy" aria-label="Filter by network policy">
-<option value="all" data-zh="全部策略 (78)">All policies (78)</option>
-<option value="offline" data-zh="离线 Offline (56)">Offline (56)</option>
-<option value="web" data-zh="联网 Web-enabled (22)">Web-enabled (22)</option>
-</select>
-</div>
-</div>
-<div class="gallery-filters" id="caseFilters" role="group" aria-label="Filter by reasoning track"></div>
-<div class="case-grid" id="caseGrid"></div>
-<div class="roster-foot">
-<button type="button" id="rosterToggle" class="roster-more" data-zh="展开全部 78 道题 ↓">Show all 78 cases ↓</button>
-<span class="roster-count" id="rosterCount"></span>
-</div>
-<p class="gallery-note" data-zh="所有预览均由真实原素材压缩/渲染生成（视频与音频保留完整时长、压缩画质；8 道多文件题支持弹窗内切换查看；完整题面原文与参考答案此处省略），完整评测数据通过 GitHub 与 Hugging Face 仓库协作管理。">All previews are generated directly from source media (compressed quality, full duration preserved; interactive file switcher for all 8 multi-file cases; verbatim prompts and answer keys omitted here). Full benchmark files are managed via GitHub and Hugging Face.</p>
 </div>
 </section>
 
