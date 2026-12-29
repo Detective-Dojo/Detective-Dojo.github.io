@@ -254,7 +254,7 @@ body,h1,h2,h3,p,dl,dd,ol,ul,pre{margin:0}[hidden]{display:none !important}body{o
 .theater-chapters button:hover,.theater-chapters button[aria-current=true]{background:#242622;color:#fff}
 .theater-chapters button[aria-current=true] time,.theater-chapters button:hover time{color:#ff784b}
 
-/* Section 05: Open Call for Cases (HLE / Vision Last Exam style) */
+/* Section 05: Open Call for Cases */
 .contribute{padding-top:clamp(36px,4vw,64px)}
 .contrib-box{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(28px,3vw,48px);padding:clamp(26px,3.2vw,48px);border-radius:17px;background:#eae6d9;border:1px solid #d6d4c7}
 .contrib-box h2{font:700 clamp(38px,4.4vw,68px)/1.02 var(--display);letter-spacing:-.045em;margin:0}

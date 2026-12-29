@@ -1,6 +1,6 @@
 # Contributing to Detective Dojo (`1 PR = 1 Task`)
 
-We welcome community contributions of original, real-world multimodal reasoning tasks — inspired by the open GitHub PR workflows of **Vision's Last Exam** and **Humanity's Last Exam**, combined with **Detective Dojo's** Harbor sandbox and two-stage trusted verification.
+We welcome community contributions of original, real-world multimodal reasoning tasks through an open `1 PR = 1 Task` GitHub workflow, evaluated in **Detective Dojo's** Harbor sandbox with two-stage trusted verification.
 
 Accepted high-quality original tasks shipped into upcoming benchmark releases (`v1.1+`) receive **public contributor credit** and are eligible for **paper co-authorship**.
 
