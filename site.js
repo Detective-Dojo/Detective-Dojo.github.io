@@ -423,19 +423,50 @@ function renderDistribution() {
 }
 
 function renderTrackBrief() {
-  const brief = $('#trackBrief');
-  if (!brief) return;
+  const ovEl = $('#railOverview'), tcEl = $('#railTrackCard');
+  if (!ovEl || !tcEl) return;
+
+  // Populate compact dossier overview inside left sticky rail when ALL (78) is selected
+  const modStrip = $('#railModStrip'), pilChips = $('#railPillarChips');
+  if (rosterData && Array.isArray(rosterData.cases)) {
+    const cases = rosterData.cases;
+    if (modStrip) {
+      const counts = { video: 0, image: 0, audio: 0, '3d': 0, hybrid: 0 };
+      for (const r of cases) counts[caseBucket(r)] = (counts[caseBucket(r)] || 0) + 1;
+      const palette = [['video', '#f15225'], ['image', '#1f2421'], ['audio', '#3d6870'], ['3d', '#b68432'], ['hybrid', '#78496c']];
+      modStrip.innerHTML = palette.filter(([k]) => counts[k] > 0)
+        .map(([k, col]) => '<span style="width:' + (counts[k] / cases.length * 100).toFixed(1) + '%;background:' + col + '"></span>').join('');
+    }
+    if (pilChips) {
+      pilChips.innerHTML = ['inversion', 'forensics', 'spatial'].map(k => {
+        const cnt = cases.filter(r => r.pillar === k).length;
+        return '<button type="button" data-rp="' + k + '" aria-pressed="' + String(rosterPillar === k) + '">' +
+          escHtml(pillarShort(k)) + ' · ' + cnt + '</button>';
+      }).join('');
+      $$('button', pilChips).forEach(b => b.addEventListener('click', () => {
+        const p = b.dataset.rp;
+        rosterPillar = rosterPillar === p ? 'all' : p;
+        syncSelectControls();
+        renderDistribution();
+        renderCaseGallery();
+      }));
+    }
+  }
+
   if (activeFilter === 'all') {
-    brief.hidden = true;
+    ovEl.hidden = false;
+    tcEl.hidden = true;
     return;
   }
   const i = Number(activeFilter);
   if (!Number.isInteger(i) || !tracks[i]) {
-    brief.hidden = true;
+    ovEl.hidden = false;
+    tcEl.hidden = true;
     return;
   }
   current = i;
-  brief.hidden = false;
+  ovEl.hidden = true;
+  tcEl.hidden = false;
   const r = tracks[i];
   $('#modality').textContent = tr(r[2]) + ' · ' + r[1] + tx(' cases', ' 题');
   $('#question').textContent = tr(r[3]);
@@ -453,11 +484,13 @@ function renderTrackDeck() {
     ...tracks.map((t, i) => ({ val: String(i), no: pad(i + 1), name: tr(t[0]), count: t[1] }))
   ];
   deckEl.innerHTML = deckItems.map(it =>
-    '<button type="button" class="track-tab" role="tab" data-tf="' + it.val + '" aria-selected="' + String(activeFilter === it.val) + '">' +
-    '<div class="track-tab-top"><span>' + it.no + '</span><span class="track-tab-cnt">' + it.count + '</span></div>' +
-    '<span class="track-tab-name">' + escHtml(it.name) + '</span></button>'
+    '<button type="button" class="rail-track" role="tab" data-tf="' + it.val + '" aria-selected="' + String(activeFilter === it.val) + '">' +
+    '<span class="rail-track-no">' + it.no + '</span>' +
+    '<span class="rail-track-name">' + escHtml(it.name) + '</span>' +
+    '<span class="rail-track-cnt">' + it.count + '</span>' +
+    '<svg class="ico" aria-hidden="true"><use href="#go"/></svg></button>'
   ).join('');
-  $$('.track-tab', deckEl).forEach(b => b.addEventListener('click', () => {
+  $$('.rail-track', deckEl).forEach(b => b.addEventListener('click', () => {
     activeFilter = b.dataset.tf;
     renderTrackBrief();
     renderDistribution();
