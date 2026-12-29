@@ -1,0 +1,22 @@
+{
+  "schema": "dd-case-pr-proposal-v1",
+  "created_at": "2026-12-29T00:00:00Z",
+  "title": "Example: Acoustic Watch Beat Error",
+  "track": "Measurement",
+  "network_policy": "offline",
+  "deliverable": "text",
+  "modalities": ["audio"],
+  "file_count": 1,
+  "redacted_summary": "Estimate the daily rate error of a mechanical wristwatch from a short macro audio recording of its ticks (no prompt or ground truth disclosed publicly).",
+  "bundle_sha256": "<64-hex-sha256-of-your-local-private-zip>",
+  "contributor": {
+    "name": "Your Name or @github-handle",
+    "affiliation": "Optional Affiliation",
+    "attribution_preference": "coauthor-and-credit"
+  },
+  "attestations": {
+    "original_and_unpublished": true,
+    "objectively_verifiable": true,
+    "zero_public_leakage": true
+  }
+}

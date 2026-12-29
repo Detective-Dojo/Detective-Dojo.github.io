@@ -1,0 +1,9 @@
+{
+  "schema": "dd-submit-config-v1",
+  "intake_endpoint": "",
+  "contact_email": "",
+  "max_file_mb": 50,
+  "max_total_mb": 120,
+  "note_en": "Keep submissions private. Never post benchmark cases or answers to public GitHub issues.",
+  "note_zh": "请保持投稿内容私密，切勿将题面或参考答案发布到公开 GitHub Issue。"
+}

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detective Dojo — A multimodal reasoning benchmark</title>
+<meta name="description" content="What can an AI work out from a partial view, a sound, or a trace of movement? Try a practice case, watch the teaser, and explore the Detective Dojo benchmark.">
+<link rel="canonical" href="https://detective-dojo.github.io/">
+<meta property="og:title" content="Detective Dojo">
+<meta property="og:description" content="78 cases in multimodal reasoning. Look closer. Listen again. Test your own inference.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://detective-dojo.github.io/">
+<meta property="og:site_name" content="Detective Dojo">
+<meta property="og:image" content="https://detective-dojo.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Detective Dojo. A detective slumps into a chair beside an orange dial. 78 cases across six tracks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Detective Dojo — A multimodal reasoning benchmark">
+<meta name="twitter:description" content="78 real-world multimodal reasoning cases across six tracks. Isolated in Harbor. Verified by an independent two-stage judge.">
+<meta name="twitter:image" content="https://detective-dojo.github.io/share.jpg">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7f5ee">
+<link rel="icon" type="image/svg+xml" href="./mark.svg">
+<link rel="preload" href="./fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./sequence/66.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+<svg viewBox="0 0 0 0" width="0" height="0" aria-hidden="true" class="defs"><defs>
+<symbol viewBox="0 0 24 24" id="go"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+<symbol viewBox="0 0 24 24" id="down"><path d="M12 2v19m-8-8 8 8 8-8" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path d="m6 3 15 9-15 9z" fill="currentColor"/></symbol>
+<symbol viewBox="0 0 24 24" id="pause"><path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+<symbol viewBox="0 0 24 24" id="repeat"><path d="M4 10a8.5 8.5 0 1 1 .1 4M4 3v7h7" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+<symbol viewBox="0 0 24 24" id="close"><path d="M6 6 18 18M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+<symbol viewBox="0 0 24 24" id="copy"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+</defs></svg>
+
+<header class="wrap mast">
+<a class="logo" href="#top"><img src="./mark.svg" width="36" height="36" alt="">Detective Dojo</a>
+<nav aria-label="Main" id="nav">
+<a href="#practice" data-zh="体验题">Try a case</a><a href="#cases" data-zh="题型">Cases</a><a href="#protocol" data-zh="评测方法">Method</a><a href="#leaderboard" data-zh="排行榜">Leaderboard</a><a href="./submit/" id="navSubmit" data-zh="投稿新题">Submit a case</a>
+</nav>
+<div class="actions"><button id="lang" aria-label="切换到中文">中文</button><a href="./watch/" id="openTrailer" class="trailer" aria-haspopup="dialog"><svg class="ico"><use href="#play"/></svg><span data-zh="看预告">Trailer</span><svg class="ico"><use href="#go"/></svg></a><button class="hamburger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button></div>
+</header>
+
+<main id="main">
+<section class="wrap hero" aria-labelledby="head">
+<div class="display-copy"><div class="tagline"><span></span><b data-zh="多模态推理评测">Multimodal reasoning benchmark</b></div>
+<h1 id="head" aria-label="Detective Dojo">Detective<br><span class="dojo-lockup"><span class="spoken">Dojo.</span><svg viewBox="0 -5 312 130" class="dojo-art" aria-hidden="true" width="312" height="130" fill="currentColor" fill-rule="evenodd" focusable="false"><path d="M0 0H39C69 0 83 14 83 50S69 100 39 100H0ZM25 21V79H37Q58 79 58 50Q58 21 37 21Z"/><path d="M86 62Q86 22 125 22Q164 22 164 62Q164 102 125 102Q86 102 86 62ZM111 62Q111 83 125 83Q139 83 139 62Q139 41 125 41Q111 41 111 62Z"/><path d="M170 24H195V96Q195 124 167 124H161V104H163Q170 104 170 96ZM169 7Q169 -4 182.5 -4Q196 -4 196 7Q196 18 182.5 18Q169 18 169 7Z"/><circle class="ridge" data-rest="132" cx="239" cy="62" r="36.5" stroke="currentColor" stroke-width="5.1" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="94.0 100" transform="rotate(132 239 62)"/><circle class="ridge" data-rest="215" cx="239" cy="62" r="29.35" stroke="currentColor" stroke-width="5.1" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="93.5 100" transform="rotate(215 239 62)"/><circle class="ridge" data-rest="301" cx="239" cy="62" r="22.2" stroke="currentColor" stroke-width="5.1" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="92.0 100" transform="rotate(301 239 62)"/><circle class="ridge" data-rest="15" cx="239" cy="62" r="15.05" stroke="currentColor" stroke-width="5.1" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="90.0 100" transform="rotate(15 239 62)"/><circle cx="297" cy="87" r="14" fill="var(--signal)"/></svg></span></h1>
+<p class="lead" data-zh="听不见的吉他，看不见的键盘，被揉成一团的画。只凭剩下的线索，AI 能还原多少？">A silent guitar. A keyboard out of frame. A picture crushed into a ball. How much can AI recover from the clues left behind?</p>
+<div class="cta"><a class="primary" href="#practice"><span data-zh="来试一题">Try a case</span><svg class="ico"><use href="#down"/></svg></a><a class="secondary" href="./watch/" id="heroTrailer"><span data-zh="看英文先导片">Watch teaser</span><svg class="ico ico-play"><use href="#play"/></svg></a><a class="secondary" href="#protocol"><span data-zh="如何评测">How we score</span><svg class="ico"><use href="#down"/></svg></a></div>
+<div class="eco-links" aria-label="Project links">
+<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://huggingface.co/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>Hugging Face</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://huggingface.co/spaces/Detective-Dojo/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span data-zh="HF 演示空间">HF Space</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="./submit/" id="heroSubmit" class="eco-pr"><span data-zh="投稿新题 / PR">Submit Case · PR</span><svg class="ico"><use href="#go"/></svg></a>
+</div></div>
+<div class="specimen">
+<div class="scene"><div class="sun"></div>
+<svg class="dial" viewBox="0 0 700 600" fill="none" aria-hidden="true">
+<g stroke="#242521" opacity=".46" stroke-width=".9">
+<circle cx="367" cy="303" r="272" stroke-dasharray="1.2 5.2"/>
+<path d="M95 300a272 272 0 0 1 76-186M498 65a272 272 0 0 1 138 201M155 473a272 272 0 0 0 200 102"/>
+<path d="M94 293v20m-10-10h20M367 21v20m-10-10h20M639 294v18m-10-9h20M180 99l-12 13m0-13 12 13" stroke-width="1.8"/>
+<path d="M90 302h550M366 33v542" stroke-dasharray="2 8"/>
+</g>
+<g id="ticks" stroke="#191c18" stroke-width="1"></g>
+<g stroke="#fff3dd" opacity=".61"><circle cx="367" cy="303" r="182" stroke-dasharray="1 4"/><circle cx="367" cy="303" r="127" stroke-dasharray="1 4"/></g>
+<g fill="#191c18"><path d="M366 40l-5-9h10zM90 297l9 6-9 6zM614 174l-10 1 6-9z"/><circle cx="498" cy="65" r="3.3"/></g>
+</svg>
+<img id="actor" src="sequence/66.webp" width="880" height="720" alt="A detective slumps into a chair and holds his forehead." fetchpriority="high">
+<svg class="annotation" viewBox="0 0 700 600" aria-hidden="true">
+<path class="guide" d="M121 225h54l49 47" stroke="#242723" stroke-width="1.1" fill="none"/>
+<g transform="translate(116 225)" stroke="#242723" stroke-width="1.4" fill="none"><circle r="4.5"/><path d="M-3-8h6M-3 8h6"/></g>
+<g id="motionLines" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity=".9"></g></svg>
+<div class="watch-code"><span data-zh="动作记录">Motion study</span> &nbsp; / &nbsp; 01</div>
+<div class="scene-ctrl"><button id="actorBtn" aria-label="Replay motion"><svg class="ico"><use href="#repeat"/></svg></button><div><label for="film" class="film-label"><span data-zh="帧">Frame</span><span id="frameNo">67 / 72</span></label><input id="film" type="range" min="0" max="71" value="66" aria-label="Animation frame"></div></div>
+</div></div>
+</section>
+
+<div class="numbers"><dl class="wrap num-grid">
+<div><dt data-zh="评测任务">Cases</dt><dd>78</dd></div>
+<div><dt data-zh="推理类别">Tracks</dt><dd>06</dd></div>
+<div><dt data-zh="离线任务">Offline</dt><dd>56</dd></div>
+<div><dt data-zh="允许独立检索">Web-enabled</dt><dd>22</dd></div>
+</dl></div>
+
+<section class="wrap chapter demo" id="practice">
+<noscript>Use the table to solve this example. Enable JavaScript to play it and check an answer.</noscript>
+<div class="eyebrow"><span>01</span><span data-zh="体验题 · 不计入正式成绩">Practice case · Unscored</span></div>
+<div class="sectionhead">
+<h2><span data-zh="先听到">Which sound</span><br><span class="setting"><span class="original-copy" data-zh="哪一声？">arrives first?</span><svg class="type-cut" viewBox="0 -2 788 105" width="788" height="105" aria-hidden="true" fill-rule="evenodd" fill="currentColor" focusable="false"><path transform="translate(0 0)" d="M0 100 17 0H50L67 100H44L42 81H24L22 100ZM26 63H40L34 19H32Z"/><path transform="translate(73 0)" d="M0 100V0H31Q60 0 60 28V36Q60 54 48 60L63 100H39L28 65H22V100ZM22 47H29Q38 47 38 37V28Q38 18 29 18H22Z"/><path transform="translate(141 0)" d="M0 100V0H31Q60 0 60 28V36Q60 54 48 60L63 100H39L28 65H22V100ZM22 47H29Q38 47 38 37V28Q38 18 29 18H22Z"/><path transform="translate(209 0)" d="M0 0H22V100H0Z"/><path transform="translate(237 0)" d="M0 0H23L32 77H33L42 0H65L49 100H16Z"/><path transform="translate(306 0)" d="M0 0H50V19H22V40H46V58H22V81H50V100H0Z"/><path transform="translate(362 0)" d="M0 67H21V75Q21 84 29 84Q37 84 37 76Q37 68 25 60L15 53Q1 43 1 27Q1 -1 30 -1Q58 -1 58 24V32H37V25Q37 16 30 16Q23 16 23 24Q23 30 32 37L42 44Q59 56 59 73Q59 101 29 101Q0 101 0 76Z"/><path transform="translate(450 0)" d="M0 0H50V19H22V42H46V61H22V100H0Z"/><path transform="translate(506 0)" d="M0 0H22V100H0Z"/><path transform="translate(534 0)" d="M0 100V0H31Q60 0 60 28V36Q60 54 48 60L63 100H39L28 65H22V100ZM22 47H29Q38 47 38 37V28Q38 18 29 18H22Z"/><path transform="translate(602 0)" d="M0 67H21V75Q21 84 29 84Q37 84 37 76Q37 68 25 60L15 53Q1 43 1 27Q1 -1 30 -1Q58 -1 58 24V32H37V25Q37 16 30 16Q23 16 23 24Q23 30 32 37L42 44Q59 56 59 73Q59 101 29 101Q0 101 0 76Z"/><path transform="translate(665 0)" d="M0 0H57V20H40V100H17V20H0Z"/><path transform="translate(730 0)" d="M0 33V27Q0 -1 29 -1Q58 -1 58 26Q58 40 47 51Q37 60 37 70H17Q16 53 26 43Q36 33 36 25Q36 16 29 16Q22 16 22 26V33Z"/><circle fill="var(--signal)" cx="758" cy="89" r="12"/></svg></span></h2>
+<p data-zh="三座塔各在闪光的瞬间发出一声短响。光的传播时间忽略不计，声速为每秒 340 米。你最先听到的声音来自哪座塔？">Each tower clicks when it flashes. Ignore the travel time of light. Sound travels at 340 metres per second. Which tower do you hear first?</p>
+</div>
+<div class="console">
+<div class="night">
+<div class="screen-title"><span><i></i> <span data-zh="港口观测">Harbour observation</span></span><time id="timer">0.00 s</time></div>
+<svg viewBox="0 0 880 395" id="harbour" aria-label="Towers A, B and C at night" role="img">
+<defs>
+<linearGradient id="sky" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#526a71"/><stop offset=".62" stop-color="#25353c"/><stop offset="1" stop-color="#131e26"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#334750"/><stop offset="1" stop-color="#11191f"/></linearGradient>
+<radialGradient id="glare"><stop stop-color="#fffedd"/><stop offset=".16" stop-color="#ffaa60" stop-opacity=".95"/><stop offset=".5" stop-color="#ff6535" stop-opacity=".42"/><stop offset="1" stop-color="#ff4b17" stop-opacity="0"/></radialGradient>
+<pattern id="lines" width="6" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h6" stroke="#c0f3ff" stroke-opacity=".09"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h880v310H0z"/><g id="stars"></g><path fill="#c9dbd5" d="M671 56a21 21 0 1 0 28 28 24 24 0 0 1-28-28" opacity=".82"/>
+<g id="horizon"></g><path d="M0 300h880v95H0z" fill="url(#water)"/><g id="ripples"></g><g id="ships"></g><g id="towers"></g><path d="M0 0h880v395H0z" fill="url(#lines)"/>
+</svg>
+<div class="playbar"><button class="circle" id="playHarbour" aria-label="Play case"><svg class="ico"><use href="#play"/></svg></button><div class="timeline"><svg id="wave" viewBox="0 0 660 45" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="seek" min="0" max="2200" value="0" step="1" aria-label="Time in milliseconds"></div><button id="mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path id="speaker" d="M15 8q5 4 0 8m3-11q8 7 0 14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+</div>
+<div class="answer"><p id="caseNote" class="answer-title" data-zh="选择声源">Choose a source</p>
+<table aria-labelledby="caseNote"><thead><tr><th scope="col" data-zh="塔">Tower</th><th scope="col" data-zh="闪光时刻">Flash time</th><th scope="col" data-zh="距离">Distance</th></tr></thead><tbody>
+<tr><td>A</td><td>0.20 s</td><td>510 m</td></tr>
+<tr><td>B</td><td>0.84 s</td><td>68 m</td></tr>
+<tr><td>C</td><td>0.44 s</td><td>272 m</td></tr>
+</tbody></table>
+<div class="picks" role="group" aria-label="Select a tower"><button>A</button><button>B</button><button>C</button></div>
+<div class="verdict" aria-live="polite"><p id="message" data-zh="播放或拖动波形，也可以直接用表中数值推断。">Play or scrub the recording, or use the measurements in the table.</p>
+<button id="retry" hidden data-zh="重试">Try again</button></div>
+</div></div></section>
+
+<section class="wrap chapter tracks" id="cases">
+<div class="eyebrow"><span>02</span><span data-zh="评测题型">Case files</span></div>
+<div class="sectionhead"><h2><span data-zh="六种">Six ways</span><br><span class="setting"><span class="original-copy" data-zh="推理任务">to infer.</span><svg class="type-cut" viewBox="0 -2 458 105" width="458" height="105" aria-hidden="true" fill-rule="evenodd" fill="currentColor" focusable="false"><path transform="translate(0 0)" d="M0 0H57V20H40V100H17V20H0Z"/><path transform="translate(61 0)" d="M0 31Q0 -1 31 -1Q62 -1 62 31V69Q62 101 31 101Q0 101 0 69ZM23 27V73Q23 83 31 83Q39 83 39 73V27Q39 17 31 17Q23 17 23 27Z"/><path transform="translate(152 0)" d="M0 0H22V100H0Z"/><path transform="translate(180 0)" d="M0 100V0H22L44 55H45L44 0H65V100H44L21 44H20L21 100Z"/><path transform="translate(251 0)" d="M0 0H50V19H22V42H46V61H22V100H0Z"/><path transform="translate(307 0)" d="M0 0H50V19H22V40H46V58H22V81H50V100H0Z"/><path transform="translate(363 0)" d="M0 100V0H31Q60 0 60 28V36Q60 54 48 60L63 100H39L28 65H22V100ZM22 47H29Q38 47 38 37V28Q38 18 29 18H22Z"/><circle fill="var(--signal)" cx="445.5" cy="89" r="12"/></svg></span></h2><p data-zh="同一类线索可以指向不同问题。选择一种题型，查看能得到的线索和需要提交的答案。">A clue can be a sound, a shadow, a point cloud or a change between frames. Select a track to see the evidence and the task.</p></div>
+<noscript>Explore six tracks covering transcription, sequences, spatial inference, reconstruction, measurement and identification by enabling JavaScript.</noscript>
+<div class="shelf">
+<div id="trackList" aria-label="Case tracks"></div>
+<article class="exhibit" id="exhibit" aria-live="polite"><div class="figtop"><span id="plate">FIG. 01</span><span data-zh="示意图">Schematic</span></div>
+<svg id="drawing" viewBox="0 0 520 245" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+<div class="figfoot"><span id="modality"></span><h3 id="question"></h3><p id="description"></p>
+<div class="exhibit-samples">
+<div class="exhibit-samples-head"><span data-zh="该类真实线索（点击直接播放/放大）">Real clues in this track (click to preview)</span><a href="#allCases" id="jumpTrackLink" class="exhibit-all-link"></a></div>
+<div class="exhibit-thumbs" id="exhibitThumbs"></div>
+</div>
+</div></article>
+</div>
+
+<div class="case-gallery" id="allCases" aria-labelledby="galleryTitle">
+<div class="gallery-head">
+<div>
+<span class="gallery-kicker" data-zh="全部 78 题真素材可视化预览 · 视频/音频保留完整时长">All 78 Cases · Real Visual &amp; Full-Duration Previews</span>
+<h3 id="galleryTitle" data-zh="浏览全部 78 道真实线索（点击任意卡片放大/完整播放）">Explore all 78 real-world mysteries</h3>
+</div>
+<div class="roster-tools">
+<input id="rosterSearch" type="search" placeholder="Search title, ID, modality…" aria-label="Search 78 cases">
+<select id="rosterModality" aria-label="Filter by modality">
+<option value="all" data-zh="全部模态 (78)">All modalities (78)</option>
+<option value="video" data-zh="视频 Video (37)">Video (37)</option>
+<option value="image" data-zh="图像 Image (25)">Image (25)</option>
+<option value="audio" data-zh="音频 Audio (14)">Audio (14)</option>
+<option value="3d" data-zh="3D / 轨迹 (3)">3D &amp; Toolpath (3)</option>
+</select>
+<select id="rosterPolicy" aria-label="Filter by network policy">
+<option value="all" data-zh="全部策略 (78)">All policies (78)</option>
+<option value="offline" data-zh="离线 Offline (56)">Offline (56)</option>
+<option value="web" data-zh="联网 Web-enabled (22)">Web-enabled (22)</option>
+</select>
+</div>
+</div>
+<div class="gallery-filters" id="caseFilters" role="group" aria-label="Filter by reasoning track"></div>
+<div class="case-grid" id="caseGrid"></div>
+<div class="roster-foot">
+<button type="button" id="rosterToggle" class="roster-more" data-zh="展开全部 78 道题 ↓">Show all 78 cases ↓</button>
+<span class="roster-count" id="rosterCount"></span>
+</div>
+<p class="gallery-note" data-zh="所有预览均由真实原素材压缩/渲染生成（视频与音频保留完整时长、压缩画质；题面原文与参考答案此处省略），完整评测数据通过 GitHub 与 Hugging Face 仓库管理。">All previews are generated directly from source media (compressed quality, full duration preserved; verbatim prompts and answer keys omitted here). Full benchmark files are managed via GitHub and Hugging Face.</p>
+</div>
+</section>
+
+<section class="chapter method" id="protocol"><div class="wrap">
+<div class="eyebrow"><span>03</span><span data-zh="评测方法">Method</span></div>
+<div class="sectionhead"><h2><span data-zh="什么样的答案">What counts</span><br><span class="setting"><span class="original-copy" data-zh="能通过？">as a pass?</span><svg class="type-cut" viewBox="0 -2 582 105" width="582" height="105" aria-hidden="true" fill-rule="evenodd" fill="currentColor" focusable="false"><path transform="translate(0 0)" d="M0 100 17 0H50L67 100H44L42 81H24L22 100ZM26 63H40L34 19H32Z"/><path transform="translate(71 0)" d="M0 67H21V75Q21 84 29 84Q37 84 37 76Q37 68 25 60L15 53Q1 43 1 27Q1 -1 30 -1Q58 -1 58 24V32H37V25Q37 16 30 16Q23 16 23 24Q23 30 32 37L42 44Q59 56 59 73Q59 101 29 101Q0 101 0 76Z"/><path transform="translate(159 0)" d="M0 100 17 0H50L67 100H44L42 81H24L22 100ZM26 63H40L34 19H32Z"/><path transform="translate(255 0)" d="M0 100V0H30Q60 0 60 29V39Q60 68 30 68H22V100ZM22 50H28Q38 50 38 39V29Q38 18 28 18H22Z"/><path transform="translate(321 0)" d="M0 100 17 0H50L67 100H44L42 81H24L22 100ZM26 63H40L34 19H32Z"/><path transform="translate(392 0)" d="M0 67H21V75Q21 84 29 84Q37 84 37 76Q37 68 25 60L15 53Q1 43 1 27Q1 -1 30 -1Q58 -1 58 24V32H37V25Q37 16 30 16Q23 16 23 24Q23 30 32 37L42 44Q59 56 59 73Q59 101 29 101Q0 101 0 76Z"/><path transform="translate(457 0)" d="M0 67H21V75Q21 84 29 84Q37 84 37 76Q37 68 25 60L15 53Q1 43 1 27Q1 -1 30 -1Q58 -1 58 24V32H37V25Q37 16 30 16Q23 16 23 24Q23 30 32 37L42 44Q59 56 59 73Q59 101 29 101Q0 101 0 76Z"/><path transform="translate(524 0)" d="M0 33V27Q0 -1 29 -1Q58 -1 58 26Q58 40 47 51Q37 60 37 70H17Q16 53 26 43Q36 33 36 25Q36 16 29 16Q22 16 22 26V33Z"/><circle fill="var(--signal)" cx="552" cy="89" r="12"/></svg></span></h2>
+<p data-zh="每题只记通过或失败。模型交卷后，独立裁判再对照参考图、实测值和判分细则核验。">Each case earns a pass or a fail. After submission, a separate verifier checks the work against private references, measurements and scoring rules.</p></div>
+<ol class="steps">
+<li><div class="stamp" aria-hidden="true">01<span>↘</span></div><h3 data-zh="隔离每道题">Isolate the case</h3><p data-zh="Harbor 为每题启动独立环境，只提供当前题面和附件。同一事件的不同视角也分开作答。">Harbor starts each case in a fresh sandbox. The agent sees only its prompt and files, even when another case shows the same event from a different angle.</p></li>
+<li><div class="stamp" aria-hidden="true">02<span>↘</span></div><h3 data-zh="限制检索范围">Limit the search</h3><p data-zh="56 题断网。另 22 题可根据观察到的特征查独立资料。禁止搜索题解或反向搜图，公开挑战还要核验完整检索记录。">56 cases run offline. In 22, models may research observed features in independent sources. Solution searches and reverse-image lookup are disallowed. Public challenges require a search audit.</p></li>
+<li><div class="stamp" aria-hidden="true">03<span>↘</span></div><h3 data-zh="核对最终提交">Check the submission</h3><p data-zh="检查最终答案和要求提交的证据。测量值须满足预先约定的容差。图像复原还须保留关键空间关系，整体相像无法弥补位置错误。">Judge the final answer and required evidence. Measurements must meet specified tolerances. Reconstructions must preserve key spatial relationships even when the overall image looks convincing.</p></li>
+</ol>
+<div class="pipeline" aria-label="Evaluation architecture">
+<div class="pipe-head"><span data-zh="两阶段可信裁判流水线">Two-stage trusted judge pipeline</span><span class="pipe-spec" data-zh="固定分母 78 · 严格二值口径">Fixed denominator 78 · Strict binary</span></div>
+<div class="pipe-grid">
+<div class="pipe-node"><span class="pipe-k">01 / HARBOR</span><strong data-zh="容器与宿主机中继隔离">Container &amp; host-relay isolation</strong><p data-zh="单调共享 1,800 秒工作窗口；零真实密钥入容器；离线题内核级锁网。">Shared 1,800 s monotonic work budget; zero provider secrets inside the container; kernel-enforced offline lockdown.</p></div>
+<div class="pipe-node"><span class="pipe-k">02 / AUDITOR</span><strong data-zh="阶段一 · 执行轨迹合规审计">Stage 1 · Trace compliance audit</strong><p data-zh="只读沙箱核查完整动作索引与检索边界，识别泄漏、越权与证据缺口。">Read-only sandbox checks the observable action index and search boundaries for leakage, evasion, or audit gaps.</p></div>
+<div class="pipe-node"><span class="pipe-k">03 / VERIFIER</span><strong data-zh="阶段二 · 独立参考物核验">Stage 2 · Isolated reference verifier</strong><p data-zh="私有答案、参考图与客观图像指标仅在宿主机隔离挂载，严格按 JSON Schema 裁决。">Private references, ground-truth media, and objective image metrics stay outside solver containers and enforce strict schema verdicts.</p></div>
+<div class="pipe-node"><span class="pipe-k">04 / OUTCOME</span><strong data-zh="严格二值 · 固定分母">Strict binary · Fixed denominator</strong><p data-zh="仅 CLEAN PASS 记 1；部分正确或失败记 0；基建与证据异常单独置 HOLD 待核。">Only CLEAN PASS counts as 1; PARTIAL/FAIL counts as 0; infrastructure or audit issues are held rather than dropped.</p></div>
+</div>
+</div>
+</div></section>
+
+<section id="leaderboard" class="wrap chapter board">
+<div class="eyebrow"><span>04</span><span data-zh="排行榜">Leaderboard</span></div>
+<div id="boardPending" class="board-content">
+<div>
+<div class="pending"><i></i><span data-zh="敬请期待">Coming soon</span></div>
+<h2 data-zh="排行榜">Leaderboard</h2>
+<p data-zh="成绩核验完成后，这里将展示模型的整体通过率、离线/联网拆分与六大题型分项表现。未通过独立核验的成绩不会提前展示。">Overall pass rates, offline vs. web-enabled splits, and per-track breakdowns will appear here after independent verification completes. Unverified runs are never published.</p>
+<div class="board-meta">
+<span data-zh="统一口径：78 题固定分母">Protocol: fixed 78-case denominator</span>
+<span data-zh="离线 56 · 联网 22">56 offline · 22 web-enabled</span>
+<span data-zh="6 大推理类别">6 reasoning tracks</span>
+</div>
+</div>
+<svg id="flag" viewBox="0 0 420 205" aria-hidden="true"></svg>
+</div>
+<div id="boardLive" class="board-live" hidden></div>
+</section>
+
+<section id="contribute" class="wrap chapter contribute">
+<div class="eyebrow"><span>05</span><span data-zh="开放征题 · 类似 HLE / Vision Last Exam">Open Call for Cases</span></div>
+<div class="contrib-box">
+<div>
+<h2 data-zh="提交一道难倒 AI 的谜题">Submit a case<span class="end">.</span></h2>
+<p data-zh="像 Humanity's Last Exam / Vision Last Exam 一样，我们欢迎全球研究者与推理爱好者贡献原创真实世界多模态谜题。所有线索文件与私有参考答案均在浏览器本地打包并生成 SHA-256 指纹，杜绝公开污染；入选优质题目将署名并有机会受邀联合署名。">Inspired by Humanity's Last Exam and Vision Last Exam, we invite researchers and puzzle creators to contribute original, real-world multimodal mysteries. Package clue files and private ground truth locally in your browser with SHA-256 receipts — accepted contributors receive credit and co-authorship eligibility.</p>
+<div class="contrib-actions">
+<a class="primary" href="./submit/" id="ctaSubmit"><span data-zh="打开投稿工坊 / 提 PR">Submit a case</span><svg class="ico ico-go"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><span data-zh="GitHub PR 贡献指南">PR Guide</span><svg class="ico"><use href="#go"/></svg></a>
+<a class="secondary contrib-gh" href="https://huggingface.co/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span data-zh="Hugging Face 主页">Hugging Face</span><svg class="ico"><use href="#go"/></svg></a>
+</div>
+</div>
+<dl class="contrib-stats">
+<div><dt data-zh="支持模态">Modalities</dt><dd data-zh="图 / 视频 / 音频 / 3D">Img · Vid · Aud · 3D</dd></div>
+<div><dt data-zh="防污染机制">Contamination Guard</dt><dd data-zh="本地打包 + 私有核验">Local SHA-256 bundle</dd></div>
+<div><dt data-zh="出题人权益">Recognition</dt><dd data-zh="署名 &amp; 共创邀请">Credit &amp; co-authorship</dd></div>
+</dl>
+</div>
+</section>
+</main>
+
+<dialog id="trailerModal" class="theater" aria-labelledby="trailerTitle">
+<div class="theater-shell">
+<div class="theater-top">
+<div class="theater-meta"><span class="theater-dot"></span><strong id="trailerTitle" data-zh="Detective Dojo · 官方英文先导片 V8">Detective Dojo · Official Teaser V8 (EN)</strong><span class="theater-sub">01:04 · 1080p</span></div>
+<div class="theater-acts"><a class="theater-link" href="./watch/" id="fullWatchLink"><span data-zh="独立全屏页">Full page</span><svg class="ico"><use href="#go"/></svg></a><button class="theater-close" id="closeTrailer" aria-label="Close trailer"><svg class="ico"><use href="#close"/></svg></button></div>
+</div>
+<div class="theater-stage">
+<video id="trailerVideo" preload="none" playsinline controls poster="./media/poster_v8_en.jpg" src="./media/detectivedojo_teaser_v8_en.mp4"></video>
+</div>
+<div class="theater-chapters" id="trailerChapters" aria-label="Teaser chapters"></div>
+</div>
+</dialog>
+
+<dialog id="casePreviewModal" class="theater case-modal" aria-labelledby="cpTitle">
+<div class="theater-shell">
+<div class="theater-top">
+<div class="theater-meta"><span class="theater-dot"></span><strong id="cpTitle">Case Preview</strong><span class="theater-sub" id="cpMeta">#01 / 78</span></div>
+<div class="theater-acts">
+<button type="button" class="theater-link" id="cpPrev" aria-label="Previous case">←</button>
+<button type="button" class="theater-link" id="cpNext" aria-label="Next case">→</button>
+<button type="button" class="theater-close" id="cpClose" aria-label="Close case preview"><svg class="ico"><use href="#close"/></svg></button>
+</div>
+</div>
+<div class="theater-stage cp-stage">
+<video id="cpVideo" preload="metadata" playsinline controls hidden></video>
+<img id="cpImg" class="cp-img" alt="" hidden>
+<div id="cpAudioWrap" class="cp-audio-wrap" hidden>
+<audio id="cpAudio" controls preload="metadata"></audio>
+</div>
+</div>
+<div class="cp-body">
+<div class="cp-main">
+<div class="cp-tags" id="cpTags"></div>
+<h3 id="cpQuestion"></h3>
+<p id="cpDesc"></p>
+</div>
+<div class="cp-side">
+<div class="cp-seal" data-zh="真素材完整时长预览 · 完整题面与答案此处省略">Source preview · Full prompt &amp; answer key omitted here</div>
+<div class="cp-btns">
+<button type="button" class="theater-link" id="cpReplay" hidden><svg class="ico"><use href="#repeat"/></svg><span data-zh="重播">Replay</span></button>
+<a class="theater-link" href="./watch/" id="cpWatchFull"><span data-zh="看官方 V8 先导片">Official Teaser V8</span><svg class="ico"><use href="#go"/></svg></a>
+</div>
+</div>
+</div>
+</div>
+</dialog>
+
+<footer>
+<div class="wrap foot-grid">
+<div class="foot-top">
+<a class="logo" href="#top"><img src="mark.svg" width="35" height="35" alt="">Detective Dojo</a>
+<div class="foot-links">
+<a href="https://github.com/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>GitHub Org</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io" target="_blank" rel="noopener noreferrer"><span data-zh="网页仓库 / PR">Website Repo</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://huggingface.co/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>HF Org</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://huggingface.co/spaces/Detective-Dojo/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>HF Space</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="./submit/" id="footSubmit"><span data-zh="投稿新题">Submit a case</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="./watch/"><span data-zh="预告片 V8">Teaser V8</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="#top" class="back"><span data-zh="返回顶部">Back to top</span><svg class="ico"><use href="#down"/></svg></a>
+</div>
+</div>
+<div class="foot-cite">
+<div class="cite-bar">
+<span class="cite-label" data-zh="引用 / BIBTEX">Citation / BibTeX</span>
+<button type="button" id="copyBibtex" class="cite-copy"><svg class="ico"><use href="#copy"/></svg><span data-zh="复制 BibTeX">Copy BibTeX</span></button>
+</div>
+<pre id="bibtexText"><code>@misc{detectivedojo2026,
+  title  = {Detective Dojo: A Real-World Multimodal Reasoning Benchmark},
+  author = {Detective Dojo Team},
+  year   = {2026},
+  url    = {https://detective-dojo.github.io/}
+}</code></pre>
+</div>
+<div class="foot-bottom">
+<span data-zh="公开展示页与私有题库、参考答案及裁判记录严格分离。">Public site separated from private task data, references, and adjudication records.</span>
+<span>Map credit in teaser: Natural Earth · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></span>
+</div>
+</div>
+</footer>
+</body>
+</html>

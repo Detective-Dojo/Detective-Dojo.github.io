@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Submit a Case — Detective Dojo</title>
+<meta name="description" content="Submit an original real-world multimodal reasoning mystery to Detective Dojo. Package private evidence, ground truth, and SHA-256 receipts locally with zero public leakage.">
+<link rel="canonical" href="https://detective-dojo.github.io/submit/">
+<meta property="og:title" content="Submit a Case — Detective Dojo">
+<meta property="og:description" content="Contribute a real-world multimodal reasoning case to Detective Dojo. Accepted contributors are credited and eligible for co-authorship.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://detective-dojo.github.io/submit/">
+<meta property="og:image" content="https://detective-dojo.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://detective-dojo.github.io/share.jpg">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7f5ee">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="preload" href="../fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<style>
+.sub-hero{padding:clamp(44px,5vw,76px) 0 clamp(32px,3.6vw,52px);border-bottom:1px solid var(--hair)}
+.sub-hero h1{font:800 clamp(44px,6vw,92px)/.95 var(--display);letter-spacing:-.055em;margin:18px 0 18px -.02em}
+.sub-hero .lead{max-width:44em;font-size:clamp(16px,1.25vw,21px)}
+.sub-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:clamp(24px,2.8vw,40px)}
+.sub-pillar{background:#fffef9;border:1px solid #d8d8ce;border-radius:12px;padding:18px 20px}
+.sub-pillar span{display:block;font:400 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--signal);margin-bottom:8px}
+.sub-pillar strong{display:block;font:700 16px/1.3 var(--display);letter-spacing:-.02em;margin-bottom:6px}
+.sub-pillar p{font-size:13.5px;line-height:1.58;color:var(--low)}
+
+.sub-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,3.5vw,52px);padding:clamp(36px,4vw,64px) 0 clamp(60px,6vw,96px);align-items:start}
+.sub-form{display:flex;flex-direction:column;gap:28px}
+.sub-card{background:#fffef9;border:1px solid #d8d8ce;border-radius:14px;padding:clamp(20px,2.4vw,32px)}
+.sub-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid #e6e5dc}
+.sub-card-head h2,html[lang=zh] .sub-card-head h2{font:700 clamp(20px,1.7vw,25px)/1.22 var(--display);letter-spacing:-.025em;margin:0}
+.sub-step{font:400 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--hair);border-radius:4px;color:var(--low);white-space:nowrap;flex:none}
+[hidden]{display:none !important}
+
+.fg-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.fg:last-child{margin-bottom:0}
+.fg label{font:600 13.5px/1.3 var(--font);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fg .hint{font:400 11.5px/1.4 var(--mono);color:#6a6b63}
+.fg input[type=text],.fg input[type=email],.fg select,.fg textarea{
+  width:100%;padding:11px 13px;border:1px solid #c9c9bd;border-radius:8px;background:var(--paper);
+  font:500 14.5px/1.5 var(--font);color:var(--ink);transition:border-color .15s,background .15s
+}
+.fg textarea{resize:vertical;min-height:110px}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+
+.dropzone{
+  position:relative;border:1.5px dashed #a8a89c;border-radius:11px;padding:22px 18px;text-align:center;
+  background:#f3f1e8;transition:border-color .15s,background .15s;cursor:pointer
+}
+.dropzone:hover,.dropzone.drag{border-color:var(--signal);background:#fff8f4}
+.dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dropzone strong{display:block;font:700 14.5px/1.4 var(--display);color:var(--ink)}
+.dropzone small{display:block;margin-top:4px;font:400 12px/1.5 var(--mono);color:var(--low)}
+
+.file-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.file-row{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid #dfdfd5;border-radius:8px;background:var(--paper)}
+.file-thumb{width:40px;height:40px;border-radius:6px;object-fit:cover;background:#e4e2d7;flex:none;display:grid;place-items:center;font:600 10px var(--mono);color:#5c5d55;overflow:hidden}
+.file-thumb img{width:100%;height:100%;object-fit:cover}
+.file-info{min-width:0;flex:1}
+.file-name{font:600 13.5px/1.3 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-meta{font:400 11px/1.4 var(--mono);color:#65665e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-del{padding:5px 9px;border:1px solid #c9c9bd;border-radius:6px;font:600 11.5px var(--font);color:#8f290a;background:#fffef9}
+.file-del:hover{background:#c13813;color:#fff;border-color:#c13813}
+
+.checks{display:flex;flex-direction:column;gap:11px}
+.chk{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.55;color:#363833;cursor:pointer}
+.chk input{width:17px;height:17px;margin-top:2px;accent-color:var(--signal);flex:none}
+
+.sub-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-main{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);padding:14px 24px;border-radius:60px;font:700 15px/1.2 var(--font);transition:background .15s}
+.btn-main:hover{background:#bd370f}
+.btn-main:disabled{opacity:.5;cursor:not-allowed}
+.btn-sec{display:inline-flex;align-items:center;gap:8px;padding:13px 19px;border:1px solid var(--ink);border-radius:60px;font:700 14px/1.2 var(--font);transition:background .15s,color .15s}
+.btn-sec:hover{background:var(--ink);color:var(--paper)}
+
+.sub-status{padding:14px 16px;border-radius:10px;font:500 13.5px/1.55 var(--font);display:none}
+.sub-status.show{display:block}
+.sub-status.ok{background:#e7f3ec;border:1px solid #96c7ab;color:#1d4e37}
+.sub-status.err{background:#fcebe6;border:1px solid #e4a693;color:#8e280a}
+.sub-status code{font:500 12px var(--mono);word-break:break-all}
+
+.sub-aside{position:sticky;top:24px;display:flex;flex-direction:column;gap:18px}
+.aside-box{background:#191b19;color:var(--paper);border-radius:14px;padding:22px 24px}
+.aside-box h3{font:700 18px/1.25 var(--display);letter-spacing:-.02em;margin:0 0 12px}
+.aside-box ul{padding-left:18px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;line-height:1.58;color:#d2d1c8}
+.aside-box.light{background:#eae6d9;color:var(--ink)}
+.aside-box.light p{font-size:13.5px;line-height:1.6;color:#44453f}
+.manifest-pre{margin-top:12px;background:#131513;color:#d5d4cb;border:1px solid #2e302b;border-radius:8px;padding:12px;font:400 11.5px/1.55 var(--mono);max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.aside-pill{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:600 12.5px var(--font);padding:8px 14px;border-radius:40px;border:1px solid #484a44;color:var(--paper)}
+.aside-pill:hover{background:var(--paper);color:var(--ink)}
+
+@media(max-width:960px){.sub-layout{grid-template-columns:1fr}.sub-aside{position:static}.sub-pillars{grid-template-columns:1fr}}
+@media(max-width:640px){.fg-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+<svg viewBox="0 0 0 0" width="0" height="0" aria-hidden="true" class="defs"><defs>
+<symbol viewBox="0 0 24 24" id="go"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+<symbol viewBox="0 0 24 24" id="down"><path d="M12 2v19m-8-8 8 8 8-8" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path d="m6 3 15 9-15 9z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header class="wrap mast">
+<a class="logo" href="../"><img src="../mark.svg" width="36" height="36" alt="">Detective Dojo</a>
+<nav aria-label="Main" id="nav">
+<a href="../#practice" data-zh="体验题">Try a case</a>
+<a href="../#cases" data-zh="题型">Cases</a>
+<a href="../#protocol" data-zh="评测方法">Method</a>
+<a href="../#leaderboard" data-zh="排行榜">Leaderboard</a>
+<a href="./" aria-current="page" data-zh="投稿新题">Submit a case</a>
+</nav>
+<div class="actions">
+<button id="lang" aria-label="切换到中文">中文</button>
+<a href="../watch/" id="watchLink" class="trailer"><svg class="ico"><use href="#play"/></svg><span data-zh="看预告">Trailer</span><svg class="ico"><use href="#go"/></svg></a>
+<button class="hamburger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+</div>
+</header>
+
+<main id="main" class="wrap">
+<section class="sub-hero">
+<div class="tagline"><span></span><b data-zh="开放征题 · 类似 HLE / Vision Last Exam 机制">Open Call for Cases · Frontier Multimodal Mysteries</b></div>
+<h1 data-zh="向 Detective Dojo 投稿新题">Submit a Case<span class="end">.</span></h1>
+<p class="lead" data-zh="手头有一道连前沿 AI 都束手无策、却能严格客观验证的真实世界多模态推理谜题吗？在这里直接在浏览器本地打包标准投稿包（含线索文件、私有参考答案与 SHA-256 校验清单），杜绝公开污染。">Have an original, real-world multimodal mystery that stumps frontier AI yet admits objective verification? Build a standardized, contamination-safe submission bundle right in your browser with SHA-256 integrity receipts.</p>
+<div class="sub-pillars">
+<div class="sub-pillar"><span data-zh="01 / 难度门槛">01 / Frontier Difficulty</span><strong data-zh="难倒前沿模型，但不靠偏门死记">Stumps frontier models, not trivia</strong><p data-zh="侧重视觉、音频、时序、3D 与物理线索的多步推理与复原，而非搜索引擎直接能查到的冷知识。">Requires genuine multimodal observation, reconstruction, or physical reasoning — not memorization or reverse-image lookup.</p></div>
+<div class="sub-pillar"><span data-zh="02 / 严格防污染">02 / Anti-Contamination</span><strong data-zh="本地打包，绝不公开贴题面与答案">Packaged locally, never posted publicly</strong><p data-zh="所有文件与参考答案在你的浏览器内计算 SHA-256 并封装成标准 .zip，绝不经公开 GitHub Issue 泄露。">All clue files and private ground truth are hashed and archived client-side into a clean .zip bundle — never leaked to public issues.</p></div>
+<div class="sub-pillar"><span data-zh="03 / 署名与共创">03 / Contributor Credit</span><strong data-zh="入选题目署名，并有机会联合署名">Credited on release &amp; co-authorship path</strong><p data-zh="通过前沿模型筛查与独立裁判审核的优质原创题，将按意愿记录出题人署名并邀请参与论文/基准共创。">Accepted original cases passing frontier screening and independent review receive contributor attribution and co-authorship eligibility.</p></div>
+</div>
+</section>
+
+<div class="sub-layout">
+<form id="caseForm" class="sub-form" novalidate>
+
+<div class="sub-card">
+<div class="sub-card-head">
+<h2 data-zh="基础信息与评测口径">Case Metadata &amp; Policy</h2>
+<span class="sub-step">STEP 01 / 04</span>
+</div>
+<div class="fg">
+<label for="caseTitle"><span data-zh="题目标题 *">Case Title *</span><span class="hint" data-zh="简短描述谜题核心">Short descriptive slug</span></label>
+<input id="caseTitle" type="text" required placeholder="e.g. Silent guitar melody from fretting hand only">
+</div>
+<div class="fg-grid">
+<div class="fg">
+<label for="caseTrack"><span data-zh="所属题型 *">Reasoning Track *</span></label>
+<select id="caseTrack" required>
+<option value="transcription" data-zh="文字与转写 (Language &amp; transcription)">Language &amp; transcription</option>
+<option value="sequences" data-zh="动作与时序 (Sequences &amp; events)">Sequences &amp; events</option>
+<option value="spatial" data-zh="空间推理 (Spatial inference)">Spatial inference</option>
+<option value="reconstruction" data-zh="视觉复原 (Reconstruction)">Reconstruction</option>
+<option value="measurement" data-zh="物理测量 (Measurement)">Measurement</option>
+<option value="identification" data-zh="目标识别 (Identification)">Identification</option>
+</select>
+</div>
+<div class="fg">
+<label for="caseNetwork"><span data-zh="联网策略 *">Network Policy *</span></label>
+<select id="caseNetwork" required>
+<option value="offline" data-zh="离线自洽 (Offline · 断网可解)">Offline (self-contained)</option>
+<option value="independent-web" data-zh="允许独立检索 (Web-enabled)">Web-enabled (independent research)</option>
+<option value="independent-web-audited" data-zh="公开源审查联网 (Web + source audit)">Web-enabled + source audit</option>
+</select>
+</div>
+</div>
+<div class="fg-grid">
+<div class="fg">
+<label for="caseOutput"><span data-zh="要求交付物 *">Expected Deliverable *</span></label>
+<select id="caseOutput" required>
+<option value="text" data-zh="纯文本 / 精确数值">Exact text or numeric value</option>
+<option value="text-and-image" data-zh="文本 + 1 张必交复原图">Text + 1 required image</option>
+<option value="one-image" data-zh="必交 1 张复原图">1 required reconstructed image</option>
+<option value="multi-image" data-zh="必交多张复原图 (≤6)">Multiple reconstructed images (≤6)</option>
+</select>
+</div>
+<div class="fg">
+<label for="caseLang"><span data-zh="期望作答语言">Expected Answer Script</span></label>
+<input id="caseLang" type="text" placeholder="e.g. English / Simplified Chinese / Numeric">
+</div>
+</div>
+</div>
+
+<div class="sub-card">
+<div class="sub-card-head">
+<h2 data-zh="线索文件与题面（Solver 可见）">Clue Media &amp; Prompt (Solver-Visible)</h2>
+<span class="sub-step">STEP 02 / 04</span>
+</div>
+<div class="fg">
+<label><span data-zh="上传线索素材（图片 / 视频 / 音频 / 3D 点云等）*">Attach Clue Evidence Files *</span><span class="hint" data-zh="本地计算 SHA-256，不上传公网">Hashed locally via WebCrypto SHA-256</span></label>
+<div class="dropzone" id="inputDrop">
+<input id="inputFiles" type="file" multiple accept="image/*,video/*,audio/*,.ply,.obj,.stl,.pcd,.csv,.json,.txt,.pdf,.zip">
+<strong data-zh="拖拽或点击选择线索文件">Drop clue files here or click to browse</strong>
+<small data-zh="支持 PNG/JPG/TIFF/MP4/WAV/FLAC/PLY/OBJ 等 · 建议单文件 ≤ 50 MB">Supports PNG, JPG, TIFF, MP4, WAV, FLAC, PLY, OBJ, CSV · recommended ≤ 50 MB/file</small>
+</div>
+<div class="file-list" id="inputList"></div>
+</div>
+<div class="fg">
+<label for="casePrompt"><span data-zh="完整题面 Prompt *">Task Prompt *</span><span class="hint" data-zh="明确说明输入文件名、问题与输出格式">Specify exact filenames &amp; output format</span></label>
+<textarea id="casePrompt" required rows="5" placeholder="Describe the question clearly as seen by the solver inside /workspace/input_media/. Specify exact answer format, units, or required output image path (/workspace/output/...)."></textarea>
+</div>
+</div>
+
+<div class="sub-card">
+<div class="sub-card-head">
+<h2 data-zh="私有标准答案与核验细则（仅裁判可见）">Private Ground Truth &amp; Rubric (Judge-Only)</h2>
+<span class="sub-step">STEP 03 / 04</span>
+</div>
+<div class="fg">
+<label for="caseGT"><span data-zh="标准答案 (Ground Truth) *">Ground Truth Answer *</span><span class="hint" data-zh="绝不暴露给解题容器">Isolated in Judge-Only Vault</span></label>
+<textarea id="caseGT" required rows="3" placeholder="Exact ground-truth answer, numeric value, coordinates, or canonical description."></textarea>
+</div>
+<div class="fg">
+<label for="caseRubric"><span data-zh="判分细则与容差 (Verify Criteria) *">Verification Criteria &amp; Tolerance *</span><span class="hint" data-zh="客观通过标准">Objective PASS/FAIL rule</span></label>
+<textarea id="caseRubric" required rows="4" placeholder="Define unambiguous PASS vs. FAIL criteria (e.g. exact string match, ±0.5% numeric tolerance, required spatial layout or key landmarks in reconstructed image)."></textarea>
+</div>
+<div class="fg">
+<label><span data-zh="私有参考图 / 核验证据（可选，仅裁判可见）">Private Reference Media (Optional, Judge-Only)</span><span class="hint" data-zh="最多 4 张参考图">Up to 4 reference images</span></label>
+<div class="dropzone" id="gtDrop">
+<input id="gtFiles" type="file" multiple accept="image/*,video/*,.pdf,.txt,.json">
+<strong data-zh="拖拽或点击添加私有参考图（如原图/真值图）">Drop private reference images here (optional)</strong>
+<small data-zh="用于 Stage 2 独立裁判与 SSIM/NCC 图像对比，绝不给模型看">Used exclusively by the Stage 2 Verifier &amp; image similarity metrics — never visible to solvers</small>
+</div>
+<div class="file-list" id="gtList"></div>
+</div>
+<div class="fg">
+<label for="caseFailure"><span data-zh="前沿模型翻车记录 / 自测备注（可选）">Frontier Model Failure Notes (Optional)</span></label>
+<textarea id="caseFailure" rows="3" placeholder="Which frontier models (e.g., GPT, Gemini, Claude, DeepSeek) did you test, and how did they fail?"></textarea>
+</div>
+</div>
+
+<div class="sub-card">
+<div class="sub-card-head">
+<h2 data-zh="出题人署名与原创声明">Contributor Attribution &amp; Attestation</h2>
+<span class="sub-step">STEP 04 / 04</span>
+</div>
+<div class="fg-grid">
+<div class="fg">
+<label for="authorName"><span data-zh="姓名 / 昵称 *">Name or Handle *</span></label>
+<input id="authorName" type="text" required placeholder="e.g. Jane Doe / @handle">
+</div>
+<div class="fg">
+<label for="authorOrg"><span data-zh="机构 / 单位（可选）">Affiliation (Optional)</span></label>
+<input id="authorOrg" type="text" placeholder="e.g. University / Independent Researcher">
+</div>
+</div>
+<div class="fg-grid">
+<div class="fg">
+<label for="authorEmail"><span data-zh="联系邮箱 *">Contact Email *</span></label>
+<input id="authorEmail" type="email" required placeholder="name@example.com">
+</div>
+<div class="fg">
+<label for="authorCredit"><span data-zh="署名意愿">Attribution Preference</span></label>
+<select id="authorCredit">
+<option value="coauthor-and-credit" data-zh="愿意署名并参与论文/基准共创">Credit my name &amp; consider for co-authorship</option>
+<option value="credit-only" data-zh="仅公开鸣谢署名">Public acknowledgment only</option>
+<option value="anonymous" data-zh="匿名贡献">Keep anonymous</option>
+</select>
+</div>
+</div>
+<div class="checks">
+<label class="chk"><input type="checkbox" id="chkOriginal" required><span data-zh="我确认本题线索素材为本人原创采集或已获合法授权，且此前未在公开网页/题库发布过标准答案。">I confirm the clue media is original or rights-cleared, and neither the case nor its answer key has been published online.</span></label>
+<label class="chk"><input type="checkbox" id="chkVerifiable" required><span data-zh="我确认本题具备客观、无歧义的核验标准，可在隔离环境中独立复现判定。">I confirm this case has objective, unambiguous verification criteria that can be independently judged.</span></label>
+<label class="chk"><input type="checkbox" id="chkPrivate" required><span data-zh="我同意在评审与基准生命周期内保持题面和标准答案私密，不向公开 Issue 或大模型对话泄露。">I agree to keep the prompt and ground truth private during review to prevent benchmark contamination.</span></label>
+</div>
+</div>
+
+<div id="subStatus" class="sub-status" role="status" aria-live="polite"></div>
+
+<div class="sub-actions">
+<button type="submit" id="buildZipBtn" class="btn-main"><span data-zh="1. 生成私有投稿包 (.zip)">1. Generate Private Bundle (.zip)</span></button>
+<button type="button" id="prProposalBtn" class="btn-sec"><span data-zh="2. 生成脱敏 PR 提案并去 GitHub 提 PR">2. Open GitHub PR Proposal</span></button>
+<button type="button" id="copyManifestBtn" class="btn-sec"><span data-zh="复制 JSON 清单">Copy JSON Manifest</span></button>
+<button type="button" id="directSendBtn" class="btn-sec" hidden><span data-zh="直传私有评审通道">Send to Private Intake</span></button>
+</div>
+</form>
+
+<aside class="sub-aside">
+<div class="aside-box">
+<h3 data-zh="像 Vision Last Exam 一样通过 PR 共创">Two-Step GitHub PR Workflow</h3>
+<ul>
+<li data-zh="步骤 1（本地防污染）：先点击「生成私有投稿包 (.zip)」，完整题面、原始素材和标准答案只留在你本地，得到唯一的 SHA-256 指纹。"><strong>Step 1 (Private local .zip):</strong> Package clue files, full prompt, and ground truth locally in your browser to obtain a cryptographic SHA-256 commitment.</li>
+<li data-zh="步骤 2（公开 GitHub PR）：点击「生成脱敏 PR 提案」，把不含答案和原始素材的脱敏 JSON 提交 PR 到 contributions/，方便公开评审与署名记录！"><strong>Step 2 (Public GitHub PR):</strong> Open a PR to <code>contributions/</code> with ONLY the redacted metadata + <code>bundle_sha256</code> — zero contamination, full contributor history!</li>
+<li data-zh="步骤 3（私密核验与联署）：维护者审核通过后私密接收你的 .zip 包并校验 SHA-256，入选原创题署名并具备论文共创资格。"><strong>Step 3 (Private transfer &amp; credit):</strong> Maintainers verify your sealed bundle privately, screen frontier models, and credit accepted contributors.</li>
+</ul>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/pulls" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0"><span>GitHub PRs ↗</span></a>
+<a href="https://github.com/Detective-Dojo/Detective-Dojo.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0"><span data-zh="贡献指南 ↗">CONTRIBUTING.md ↗</span></a>
+<a href="https://huggingface.co/Detective-Dojo" target="_blank" rel="noopener noreferrer" class="aside-pill" style="margin-top:0"><span>Hugging Face ↗</span></a>
+</div>
+</div>
+
+<div class="aside-box light">
+<h3 data-zh="本地封装如何交付？">How private delivery works</h3>
+<p data-zh="点击「生成私有投稿包」后，浏览器会在本地生成标准的 dd-case-submission-v1 压缩包（含 submission.json、inputs/、private_gt/ 与 SHA-256 回执）。请勿贴到公开 Issue；请通过项目维护者的私密渠道发送该 .zip 包与 SHA-256 指纹。">Clicking “Generate Private Case Bundle” builds a standardized <code>dd-case-submission-v1</code> archive locally (<code>submission.json</code>, <code>inputs/</code>, <code>private_gt/</code>, and SHA-256 receipt). Never upload cases to public issues; send the <code>.zip</code> and receipt via the maintainers' private channel.</p>
+<div id="deliveryHint" style="margin-top:10px;font:400 12px/1.55 var(--mono);color:#5c5d55"></div>
+</div>
+
+<div class="aside-box">
+<h3 data-zh="实时清单预览 (submission.json)">Live Manifest Preview</h3>
+<pre id="manifestPreview" class="manifest-pre">{}</pre>
+<a href="../" class="aside-pill" id="backHomeBtn"><span data-zh="← 返回 Detective Dojo 主页">← Back to Detective Dojo</span></a>
+</div>
+</aside>
+</div>
+</main>
+
+<footer>
+<div class="wrap foot-grid">
+<div class="foot-top">
+<a class="logo" href="../"><img src="../mark.svg" width="35" height="35" alt="">Detective Dojo</a>
+<div class="foot-links">
+<a href="../"><span data-zh="主页">Homepage</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="../watch/"><span data-zh="预告片 V8">Teaser V8</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://github.com/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg class="ico"><use href="#go"/></svg></a>
+<a href="https://huggingface.co/spaces/Detective-Dojo/Detective-Dojo" target="_blank" rel="noopener noreferrer"><span>Hugging Face</span><svg class="ico"><use href="#go"/></svg></a>
+</div>
+</div>
+<div class="foot-bottom">
+<span data-zh="投稿打包全程在浏览器本地完成，不会向第三方泄露您的原始素材或答案。">Case packaging runs 100% locally in your browser. Nothing is uploaded without an explicit private intake endpoint.</span>
+<span>Schema: dd-case-submission-v1</span>
+</div>
+</div>
+</footer>
+<script src="submit.js" defer></script>
+</body>
+</html>

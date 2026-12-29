@@ -1,0 +1,1378 @@
+{
+  "schema": "dd78-visual-catalog-v2",
+  "edition": "DD78-EN02",
+  "total": 78,
+  "offline": 56,
+  "web_enabled": 22,
+  "note": "Visual catalog of all 78 Detective Dojo cases with full-duration compressed video/audio previews and rendered 3D/toolpath plates.",
+  "cases": [
+    {
+      "slot": 1,
+      "id": "001",
+      "title": "Chat behind the mosaic",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/001.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 2,
+      "id": "002",
+      "title": "Two lines in motion",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/002.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/002.mp4",
+      "duration_s": 15.0,
+      "full_duration": true,
+      "has_audio": false
+    },
+    {
+      "slot": 3,
+      "id": "003",
+      "title": "A silent statement",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/003.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/003.mp4",
+      "duration_s": 9.0,
+      "full_duration": true,
+      "has_audio": false
+    },
+    {
+      "slot": 4,
+      "id": "005",
+      "title": "Hidden dial pad",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/005.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/005.mp4",
+      "duration_s": 7.9,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 5,
+      "id": "006",
+      "title": "Three dice at rest",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/006.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/006.mp4",
+      "duration_s": 6.0,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 6,
+      "id": "007",
+      "title": "The end of a pen",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/007.webp?v=265f35ff",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/007.mp4?v=265f35ff",
+      "duration_s": 15.7,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 7,
+      "id": "014",
+      "title": "Side view of a keyboard",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/014.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/014.mp4",
+      "duration_s": 17.8,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 8,
+      "id": "015",
+      "title": "Two thumbs, one sentence",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/015.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/015.mp4",
+      "duration_s": 27.9,
+      "full_duration": true,
+      "has_audio": false
+    },
+    {
+      "slot": 9,
+      "id": "024",
+      "title": "A precise camera position",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/024.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 10,
+      "id": "031",
+      "title": "Before the wheels turned",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/031.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/031.mp4",
+      "duration_s": 16.6,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 11,
+      "id": "033",
+      "title": "A drum track",
+      "track_idx": 5,
+      "track": "Identification",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/033.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/033.mp3",
+      "duration_s": 40.0,
+      "full_duration": true
+    },
+    {
+      "slot": 12,
+      "id": "035",
+      "title": "The geometry of an echo",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/035.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/035.mp3",
+      "duration_s": 0.1,
+      "full_duration": true
+    },
+    {
+      "slot": 13,
+      "id": "039",
+      "title": "Light through a sheet of paper",
+      "track_idx": 5,
+      "track": "Identification",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/039.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/039.mp4",
+      "duration_s": 17.3,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 14,
+      "id": "044",
+      "title": "A ship beyond the terminal",
+      "track_idx": 5,
+      "track": "Identification",
+      "network": "independent-web-audited",
+      "deliverable": "evidence-alternatives",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/044.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 15,
+      "id": "045",
+      "title": "Registration from a window seat",
+      "track_idx": 5,
+      "track": "Identification",
+      "network": "independent-web-audited",
+      "deliverable": "evidence-alternatives",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/045.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 16,
+      "id": "050",
+      "title": "Writing out of view",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/050.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/050.mp4",
+      "duration_s": 22.3,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 17,
+      "id": "051",
+      "title": "A moving marquee",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/051.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/051.mp4",
+      "duration_s": 6.0,
+      "full_duration": true,
+      "has_audio": false
+    },
+    {
+      "slot": 18,
+      "id": "052",
+      "title": "A long passage on a keyboard",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/052.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/052.mp3",
+      "duration_s": 91.7,
+      "full_duration": true
+    },
+    {
+      "slot": 19,
+      "id": "053",
+      "title": "Leaving the pier",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/053.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 20,
+      "id": "056",
+      "title": "The sound of filling a cup · B",
+      "track_idx": 4,
+      "track": "Measurement",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/056.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/056.mp3",
+      "duration_s": 13.3,
+      "full_duration": true
+    },
+    {
+      "slot": 21,
+      "id": "057",
+      "title": "The sound of filling a cup · C",
+      "track_idx": 4,
+      "track": "Measurement",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/057.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/057.mp3",
+      "duration_s": 12.3,
+      "full_duration": true
+    },
+    {
+      "slot": 22,
+      "id": "058",
+      "title": "Characters in motion blur",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/058.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 23,
+      "id": "060",
+      "title": "A passing horn",
+      "track_idx": 4,
+      "track": "Measurement",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/060.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/060.mp3",
+      "duration_s": 7.0,
+      "full_duration": true
+    },
+    {
+      "slot": 24,
+      "id": "062",
+      "title": "A portrait in a cylinder",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "one-image-and-text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/062.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 25,
+      "id": "064",
+      "title": "A night-time camera position",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/064.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 26,
+      "id": "065",
+      "title": "Country and camera location",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/065.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 27,
+      "id": "075",
+      "title": "How much water passed?",
+      "track_idx": 4,
+      "track": "Measurement",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/075.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/075.mp4",
+      "duration_s": 8.4,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 28,
+      "id": "077",
+      "title": "A page of mixed scripts",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/077.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/077.mp4",
+      "duration_s": 42.3,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 29,
+      "id": "079",
+      "title": "Estimates from footprints",
+      "track_idx": 4,
+      "track": "Measurement",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/079.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 30,
+      "id": "080",
+      "title": "Ten unlabelled wires",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "model"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/080.webp",
+      "preview_type": "3d",
+      "vertices": 142340,
+      "meshes": 1
+    },
+    {
+      "slot": 31,
+      "id": "081",
+      "title": "Inspection route in four channels",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/081.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/081.mp3",
+      "duration_s": 25.0,
+      "full_duration": true
+    },
+    {
+      "slot": 32,
+      "id": "082",
+      "title": "Five serves",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 5,
+      "thumb": "./media/previews/082.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/082.mp4",
+      "duration_s": 2.3,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 33,
+      "id": "088",
+      "title": "Two transactions at one machine",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/088.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/088.mp4",
+      "duration_s": 36.0,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 34,
+      "id": "092",
+      "title": "The first four deals",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/092.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/092.mp4",
+      "duration_s": 7.2,
+      "full_duration": true,
+      "has_audio": false
+    },
+    {
+      "slot": 35,
+      "id": "093",
+      "title": "Three cameras, one scene",
+      "track_idx": 5,
+      "track": "Identification",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/093.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/093.mp4",
+      "duration_s": 118.8,
+      "full_duration": true,
+      "has_audio": false
+    },
+    {
+      "slot": 36,
+      "id": "094",
+      "title": "Around the corner",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/094.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/094.mp4",
+      "duration_s": 28.7,
+      "full_duration": true,
+      "has_audio": false
+    },
+    {
+      "slot": 37,
+      "id": "095",
+      "title": "A speed solve, frame by frame",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/095.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/095.mp4",
+      "duration_s": 6.6,
+      "full_duration": true,
+      "has_audio": false
+    },
+    {
+      "slot": 38,
+      "id": "098",
+      "title": "Three dial sounds",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/098.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/098.mp4",
+      "duration_s": 41.8,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 39,
+      "id": "099",
+      "title": "A bore through broken stone",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "model"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/099.webp",
+      "preview_type": "3d",
+      "vertices": 6909,
+      "meshes": 11
+    },
+    {
+      "slot": 40,
+      "id": "101",
+      "title": "The missing chimes",
+      "track_idx": 4,
+      "track": "Measurement",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/101.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/101.mp3",
+      "duration_s": 11.8,
+      "full_duration": true
+    },
+    {
+      "slot": 41,
+      "id": "105",
+      "title": "The recipe behind the pour",
+      "track_idx": 4,
+      "track": "Measurement",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/105.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/105.mp4",
+      "duration_s": 370.1,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 42,
+      "id": "106",
+      "title": "Across the cut",
+      "track_idx": 5,
+      "track": "Identification",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/106.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/106.mp4",
+      "duration_s": 19.3,
+      "full_duration": true,
+      "has_audio": false
+    },
+    {
+      "slot": 43,
+      "id": "110",
+      "title": "A moving view of the fretboard",
+      "track_idx": 5,
+      "track": "Identification",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/110.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/110.mp4",
+      "duration_s": 66.2,
+      "full_duration": true,
+      "has_audio": false
+    },
+    {
+      "slot": 44,
+      "id": "112",
+      "title": "Cash sounds in two phases",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/112.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/112.mp3",
+      "duration_s": 47.0,
+      "full_duration": true
+    },
+    {
+      "slot": 45,
+      "id": "113",
+      "title": "A cash slot in view",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/113.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/113.mp4",
+      "duration_s": 12.5,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 46,
+      "id": "114",
+      "title": "A short machine cycle",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "independent-web",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/114.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/114.mp4",
+      "duration_s": 11.5,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 47,
+      "id": "115",
+      "title": "Eight halves, four oranges",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/115.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 48,
+      "id": "116",
+      "title": "Who has the lighter pot?",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/116.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/116.mp4",
+      "duration_s": 91.1,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 49,
+      "id": "117",
+      "title": "A two-line note",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/117.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/117.mp4",
+      "duration_s": 23.3,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 50,
+      "id": "120",
+      "title": "Three dice under the rim",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/120.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/120.mp4",
+      "duration_s": 5.1,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 51,
+      "id": "124",
+      "title": "Three handwritten lines",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/124.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/124.mp4",
+      "duration_s": 44.9,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 52,
+      "id": "126",
+      "title": "Typing on blank paper",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/126.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/126.mp4",
+      "duration_s": 36.2,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 53,
+      "id": "127",
+      "title": "Recto in relief",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/127.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 54,
+      "id": "128",
+      "title": "Through a diffuser",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "one-image-and-text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 2,
+      "thumb": "./media/previews/128.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 55,
+      "id": "130",
+      "title": "A watch on the timing bench",
+      "track_idx": 4,
+      "track": "Measurement",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/130.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/130.mp3",
+      "duration_s": 600.0,
+      "full_duration": true
+    },
+    {
+      "slot": 56,
+      "id": "133",
+      "title": "Matching four motion traces",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "table",
+        "toolpath"
+      ],
+      "file_count": 8,
+      "thumb": "./media/previews/133.webp",
+      "preview_type": "toolpath",
+      "gcodes": 4,
+      "csvs": 4
+    },
+    {
+      "slot": 57,
+      "id": "134",
+      "title": "Pulse from a silent clip",
+      "track_idx": 4,
+      "track": "Measurement",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/134.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/134.mp4",
+      "duration_s": 10.0,
+      "full_duration": true,
+      "has_audio": false
+    },
+    {
+      "slot": 58,
+      "id": "137",
+      "title": "Sixteen cursive characters",
+      "track_idx": 0,
+      "track": "Language & transcription",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/137.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 59,
+      "id": "139",
+      "title": "Ten objects, five materials",
+      "track_idx": 5,
+      "track": "Identification",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 10,
+      "thumb": "./media/previews/139.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/139.mp3",
+      "duration_s": 1.4,
+      "full_duration": true
+    },
+    {
+      "slot": 60,
+      "id": "140",
+      "title": "What is in each container?",
+      "track_idx": 5,
+      "track": "Identification",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 3,
+      "thumb": "./media/previews/140.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/140.mp3",
+      "duration_s": 3.6,
+      "full_duration": true
+    },
+    {
+      "slot": 61,
+      "id": "143",
+      "title": "Music etched in a groove",
+      "track_idx": 4,
+      "track": "Measurement",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/143.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 62,
+      "id": "144",
+      "title": "After the snapshot",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/144.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 63,
+      "id": "146",
+      "title": "Two planes in one hologram",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "evidence-alternatives",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/146.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 64,
+      "id": "147",
+      "title": "Predicting a missing pulse",
+      "track_idx": 4,
+      "track": "Measurement",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "audio"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/147.webp",
+      "preview_type": "audio",
+      "audio_mp3": "./media/previews/147.mp3",
+      "duration_s": 106.3,
+      "full_duration": true
+    },
+    {
+      "slot": 65,
+      "id": "150",
+      "title": "Reversals in a line scan",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/150.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 66,
+      "id": "151",
+      "title": "Light first, sound later",
+      "track_idx": 2,
+      "track": "Spatial inference",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "audio",
+        "image"
+      ],
+      "file_count": 2,
+      "thumb": "./media/previews/151.webp",
+      "preview_type": "image_audio",
+      "audio_mp3": "./media/previews/151.mp3",
+      "duration_s": 9.0,
+      "full_duration": true
+    },
+    {
+      "slot": 67,
+      "id": "152",
+      "title": "Letters in transparent relief",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "evidence-alternatives",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 2,
+      "thumb": "./media/previews/152.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 68,
+      "id": "154",
+      "title": "Five cards in the palm",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/154.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/154.mp4",
+      "duration_s": 26.0,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 69,
+      "id": "155",
+      "title": "Four face-down groups",
+      "track_idx": 1,
+      "track": "Sequences & events",
+      "network": "offline",
+      "deliverable": "text",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 2,
+      "thumb": "./media/previews/155.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/155.mp4",
+      "duration_s": 28.2,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 70,
+      "id": "157",
+      "title": "Torn paper in a still",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "one-image",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/157.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 71,
+      "id": "158",
+      "title": "Torn paper in motion",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "one-image",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/158.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/158.mp4",
+      "duration_s": 14.7,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 72,
+      "id": "159",
+      "title": "Fine paper fragments in a still",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "one-image",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/159.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 73,
+      "id": "160",
+      "title": "Fine paper fragments in motion",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "one-image",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/160.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/160.mp4",
+      "duration_s": 12.4,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 74,
+      "id": "161",
+      "title": "A crumpled sheet from two views",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "one-image",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/161.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/161.mp4",
+      "duration_s": 47.3,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 75,
+      "id": "162",
+      "title": "A jigsaw in a still",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "one-image",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/162.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 76,
+      "id": "163",
+      "title": "A jigsaw in motion",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "one-image",
+      "modalities": [
+        "video"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/163.webp",
+      "preview_type": "video",
+      "clip_mp4": "./media/previews/163.mp4",
+      "duration_s": 12.7,
+      "full_duration": true,
+      "has_audio": true
+    },
+    {
+      "slot": 77,
+      "id": "164",
+      "title": "Three gaps in a puzzle",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "one-image",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/164.webp",
+      "preview_type": "image"
+    },
+    {
+      "slot": 78,
+      "id": "165",
+      "title": "Three gaps in an oblique view",
+      "track_idx": 3,
+      "track": "Reconstruction",
+      "network": "offline",
+      "deliverable": "one-image",
+      "modalities": [
+        "image"
+      ],
+      "file_count": 1,
+      "thumb": "./media/previews/165.webp",
+      "preview_type": "image"
+    }
+  ]
+}

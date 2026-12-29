@@ -1,0 +1,20 @@
+{
+  "published": false,
+  "edition": "DD78-EN02",
+  "denominator": 78,
+  "splits": {
+    "offline": 56,
+    "web_enabled": 22
+  },
+  "tracks": [
+    { "id": "transcription", "name_en": "Language & transcription", "name_zh": "文字与转写", "count": 16 },
+    { "id": "sequences", "name_en": "Sequences & events", "name_zh": "动作与时序", "count": 16 },
+    { "id": "spatial", "name_en": "Spatial inference", "name_zh": "空间推理", "count": 13 },
+    { "id": "reconstruction", "name_en": "Reconstruction", "name_zh": "视觉复原", "count": 13 },
+    { "id": "measurement", "name_en": "Measurement", "name_zh": "物理测量", "count": 11 },
+    { "id": "identification", "name_en": "Identification", "name_zh": "目标识别", "count": 9 }
+  ],
+  "updated_at": null,
+  "note": "Leaderboard stays in Coming soon mode until independent two-stage verification is signed off.",
+  "entries": []
+}
