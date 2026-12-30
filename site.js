@@ -674,7 +674,7 @@ function loadCaseIntoModal(idx, autoplay = true, preserveFileIdx = false) {
     '<span>' + escHtml(delivLabel(r.deliverable)) + '</span>';
   $('#cpQuestion').textContent = caseQuestion(r) || tx(`Case ${r.id} — ${r.title}`, `题号 ${r.id} — ${r.title}`);
   const descMap = {
-    updating: tx('Preview media for Case #007 is temporarily paused while the privacy-redacted video replaces the original clip. No unmasked frames are hosted on this site.', '题号 #007 的公开预览已因隐私打码替换暂时下线，待官方脱敏版视频同步后恢复；本站不保留未打码画面。'),
+    updating: tx('Preview media for this case is temporarily paused while the privacy-redacted clip replaces the original.', '本题公开预览已因隐私打码替换暂时下线，待脱敏版媒体同步后恢复；本站不保留未打码画面。'),
     video: tx(`Full-duration compressed video preview (${fmtDur(r.duration_s)})${r.items?.length > 1 ? ` · switch across all ${r.items.length} clips above` : ''}. Verbatim prompt and answer key omitted here.`, `保留完整时长的压缩视频预览（${fmtDur(r.duration_s)}）${r.items?.length > 1 ? ` · 可在上方切换查看全部 ${r.items.length} 段视频` : ''}；完整题面与答案此处省略。`),
     audio: tx(`Real spectrogram & waveform render with full-duration audio playback (${fmtDur(r.duration_s)})${r.items?.length > 1 ? ` · switch across all ${r.items.length} audio files above` : ''}.`, `由真实音频渲染的声谱图与波形，附完整时长试听（${fmtDur(r.duration_s)}）${r.items?.length > 1 ? ` · 可在上方切换全部 ${r.items.length} 段音频` : ''}。`),
     image_audio: tx(`Real visual evidence paired with full-duration audio playback (${fmtDur(r.duration_s)}). Toggle between the exposure plate and spectrogram above.`, `真实图像线索配完整时长音频试听（${fmtDur(r.duration_s)}），可在上方切换长曝光图与声谱图。`),

@@ -469,7 +469,7 @@ $('#caseForm').addEventListener('submit', e => {
   const lockObj = {
     schema: 'dd-inputs-lock-v1',
     task_id: m.task_id,
-    hf_repo: 'Detective-Dojo/DD78-media',
+    hf_repo: 'Detective-Dojo/community-media',
     hf_revision: 'main',
     status: 'local-draft',
     files: state.inputs.map(f => ({

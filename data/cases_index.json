@@ -1,5 +1,5 @@
 {
-  "schema": "dd78-visual-catalog-v3",
+  "schema": "dd78-visual-catalog-v4",
   "edition": "DD78-EN02",
   "total": 78,
   "offline": 56,
@@ -8,7 +8,7 @@
   "cases": [
     {
       "slot": 1,
-      "id": "001",
+      "id": "01",
       "title": "Chat behind the mosaic",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -18,7 +18,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/001.webp",
+      "thumb": "./media/previews/case_01.webp",
       "preview_type": "image",
       "title_zh": "马赛克后的聊天记录",
       "question_en": "Recover the Chinese chat messages obscured behind the mosaic blocks.",
@@ -27,7 +27,7 @@
     },
     {
       "slot": 2,
-      "id": "002",
+      "id": "02",
       "title": "Two lines in motion",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -37,9 +37,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/002.webp",
+      "thumb": "./media/previews/case_02.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/002.mp4",
+      "clip_mp4": "./media/previews/case_02.mp4",
       "duration_s": 15.0,
       "full_duration": true,
       "has_audio": false,
@@ -50,7 +50,7 @@
     },
     {
       "slot": 3,
-      "id": "003",
+      "id": "03",
       "title": "A silent statement",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -60,9 +60,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/003.webp",
+      "thumb": "./media/previews/case_03.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/003.mp4",
+      "clip_mp4": "./media/previews/case_03.mp4",
       "duration_s": 9.0,
       "full_duration": true,
       "has_audio": false,
@@ -73,7 +73,7 @@
     },
     {
       "slot": 4,
-      "id": "005",
+      "id": "04",
       "title": "Hidden dial pad",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -83,9 +83,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/005.webp",
+      "thumb": "./media/previews/case_04.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/005.mp4",
+      "clip_mp4": "./media/previews/case_04.mp4",
       "duration_s": 7.9,
       "full_duration": true,
       "has_audio": true,
@@ -96,7 +96,7 @@
     },
     {
       "slot": 5,
-      "id": "006",
+      "id": "05",
       "title": "Three dice at rest",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -106,9 +106,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/006.webp",
+      "thumb": "./media/previews/case_05.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/006.mp4",
+      "clip_mp4": "./media/previews/case_05.mp4",
       "duration_s": 6.0,
       "full_duration": true,
       "has_audio": true,
@@ -119,7 +119,7 @@
     },
     {
       "slot": 6,
-      "id": "007",
+      "id": "06",
       "title": "The end of a pen",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -129,7 +129,7 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/007.webp?v=265f35ff",
+      "thumb": "./media/previews/case_06.webp",
       "preview_type": "video",
       "duration_s": 15.7,
       "full_duration": true,
@@ -138,11 +138,11 @@
       "question_en": "Recover the written English sentence from the visible pen cap and writing acoustics.",
       "question_zh": "仅看露出画面外的笔尾运动并结合书写声，还原英文句子。",
       "pillar": "inversion",
-      "clip_mp4": "./media/previews/007.mp4?v=265f35ff"
+      "clip_mp4": "./media/previews/case_06.mp4"
     },
     {
       "slot": 7,
-      "id": "014",
+      "id": "07",
       "title": "Side view of a keyboard",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -152,9 +152,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/014.webp",
+      "thumb": "./media/previews/case_07.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/014.mp4",
+      "clip_mp4": "./media/previews/case_07.mp4",
       "duration_s": 17.8,
       "full_duration": true,
       "has_audio": true,
@@ -165,7 +165,7 @@
     },
     {
       "slot": 8,
-      "id": "015",
+      "id": "08",
       "title": "Two thumbs, one sentence",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -175,9 +175,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/015.webp",
+      "thumb": "./media/previews/case_08.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/015.mp4",
+      "clip_mp4": "./media/previews/case_08.mp4",
       "duration_s": 27.9,
       "full_duration": true,
       "has_audio": false,
@@ -188,7 +188,7 @@
     },
     {
       "slot": 9,
-      "id": "024",
+      "id": "09",
       "title": "A precise camera position",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -198,7 +198,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/024.webp",
+      "thumb": "./media/previews/case_09.webp",
       "preview_type": "image",
       "title_zh": "精确机位地理定位",
       "question_en": "Pinpoint the camera's exact latitude and longitude from visual landmarks in the photo.",
@@ -207,7 +207,7 @@
     },
     {
       "slot": 10,
-      "id": "031",
+      "id": "10",
       "title": "Before the wheels turned",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -217,9 +217,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/031.webp",
+      "thumb": "./media/previews/case_10.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/031.mp4",
+      "clip_mp4": "./media/previews/case_10.mp4",
       "duration_s": 16.6,
       "full_duration": true,
       "has_audio": true,
@@ -230,7 +230,7 @@
     },
     {
       "slot": 11,
-      "id": "033",
+      "id": "11",
       "title": "A drum track",
       "track_idx": 5,
       "track": "Identification",
@@ -240,9 +240,9 @@
         "audio"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/033.webp",
+      "thumb": "./media/previews/case_11.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/033.mp3",
+      "audio_mp3": "./media/previews/case_11.mp3",
       "duration_s": 40.0,
       "full_duration": true,
       "title_zh": "纯鼓轨听音识曲",
@@ -252,7 +252,7 @@
     },
     {
       "slot": 12,
-      "id": "035",
+      "id": "12",
       "title": "The geometry of an echo",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -262,9 +262,9 @@
         "audio"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/035.webp",
+      "thumb": "./media/previews/case_12.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/035.mp3",
+      "audio_mp3": "./media/previews/case_12.mp3",
       "duration_s": 0.1,
       "full_duration": true,
       "title_zh": "双耳回声三维测距",
@@ -274,7 +274,7 @@
     },
     {
       "slot": 13,
-      "id": "039",
+      "id": "13",
       "title": "Light through a sheet of paper",
       "track_idx": 5,
       "track": "Identification",
@@ -284,9 +284,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/039.webp",
+      "thumb": "./media/previews/case_13.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/039.mp4",
+      "clip_mp4": "./media/previews/case_13.mp4",
       "duration_s": 17.3,
       "full_duration": true,
       "has_audio": true,
@@ -297,7 +297,7 @@
     },
     {
       "slot": 14,
-      "id": "044",
+      "id": "14",
       "title": "A ship beyond the terminal",
       "track_idx": 5,
       "track": "Identification",
@@ -307,7 +307,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/044.webp",
+      "thumb": "./media/previews/case_14.webp",
       "preview_type": "image",
       "title_zh": "码头外的邮轮溯源",
       "question_en": "Identify the exact cruise ship and corroborate venue and vessel clues with independent sources.",
@@ -316,7 +316,7 @@
     },
     {
       "slot": 15,
-      "id": "045",
+      "id": "15",
       "title": "Registration from a window seat",
       "track_idx": 5,
       "track": "Identification",
@@ -326,7 +326,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/045.webp",
+      "thumb": "./media/previews/case_15.webp",
       "preview_type": "image",
       "title_zh": "舷窗外的航班注册号",
       "question_en": "Determine the aircraft registration from a timestamped window-seat view and terrain clues.",
@@ -335,7 +335,7 @@
     },
     {
       "slot": 16,
-      "id": "050",
+      "id": "16",
       "title": "Writing out of view",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -345,9 +345,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/050.webp",
+      "thumb": "./media/previews/case_16.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/050.mp4",
+      "clip_mp4": "./media/previews/case_16.mp4",
       "duration_s": 22.3,
       "full_duration": true,
       "has_audio": true,
@@ -358,7 +358,7 @@
     },
     {
       "slot": 17,
-      "id": "051",
+      "id": "17",
       "title": "A moving marquee",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -368,9 +368,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/051.webp",
+      "thumb": "./media/previews/case_17.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/051.mp4",
+      "clip_mp4": "./media/previews/case_17.mp4",
       "duration_s": 6.0,
       "full_duration": true,
       "has_audio": false,
@@ -381,7 +381,7 @@
     },
     {
       "slot": 18,
-      "id": "052",
+      "id": "18",
       "title": "A long passage on a keyboard",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -391,9 +391,9 @@
         "audio"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/052.webp",
+      "thumb": "./media/previews/case_18.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/052.mp3",
+      "audio_mp3": "./media/previews/case_18.mp3",
       "duration_s": 91.7,
       "full_duration": true,
       "title_zh": "键盘录音长段落还原",
@@ -403,7 +403,7 @@
     },
     {
       "slot": 19,
-      "id": "053",
+      "id": "19",
       "title": "Leaving the pier",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -413,7 +413,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/053.webp",
+      "thumb": "./media/previews/case_19.webp",
       "preview_type": "image",
       "title_zh": "离岸渡轮水域定位",
       "question_en": "Identify the waterway and estimate the boat's camera coordinates within 500 metres.",
@@ -422,7 +422,7 @@
     },
     {
       "slot": 20,
-      "id": "056",
+      "id": "20",
       "title": "The sound of filling a cup · B",
       "track_idx": 4,
       "track": "Measurement",
@@ -432,9 +432,9 @@
         "audio"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/056.webp",
+      "thumb": "./media/previews/case_20.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/056.mp3",
+      "audio_mp3": "./media/previews/case_20.mp3",
       "duration_s": 13.3,
       "full_duration": true,
       "title_zh": "注水声测杯子尺寸 · B",
@@ -444,7 +444,7 @@
     },
     {
       "slot": 21,
-      "id": "057",
+      "id": "21",
       "title": "The sound of filling a cup · C",
       "track_idx": 4,
       "track": "Measurement",
@@ -454,9 +454,9 @@
         "audio"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/057.webp",
+      "thumb": "./media/previews/case_21.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/057.mp3",
+      "audio_mp3": "./media/previews/case_21.mp3",
       "duration_s": 12.3,
       "full_duration": true,
       "title_zh": "注水声测杯子尺寸 · C",
@@ -466,7 +466,7 @@
     },
     {
       "slot": 22,
-      "id": "058",
+      "id": "22",
       "title": "Characters in motion blur",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -476,7 +476,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/058.webp",
+      "thumb": "./media/previews/case_22.webp",
       "preview_type": "image",
       "title_zh": "运动模糊车牌复原",
       "question_en": "Recover the complete alphanumeric license plate from a heavily motion-blurred crop.",
@@ -485,7 +485,7 @@
     },
     {
       "slot": 23,
-      "id": "060",
+      "id": "23",
       "title": "A passing horn",
       "track_idx": 4,
       "track": "Measurement",
@@ -495,9 +495,9 @@
         "audio"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/060.webp",
+      "thumb": "./media/previews/case_23.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/060.mp3",
+      "audio_mp3": "./media/previews/case_23.mp3",
       "duration_s": 7.0,
       "full_duration": true,
       "title_zh": "多普勒鸣笛测车速",
@@ -507,7 +507,7 @@
     },
     {
       "slot": 24,
-      "id": "062",
+      "id": "24",
       "title": "A portrait in a cylinder",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -517,7 +517,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/062.webp",
+      "thumb": "./media/previews/case_24.webp",
       "preview_type": "image",
       "title_zh": "柱面变形画展平复原",
       "question_en": "Unwrap an anamorphic drawing designed for a cylindrical mirror and identify the portrait.",
@@ -526,7 +526,7 @@
     },
     {
       "slot": 25,
-      "id": "064",
+      "id": "25",
       "title": "A night-time camera position",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -536,7 +536,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/064.webp",
+      "thumb": "./media/previews/case_25.webp",
       "preview_type": "image",
       "title_zh": "夜间街景精确定位",
       "question_en": "Locate the exact nighttime camera spot within 10 metres and cite the matching landmark.",
@@ -545,7 +545,7 @@
     },
     {
       "slot": 26,
-      "id": "065",
+      "id": "26",
       "title": "Country and camera location",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -555,7 +555,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/065.webp",
+      "thumb": "./media/previews/case_26.webp",
       "preview_type": "image",
       "title_zh": "跨国街景精准定位",
       "question_en": "Identify the country and locate the camera position within 300 metres.",
@@ -564,7 +564,7 @@
     },
     {
       "slot": 27,
-      "id": "075",
+      "id": "27",
       "title": "How much water passed?",
       "track_idx": 4,
       "track": "Measurement",
@@ -574,9 +574,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/075.webp",
+      "thumb": "./media/previews/case_27.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/075.mp4",
+      "clip_mp4": "./media/previews/case_27.mp4",
       "duration_s": 8.4,
       "full_duration": true,
       "has_audio": true,
@@ -587,7 +587,7 @@
     },
     {
       "slot": 28,
-      "id": "077",
+      "id": "28",
       "title": "A page of mixed scripts",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -597,9 +597,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/077.webp?v=fe13116",
+      "thumb": "./media/previews/case_28.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/077.mp4?v=fe13116",
+      "clip_mp4": "./media/previews/case_28.mp4",
       "duration_s": 42.3,
       "full_duration": true,
       "has_audio": true,
@@ -610,7 +610,7 @@
     },
     {
       "slot": 29,
-      "id": "079",
+      "id": "29",
       "title": "Estimates from footprints",
       "track_idx": 4,
       "track": "Measurement",
@@ -620,7 +620,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/079.webp",
+      "thumb": "./media/previews/case_29.webp",
       "preview_type": "image",
       "title_zh": "足底压力印估算身高体重",
       "question_en": "Estimate an adult's height (cm) and mass (kg) from left and right pressure footprints.",
@@ -629,7 +629,7 @@
     },
     {
       "slot": 30,
-      "id": "080",
+      "id": "30",
       "title": "Ten unlabelled wires",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -639,7 +639,7 @@
         "model"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/080.webp",
+      "thumb": "./media/previews/case_30.webp",
       "preview_type": "3d",
       "vertices": 142340,
       "meshes": 1,
@@ -650,7 +650,7 @@
     },
     {
       "slot": 31,
-      "id": "081",
+      "id": "31",
       "title": "Inspection route in four channels",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -660,9 +660,9 @@
         "audio"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/081.webp",
+      "thumb": "./media/previews/case_31.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/081.mp3",
+      "audio_mp3": "./media/previews/case_31.mp3",
       "duration_s": 25.0,
       "full_duration": true,
       "title_zh": "四声道仓库巡检路线还原",
@@ -672,7 +672,7 @@
     },
     {
       "slot": 32,
-      "id": "082",
+      "id": "32",
       "title": "Five serves",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -682,9 +682,9 @@
         "video"
       ],
       "file_count": 5,
-      "thumb": "./media/previews/082.webp",
+      "thumb": "./media/previews/case_32.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/082.mp4",
+      "clip_mp4": "./media/previews/case_32.mp4",
       "duration_s": 2.3,
       "full_duration": true,
       "has_audio": true,
@@ -696,43 +696,43 @@
         {
           "label": "Serve 1",
           "kind": "video",
-          "thumb": "./media/previews/082_1.webp",
-          "src": "./media/previews/082_1.mp4",
+          "thumb": "./media/previews/case_32_1.webp",
+          "src": "./media/previews/case_32_1.mp4",
           "duration_s": 2.3
         },
         {
           "label": "Serve 2",
           "kind": "video",
-          "thumb": "./media/previews/082_2.webp",
-          "src": "./media/previews/082_2.mp4",
+          "thumb": "./media/previews/case_32_2.webp",
+          "src": "./media/previews/case_32_2.mp4",
           "duration_s": 1.8
         },
         {
           "label": "Serve 3",
           "kind": "video",
-          "thumb": "./media/previews/082_3.webp",
-          "src": "./media/previews/082_3.mp4",
+          "thumb": "./media/previews/case_32_3.webp",
+          "src": "./media/previews/case_32_3.mp4",
           "duration_s": 3.6
         },
         {
           "label": "Serve 4",
           "kind": "video",
-          "thumb": "./media/previews/082_4.webp",
-          "src": "./media/previews/082_4.mp4",
+          "thumb": "./media/previews/case_32_4.webp",
+          "src": "./media/previews/case_32_4.mp4",
           "duration_s": 3.8
         },
         {
           "label": "Serve 5",
           "kind": "video",
-          "thumb": "./media/previews/082_5.webp",
-          "src": "./media/previews/082_5.mp4",
+          "thumb": "./media/previews/case_32_5.webp",
+          "src": "./media/previews/case_32_5.mp4",
           "duration_s": 3.8
         }
       ]
     },
     {
       "slot": 33,
-      "id": "088",
+      "id": "33",
       "title": "Two transactions at one machine",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -742,9 +742,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/088.webp",
+      "thumb": "./media/previews/case_33.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/088.mp4",
+      "clip_mp4": "./media/previews/case_33.mp4",
       "duration_s": 36.0,
       "full_duration": true,
       "has_audio": true,
@@ -755,7 +755,7 @@
     },
     {
       "slot": 34,
-      "id": "092",
+      "id": "34",
       "title": "The first four deals",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -765,9 +765,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/092.webp",
+      "thumb": "./media/previews/case_34.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/092.mp4",
+      "clip_mp4": "./media/previews/case_34.mp4",
       "duration_s": 7.2,
       "full_duration": true,
       "has_audio": false,
@@ -778,7 +778,7 @@
     },
     {
       "slot": 35,
-      "id": "093",
+      "id": "35",
       "title": "Three cameras, one scene",
       "track_idx": 5,
       "track": "Identification",
@@ -788,9 +788,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/093.webp",
+      "thumb": "./media/previews/case_35.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/093.mp4",
+      "clip_mp4": "./media/previews/case_35.mp4",
       "duration_s": 118.8,
       "full_duration": true,
       "has_audio": false,
@@ -801,7 +801,7 @@
     },
     {
       "slot": 36,
-      "id": "094",
+      "id": "36",
       "title": "Around the corner",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -811,9 +811,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/094.webp",
+      "thumb": "./media/previews/case_36.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/094.mp4",
+      "clip_mp4": "./media/previews/case_36.mp4",
       "duration_s": 28.7,
       "full_duration": true,
       "has_audio": false,
@@ -824,7 +824,7 @@
     },
     {
       "slot": 37,
-      "id": "095",
+      "id": "37",
       "title": "A speed solve, frame by frame",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -834,9 +834,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/095.webp",
+      "thumb": "./media/previews/case_37.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/095.mp4",
+      "clip_mp4": "./media/previews/case_37.mp4",
       "duration_s": 6.6,
       "full_duration": true,
       "has_audio": false,
@@ -847,7 +847,7 @@
     },
     {
       "slot": 38,
-      "id": "098",
+      "id": "38",
       "title": "Three dial sounds",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -857,9 +857,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/098.webp",
+      "thumb": "./media/previews/case_38.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/098.mp4",
+      "clip_mp4": "./media/previews/case_38.mp4",
       "duration_s": 41.8,
       "full_duration": true,
       "has_audio": true,
@@ -870,7 +870,7 @@
     },
     {
       "slot": 39,
-      "id": "099",
+      "id": "39",
       "title": "A bore through broken stone",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -880,7 +880,7 @@
         "model"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/099.webp",
+      "thumb": "./media/previews/case_39.webp",
       "preview_type": "3d",
       "vertices": 6909,
       "meshes": 11,
@@ -891,7 +891,7 @@
     },
     {
       "slot": 40,
-      "id": "101",
+      "id": "40",
       "title": "The missing chimes",
       "track_idx": 4,
       "track": "Measurement",
@@ -901,9 +901,9 @@
         "audio"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/101.webp",
+      "thumb": "./media/previews/case_40.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/101.mp3",
+      "audio_mp3": "./media/previews/case_40.mp3",
       "duration_s": 11.8,
       "full_duration": true,
       "title_zh": "变速八音盒缺失音钉还原",
@@ -913,7 +913,7 @@
     },
     {
       "slot": 41,
-      "id": "105",
+      "id": "41",
       "title": "The recipe behind the pour",
       "track_idx": 4,
       "track": "Measurement",
@@ -923,9 +923,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/105.webp",
+      "thumb": "./media/previews/case_41.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/105.mp4",
+      "clip_mp4": "./media/previews/case_41.mp4",
       "duration_s": 370.1,
       "full_duration": true,
       "has_audio": true,
@@ -936,7 +936,7 @@
     },
     {
       "slot": 42,
-      "id": "106",
+      "id": "42",
       "title": "Across the cut",
       "track_idx": 5,
       "track": "Identification",
@@ -946,9 +946,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/106.webp",
+      "thumb": "./media/previews/case_42.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/106.mp4",
+      "clip_mp4": "./media/previews/case_42.mp4",
       "duration_s": 19.3,
       "full_duration": true,
       "has_audio": false,
@@ -959,7 +959,7 @@
     },
     {
       "slot": 43,
-      "id": "110",
+      "id": "43",
       "title": "A moving view of the fretboard",
       "track_idx": 5,
       "track": "Identification",
@@ -969,9 +969,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/110.webp",
+      "thumb": "./media/previews/case_43.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/110.mp4",
+      "clip_mp4": "./media/previews/case_43.mp4",
       "duration_s": 66.2,
       "full_duration": true,
       "has_audio": false,
@@ -982,7 +982,7 @@
     },
     {
       "slot": 44,
-      "id": "112",
+      "id": "44",
       "title": "Cash sounds in two phases",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -992,9 +992,9 @@
         "audio"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/112.webp",
+      "thumb": "./media/previews/case_44.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/112.mp3",
+      "audio_mp3": "./media/previews/case_44.mp3",
       "duration_s": 47.0,
       "full_duration": true,
       "title_zh": "两阶段点钞声解析交易",
@@ -1004,7 +1004,7 @@
     },
     {
       "slot": 45,
-      "id": "113",
+      "id": "45",
       "title": "A cash slot in view",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -1014,9 +1014,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/113.webp",
+      "thumb": "./media/previews/case_45.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/113.mp4",
+      "clip_mp4": "./media/previews/case_45.mp4",
       "duration_s": 12.5,
       "full_duration": true,
       "has_audio": true,
@@ -1027,7 +1027,7 @@
     },
     {
       "slot": 46,
-      "id": "114",
+      "id": "46",
       "title": "A short machine cycle",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -1037,9 +1037,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/114.webp",
+      "thumb": "./media/previews/case_46.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/114.mp4",
+      "clip_mp4": "./media/previews/case_46.mp4",
       "duration_s": 11.5,
       "full_duration": true,
       "has_audio": true,
@@ -1050,7 +1050,7 @@
     },
     {
       "slot": 47,
-      "id": "115",
+      "id": "47",
       "title": "Eight halves, four oranges",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -1060,7 +1060,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/115.webp",
+      "thumb": "./media/previews/case_47.webp",
       "preview_type": "image",
       "title_zh": "八瓣切开橙子两两配对",
       "question_en": "Match eight shuffled, rotated orange halves back into their original four whole oranges.",
@@ -1069,7 +1069,7 @@
     },
     {
       "slot": 48,
-      "id": "116",
+      "id": "48",
       "title": "Who has the lighter pot?",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -1079,9 +1079,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/116.webp",
+      "thumb": "./media/previews/case_48.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/116.mp4",
+      "clip_mp4": "./media/previews/case_48.mp4",
       "duration_s": 91.1,
       "full_duration": true,
       "has_audio": true,
@@ -1092,7 +1092,7 @@
     },
     {
       "slot": 49,
-      "id": "117",
+      "id": "49",
       "title": "A two-line note",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -1102,9 +1102,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/117.webp",
+      "thumb": "./media/previews/case_49.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/117.mp4",
+      "clip_mp4": "./media/previews/case_49.mp4",
       "duration_s": 23.3,
       "full_duration": true,
       "has_audio": true,
@@ -1115,7 +1115,7 @@
     },
     {
       "slot": 50,
-      "id": "120",
+      "id": "50",
       "title": "Three dice under the rim",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -1125,9 +1125,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/120.webp",
+      "thumb": "./media/previews/case_50.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/120.mp4",
+      "clip_mp4": "./media/previews/case_50.mp4",
       "duration_s": 5.1,
       "full_duration": true,
       "has_audio": true,
@@ -1138,7 +1138,7 @@
     },
     {
       "slot": 51,
-      "id": "124",
+      "id": "51",
       "title": "Three handwritten lines",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -1148,9 +1148,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/124.webp",
+      "thumb": "./media/previews/case_51.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/124.mp4",
+      "clip_mp4": "./media/previews/case_51.mp4",
       "duration_s": 44.9,
       "full_duration": true,
       "has_audio": true,
@@ -1161,7 +1161,7 @@
     },
     {
       "slot": 52,
-      "id": "126",
+      "id": "52",
       "title": "Typing on blank paper",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -1171,9 +1171,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/126.webp",
+      "thumb": "./media/previews/case_52.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/126.mp4",
+      "clip_mp4": "./media/previews/case_52.mp4",
       "duration_s": 36.2,
       "full_duration": true,
       "has_audio": true,
@@ -1184,7 +1184,7 @@
     },
     {
       "slot": 53,
-      "id": "127",
+      "id": "53",
       "title": "Recto in relief",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -1194,7 +1194,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/127.webp",
+      "thumb": "./media/previews/case_53.webp",
       "preview_type": "image",
       "title_zh": "双面俄文盲文正面转写",
       "question_en": "Transcribe the front-facing Cyrillic text and numbers from tilted double-sided Russian Braille.",
@@ -1203,7 +1203,7 @@
     },
     {
       "slot": 54,
-      "id": "128",
+      "id": "54",
       "title": "Through a diffuser",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -1213,7 +1213,7 @@
         "image"
       ],
       "file_count": 2,
-      "thumb": "./media/previews/128.webp",
+      "thumb": "./media/previews/case_54.webp",
       "preview_type": "image",
       "title_zh": "无透镜散射图去卷积复原",
       "question_en": "Deconvolve a 16-bit lensless diffuser capture using its PSF to reconstruct and describe the scene.",
@@ -1223,18 +1223,18 @@
         {
           "label": "raw_sensor.tif",
           "kind": "image",
-          "thumb": "./media/previews/128_1.webp"
+          "thumb": "./media/previews/case_54_1.webp"
         },
         {
           "label": "calibration_psf.tif",
           "kind": "image",
-          "thumb": "./media/previews/128_2.webp"
+          "thumb": "./media/previews/case_54_2.webp"
         }
       ]
     },
     {
       "slot": 55,
-      "id": "130",
+      "id": "55",
       "title": "A watch on the timing bench",
       "track_idx": 4,
       "track": "Measurement",
@@ -1244,9 +1244,9 @@
         "audio"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/130.webp",
+      "thumb": "./media/previews/case_55.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/130.mp3",
+      "audio_mp3": "./media/previews/case_55.mp3",
       "duration_s": 600.0,
       "full_duration": true,
       "title_zh": "机械表校表台声学精测",
@@ -1256,7 +1256,7 @@
     },
     {
       "slot": 56,
-      "id": "133",
+      "id": "56",
       "title": "Matching four motion traces",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -1267,7 +1267,7 @@
         "toolpath"
       ],
       "file_count": 8,
-      "thumb": "./media/previews/133.webp",
+      "thumb": "./media/previews/case_56.webp",
       "preview_type": "toolpath",
       "gcodes": 4,
       "csvs": 4,
@@ -1279,23 +1279,23 @@
         {
           "label": "Overview (4+4)",
           "kind": "image",
-          "thumb": "./media/previews/133.webp"
+          "thumb": "./media/previews/case_56.webp"
         },
         {
           "label": "4× G-code (A–D)",
           "kind": "image",
-          "thumb": "./media/previews/133_gcodes.webp"
+          "thumb": "./media/previews/case_56_2.webp"
         },
         {
           "label": "4× IMU CSV (1–4)",
           "kind": "image",
-          "thumb": "./media/previews/133_traces.webp"
+          "thumb": "./media/previews/case_56_3.webp"
         }
       ]
     },
     {
       "slot": 57,
-      "id": "134",
+      "id": "57",
       "title": "Pulse from a silent clip",
       "track_idx": 4,
       "track": "Measurement",
@@ -1305,9 +1305,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/134.webp",
+      "thumb": "./media/previews/case_57.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/134.mp4",
+      "clip_mp4": "./media/previews/case_57.mp4",
       "duration_s": 10.0,
       "full_duration": true,
       "has_audio": false,
@@ -1318,7 +1318,7 @@
     },
     {
       "slot": 58,
-      "id": "137",
+      "id": "58",
       "title": "Sixteen cursive characters",
       "track_idx": 0,
       "track": "Language & transcription",
@@ -1328,7 +1328,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/137.webp",
+      "thumb": "./media/previews/case_58.webp",
       "preview_type": "image",
       "title_zh": "十六方打乱唐代草书释读",
       "question_en": "Identify the modern Chinese character for all sixteen shuffled Tang-dynasty cursive cells.",
@@ -1337,7 +1337,7 @@
     },
     {
       "slot": 59,
-      "id": "139",
+      "id": "59",
       "title": "Ten objects, five materials",
       "track_idx": 5,
       "track": "Identification",
@@ -1347,9 +1347,9 @@
         "audio"
       ],
       "file_count": 10,
-      "thumb": "./media/previews/139.webp",
+      "thumb": "./media/previews/case_59.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/139.mp3",
+      "audio_mp3": "./media/previews/case_59.mp3",
       "duration_s": 1.4,
       "full_duration": true,
       "title_zh": "十段敲击声配对五种材质",
@@ -1360,78 +1360,78 @@
         {
           "label": "#01",
           "kind": "audio",
-          "thumb": "./media/previews/139_01.webp",
-          "src": "./media/previews/139_01.mp3",
+          "thumb": "./media/previews/case_59_1.webp",
+          "src": "./media/previews/case_59_1.mp3",
           "duration_s": 1.4
         },
         {
           "label": "#02",
           "kind": "audio",
-          "thumb": "./media/previews/139_02.webp",
-          "src": "./media/previews/139_02.mp3",
+          "thumb": "./media/previews/case_59_2.webp",
+          "src": "./media/previews/case_59_2.mp3",
           "duration_s": 1.4
         },
         {
           "label": "#03",
           "kind": "audio",
-          "thumb": "./media/previews/139_03.webp",
-          "src": "./media/previews/139_03.mp3",
+          "thumb": "./media/previews/case_59_3.webp",
+          "src": "./media/previews/case_59_3.mp3",
           "duration_s": 1.4
         },
         {
           "label": "#04",
           "kind": "audio",
-          "thumb": "./media/previews/139_04.webp",
-          "src": "./media/previews/139_04.mp3",
+          "thumb": "./media/previews/case_59_4.webp",
+          "src": "./media/previews/case_59_4.mp3",
           "duration_s": 1.4
         },
         {
           "label": "#05",
           "kind": "audio",
-          "thumb": "./media/previews/139_05.webp",
-          "src": "./media/previews/139_05.mp3",
+          "thumb": "./media/previews/case_59_5.webp",
+          "src": "./media/previews/case_59_5.mp3",
           "duration_s": 1.4
         },
         {
           "label": "#06",
           "kind": "audio",
-          "thumb": "./media/previews/139_06.webp",
-          "src": "./media/previews/139_06.mp3",
+          "thumb": "./media/previews/case_59_6.webp",
+          "src": "./media/previews/case_59_6.mp3",
           "duration_s": 1.4
         },
         {
           "label": "#07",
           "kind": "audio",
-          "thumb": "./media/previews/139_07.webp",
-          "src": "./media/previews/139_07.mp3",
+          "thumb": "./media/previews/case_59_7.webp",
+          "src": "./media/previews/case_59_7.mp3",
           "duration_s": 1.4
         },
         {
           "label": "#08",
           "kind": "audio",
-          "thumb": "./media/previews/139_08.webp",
-          "src": "./media/previews/139_08.mp3",
+          "thumb": "./media/previews/case_59_8.webp",
+          "src": "./media/previews/case_59_8.mp3",
           "duration_s": 1.4
         },
         {
           "label": "#09",
           "kind": "audio",
-          "thumb": "./media/previews/139_09.webp",
-          "src": "./media/previews/139_09.mp3",
+          "thumb": "./media/previews/case_59_9.webp",
+          "src": "./media/previews/case_59_9.mp3",
           "duration_s": 1.4
         },
         {
           "label": "#10",
           "kind": "audio",
-          "thumb": "./media/previews/139_10.webp",
-          "src": "./media/previews/139_10.mp3",
+          "thumb": "./media/previews/case_59_10.webp",
+          "src": "./media/previews/case_59_10.mp3",
           "duration_s": 1.4
         }
       ]
     },
     {
       "slot": 60,
-      "id": "140",
+      "id": "60",
       "title": "What is in each container?",
       "track_idx": 5,
       "track": "Identification",
@@ -1441,9 +1441,9 @@
         "audio"
       ],
       "file_count": 3,
-      "thumb": "./media/previews/140.webp",
+      "thumb": "./media/previews/case_60.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/140.mp3",
+      "audio_mp3": "./media/previews/case_60.mp3",
       "duration_s": 3.6,
       "full_duration": true,
       "title_zh": "八声道容器听音辨物",
@@ -1454,29 +1454,29 @@
         {
           "label": "Clip A",
           "kind": "audio",
-          "thumb": "./media/previews/140_1.webp",
-          "src": "./media/previews/140_1.mp3",
+          "thumb": "./media/previews/case_60_1.webp",
+          "src": "./media/previews/case_60_1.mp3",
           "duration_s": 3.6
         },
         {
           "label": "Clip B",
           "kind": "audio",
-          "thumb": "./media/previews/140_2.webp",
-          "src": "./media/previews/140_2.mp3",
+          "thumb": "./media/previews/case_60_2.webp",
+          "src": "./media/previews/case_60_2.mp3",
           "duration_s": 2.7
         },
         {
           "label": "Clip C",
           "kind": "audio",
-          "thumb": "./media/previews/140_3.webp",
-          "src": "./media/previews/140_3.mp3",
+          "thumb": "./media/previews/case_60_3.webp",
+          "src": "./media/previews/case_60_3.mp3",
           "duration_s": 5.8
         }
       ]
     },
     {
       "slot": 61,
-      "id": "143",
+      "id": "61",
       "title": "Music etched in a groove",
       "track_idx": 4,
       "track": "Measurement",
@@ -1486,7 +1486,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/143.webp",
+      "thumb": "./media/previews/case_61.webp",
       "preview_type": "image",
       "title_zh": "黑胶纹路图像直接解码旋律",
       "question_en": "Read a synthetic 45 rpm spiral groove image clockwise inward to transcribe sixteen musical notes.",
@@ -1495,7 +1495,7 @@
     },
     {
       "slot": 62,
-      "id": "144",
+      "id": "62",
       "title": "After the snapshot",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -1505,7 +1505,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/144.webp",
+      "thumb": "./media/previews/case_62.webp",
       "preview_type": "image",
       "title_zh": "水面叠波快照反推十滴落点",
       "question_en": "Invert ten overlapping circular water waves in a single snapshot to find drop order and centres.",
@@ -1514,7 +1514,7 @@
     },
     {
       "slot": 63,
-      "id": "146",
+      "id": "63",
       "title": "Two planes in one hologram",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -1524,7 +1524,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/146.webp",
+      "thumb": "./media/previews/case_63.webp",
       "preview_type": "image",
       "title_zh": "离轴全息图双深度数值再现",
       "question_en": "Numerically refocus an off-axis hologram at two distinct depths to read overlapping nameplates.",
@@ -1533,7 +1533,7 @@
     },
     {
       "slot": 64,
-      "id": "147",
+      "id": "64",
       "title": "Predicting a missing pulse",
       "track_idx": 4,
       "track": "Measurement",
@@ -1543,9 +1543,9 @@
         "audio"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/147.webp",
+      "thumb": "./media/previews/case_64.webp",
       "preview_type": "audio",
-      "audio_mp3": "./media/previews/147.mp3",
+      "audio_mp3": "./media/previews/case_64.mp3",
       "duration_s": 106.3,
       "full_duration": true,
       "title_zh": "双行星摄动脉冲星缺脉冲预测",
@@ -1555,7 +1555,7 @@
     },
     {
       "slot": 65,
-      "id": "150",
+      "id": "65",
       "title": "Reversals in a line scan",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -1565,7 +1565,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/150.webp",
+      "thumb": "./media/previews/case_65.webp",
       "preview_type": "image",
       "title_zh": "三线阵扫描图像反演运动与翻转",
       "question_en": "Reconstruct crate order and conveyor reversals from three fixed vertical line-scan strips.",
@@ -1574,7 +1574,7 @@
     },
     {
       "slot": 66,
-      "id": "151",
+      "id": "66",
       "title": "Light first, sound later",
       "track_idx": 2,
       "track": "Spatial inference",
@@ -1585,9 +1585,9 @@
         "image"
       ],
       "file_count": 2,
-      "thumb": "./media/previews/151.webp",
+      "thumb": "./media/previews/case_66.webp",
       "preview_type": "image_audio",
-      "audio_mp3": "./media/previews/151.mp3",
+      "audio_mp3": "./media/previews/case_66.mp3",
       "duration_s": 9.0,
       "full_duration": true,
       "title_zh": "十束烟花声光定位与发火序",
@@ -1598,22 +1598,22 @@
         {
           "label": "exposure.png + audio",
           "kind": "image_audio",
-          "thumb": "./media/previews/151.webp",
-          "src": "./media/previews/151.mp3",
+          "thumb": "./media/previews/case_66.webp",
+          "src": "./media/previews/case_66.mp3",
           "duration_s": 9.0
         },
         {
           "label": "Spectrogram + audio",
           "kind": "audio",
-          "thumb": "./media/previews/151_spec.webp",
-          "src": "./media/previews/151.mp3",
+          "thumb": "./media/previews/case_66_2.webp",
+          "src": "./media/previews/case_66.mp3",
           "duration_s": 9.0
         }
       ]
     },
     {
       "slot": 67,
-      "id": "152",
+      "id": "67",
       "title": "Letters in transparent relief",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -1623,7 +1623,7 @@
         "image"
       ],
       "file_count": 2,
-      "thumb": "./media/previews/152.webp",
+      "thumb": "./media/previews/case_67.webp",
       "preview_type": "image",
       "title_zh": "透明浮雕折射背景字符重建",
       "question_en": "Recover two rows of transparent raised/recessed letters from refractive distortion of a dot pattern.",
@@ -1633,18 +1633,18 @@
         {
           "label": "base.png",
           "kind": "image",
-          "thumb": "./media/previews/152_1.webp"
+          "thumb": "./media/previews/case_67_1.webp"
         },
         {
           "label": "glass.png",
           "kind": "image",
-          "thumb": "./media/previews/152_2.webp"
+          "thumb": "./media/previews/case_67_2.webp"
         }
       ]
     },
     {
       "slot": 68,
-      "id": "154",
+      "id": "68",
       "title": "Five cards in the palm",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -1654,9 +1654,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/154.webp",
+      "thumb": "./media/previews/case_68.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/154.mp4",
+      "clip_mp4": "./media/previews/case_68.mp4",
       "duration_s": 26.0,
       "full_duration": true,
       "has_audio": true,
@@ -1667,7 +1667,7 @@
     },
     {
       "slot": 69,
-      "id": "155",
+      "id": "69",
       "title": "Four face-down groups",
       "track_idx": 1,
       "track": "Sequences & events",
@@ -1677,9 +1677,9 @@
         "video"
       ],
       "file_count": 2,
-      "thumb": "./media/previews/155.webp",
+      "thumb": "./media/previews/case_69.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/155.mp4",
+      "clip_mp4": "./media/previews/case_69.mp4",
       "duration_s": 28.2,
       "full_duration": true,
       "has_audio": true,
@@ -1691,22 +1691,22 @@
         {
           "label": "Part 1",
           "kind": "video",
-          "thumb": "./media/previews/155_1.webp",
-          "src": "./media/previews/155_1.mp4",
+          "thumb": "./media/previews/case_69_1.webp",
+          "src": "./media/previews/case_69_1.mp4",
           "duration_s": 28.2
         },
         {
           "label": "Part 2",
           "kind": "video",
-          "thumb": "./media/previews/155_2.webp",
-          "src": "./media/previews/155_2.mp4",
+          "thumb": "./media/previews/case_69_2.webp",
+          "src": "./media/previews/case_69_2.mp4",
           "duration_s": 27.0
         }
       ]
     },
     {
       "slot": 70,
-      "id": "157",
+      "id": "70",
       "title": "Torn paper in a still",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -1716,7 +1716,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/157.webp",
+      "thumb": "./media/previews/case_70.webp",
       "preview_type": "image",
       "title_zh": "静图撕碎纸片平面复原",
       "question_en": "Reassemble scattered torn paper fragments in a still photograph into one flat image.",
@@ -1725,7 +1725,7 @@
     },
     {
       "slot": 71,
-      "id": "158",
+      "id": "71",
       "title": "Torn paper in motion",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -1735,9 +1735,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/158.webp",
+      "thumb": "./media/previews/case_71.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/158.mp4",
+      "clip_mp4": "./media/previews/case_71.mp4",
       "duration_s": 14.7,
       "full_duration": true,
       "has_audio": true,
@@ -1748,7 +1748,7 @@
     },
     {
       "slot": 72,
-      "id": "159",
+      "id": "72",
       "title": "Fine paper fragments in a still",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -1758,7 +1758,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/159.webp",
+      "thumb": "./media/previews/case_72.webp",
       "preview_type": "image",
       "title_zh": "静图细碎纸屑高精度复原",
       "question_en": "Reassemble fine torn paper shreds from a single photograph into one flat picture.",
@@ -1767,7 +1767,7 @@
     },
     {
       "slot": 73,
-      "id": "160",
+      "id": "73",
       "title": "Fine paper fragments in motion",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -1777,9 +1777,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/160.webp",
+      "thumb": "./media/previews/case_73.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/160.mp4",
+      "clip_mp4": "./media/previews/case_73.mp4",
       "duration_s": 12.4,
       "full_duration": true,
       "has_audio": true,
@@ -1790,7 +1790,7 @@
     },
     {
       "slot": 74,
-      "id": "161",
+      "id": "74",
       "title": "A crumpled sheet from two views",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -1800,9 +1800,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/161.webp",
+      "thumb": "./media/previews/case_74.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/161.mp4",
+      "clip_mp4": "./media/previews/case_74.mp4",
       "duration_s": 47.3,
       "full_duration": true,
       "has_audio": true,
@@ -1813,7 +1813,7 @@
     },
     {
       "slot": 75,
-      "id": "162",
+      "id": "75",
       "title": "A jigsaw in a still",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -1823,7 +1823,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/162.webp",
+      "thumb": "./media/previews/case_75.webp",
       "preview_type": "image",
       "title_zh": "静图异形拼图完整拼合",
       "question_en": "Reassemble the complete irregular jigsaw puzzle from a still photograph.",
@@ -1832,7 +1832,7 @@
     },
     {
       "slot": 76,
-      "id": "163",
+      "id": "76",
       "title": "A jigsaw in motion",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -1842,9 +1842,9 @@
         "video"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/163.webp",
+      "thumb": "./media/previews/case_76.webp",
       "preview_type": "video",
-      "clip_mp4": "./media/previews/163.mp4",
+      "clip_mp4": "./media/previews/case_76.mp4",
       "duration_s": 12.7,
       "full_duration": true,
       "has_audio": true,
@@ -1855,7 +1855,7 @@
     },
     {
       "slot": 77,
-      "id": "164",
+      "id": "77",
       "title": "Three gaps in a puzzle",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -1865,7 +1865,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/164.webp",
+      "thumb": "./media/previews/case_77.webp",
       "preview_type": "image",
       "title_zh": "缺失三块拼图的轮廓定位",
       "question_en": "Reassemble the puzzle and outline/label the three missing piece gaps cleanly.",
@@ -1874,7 +1874,7 @@
     },
     {
       "slot": 78,
-      "id": "165",
+      "id": "78",
       "title": "Three gaps in an oblique view",
       "track_idx": 3,
       "track": "Reconstruction",
@@ -1884,7 +1884,7 @@
         "image"
       ],
       "file_count": 1,
-      "thumb": "./media/previews/165.webp",
+      "thumb": "./media/previews/case_78.webp",
       "preview_type": "image",
       "title_zh": "斜视缺失三块拼图复原定位",
       "question_en": "Correct perspective and reassemble an oblique puzzle photo while marking the three missing gaps.",
